@@ -8,7 +8,7 @@ is cut on the left; the number of episodes left of the cut is printed there.
 import numpy as np
 import pandas as pd
 
-from common import COLORS, INK, LABELS, MUTED, ORDER, RESULTS, WIDTH_IN, plt, save, style
+from common import COLORS, INK, LABELS, MUTED, ORDER, RESULTS, figure, note, plt, save, style
 
 df = pd.read_csv(RESULTS / "benchmark_T1-Nominal.csv")
 df = df[df.split == "test"]
@@ -17,34 +17,33 @@ panels = [("score", "score_valid", "S (bound: ORACLE)")]
 if "score_D" in df.columns and df.score_D.notna().any():
     panels.append(("score_D", "score_D_valid", "S$_D$ (bound: ORACLE-DELIVER)"))
 
-fig, axes = plt.subplots(1, len(panels), figsize=(WIDTH_IN, 0.30 * len(names) + 0.9), sharey=True, squeeze=False)
+fig, axes = figure("full", 0.62 * len(names) + 3.0, ncols=len(panels), sharey=True, squeeze=False)
 y = np.arange(len(names))[::-1]
 for ax, (col, valid, title) in zip(axes[0], panels):
     part = df[df[valid].astype(bool)]
     data = [part[part.controller == c][col].to_numpy() for c in names]
     lo5 = min(float(np.percentile(v, 5)) for v in data)
     hi = max(float(np.percentile(v, 99)) for v in data)
-    floor = lo5 - 0.15 * (hi - lo5)
+    floor = lo5 - 0.18 * (hi - lo5)
     right = hi + 0.08 * (hi - lo5)
     boxes = ax.boxplot(data, positions=y, vert=False, widths=0.6, patch_artist=True, whis=(5, 95),
-                       flierprops=dict(marker=".", markersize=2, alpha=0.3, markeredgewidth=0),
-                       medianprops=dict(color=INK, linewidth=1.1), boxprops=dict(linewidth=0.7),
-                       whiskerprops=dict(linewidth=0.7, color=MUTED), capprops=dict(linewidth=0.7, color=MUTED))
+                       flierprops=dict(marker=".", markersize=2.5, alpha=0.35, markeredgewidth=0),
+                       medianprops=dict(color=INK, linewidth=1.1), boxprops=dict(linewidth=0.6),
+                       whiskerprops=dict(linewidth=0.6, color=MUTED), capprops=dict(linewidth=0.6, color=MUTED))
     for patch, name in zip(boxes["boxes"], names):
-        patch.set_facecolor(COLORS[name]); patch.set_edgecolor(INK); patch.set_alpha(0.85)
+        patch.set_facecolor(COLORS[name]); patch.set_edgecolor(INK)
     for yi, values in zip(y, data):
         below = int((values < floor).sum())
         if below:
-            ax.annotate(f"{below}←", (floor, yi), xytext=(2, 0), textcoords="offset points",
-                        ha="left", va="center", fontsize=7, color=INK)
-    ax.axvline(0.0, color=INK, linewidth=0.8)
+            ax.annotate(f"{below}←", (floor, yi), xytext=(1, 0), textcoords="offset points",
+                        ha="left", va="center", fontsize=8, color=INK)
+    ax.axvline(0.0, color=INK, linewidth=0.7)
     ax.set_xlim(floor, right)
     ax.set_title(title, loc="left", color=INK)
     ax.set_xlabel("score per episode")
     style(ax, "x")
 axes[0][0].set_yticks(y, [LABELS[c] for c in names])
-n_base = len(df[(df.controller == names[0])])
-fig.text(0.0, -0.02, f"Numbers at the left edge: episodes beyond the axis cut. {n_base} episodes per baseline "
-         f"(91 days x 10 activation seeds); RL x 5 training seeds.", fontsize=7, color=MUTED, ha="left", va="top")
-fig.tight_layout()
+n_base = len(df[df.controller == names[0]])
+note(fig, f"Numbers at the left edge: episodes beyond the axis cut. {n_base} episodes per baseline "
+          f"(91 days × 10 activation seeds); RL × 5 training seeds.")
 save(fig, "fig_scores_T1")

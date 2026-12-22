@@ -1,0 +1,34 @@
+{
+  "steps": 35040,
+  "seed": 0,
+  "battery": {
+    "e_max_kwh": 1075.0,
+    "p_pcs_kw": 373.0,
+    "soc_min": 0.05,
+    "soc_max": 0.95,
+    "aux_kw": 2.0,
+    "self_discharge_per_day": 0.001,
+    "eta_nom": 0.97,
+    "eta_slope": 0.02,
+    "taper_margin_soc": 0.03,
+    "deg_eur_per_kwh_throughput": 0.0
+  },
+  "fixed_point_residual_kwh": {
+    "discharge_to_e_min": {
+      "n": 5687,
+      "max_abs": 7.526054446316266e-09
+    },
+    "charge_to_e_max": {
+      "n": 1203,
+      "max_abs": 7.096559784258716e-09
+    }
+  },
+  "final_clip": {
+    "active_steps": 150,
+    "share": 0.004280821917808219,
+    "max_abs_kwh": 0.0005598958333337123,
+    "sum_abs_kwh": 0.08398421892258767,
+    "max_added_kwh": 0.0005598958333337123,
+    "max_removed_kwh": 0.0
+  }
+}

@@ -25,16 +25,5 @@ jobs:
           pip install -e ".[rl,dev]"
       - name: Tests
         run: pytest -q
-      - name: Gymnasium API check on the bundled sample
-        run: |
-          python - <<'PY'
-          from gymnasium.utils.env_checker import check_env
-          from pv_bess_gym import make_unified_env
-          env = make_unified_env(signals_path="example_data", plant_config_path="example_data/station_athens.json")
-          check_env(env, skip_render_check=True)
-          PY
-      - name: Legacy sample must be reported as proxy data
-        run: |
-          if python scripts/data/verify_dataset.py example_data; then
-            echo "expected the legacy sample to fail the provenance check"; exit 1
-          fi
+      # The Gymnasium API check runs inside pytest on synthetic signals (tests/test_env_api.py).
+      # Real-data tests skip: the market files are not redistributed (DATA_ATTRIBUTION.md).

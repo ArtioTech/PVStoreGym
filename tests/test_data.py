@@ -28,6 +28,8 @@ def test_step_hold_reports_gaps():
     assert not held.isna().any()
 
 
+@pytest.mark.skipif(not any(EXAMPLE.glob("greek_2025_*.csv")),
+                    reason="v0.4 legacy files are not in the public release (IPTO data, DATA_ATTRIBUTION.md)")
 def test_legacy_example_data_is_flagged_as_proxy():
     df = load_signals(EXAMPLE, SignalSchema(), tz="Europe/Athens")
     findings = audit_signals(df)

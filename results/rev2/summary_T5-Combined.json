@@ -1,0 +1,2659 @@
+{
+  "task": "T5-Combined",
+  "splits": {
+    "test": {
+      "n_days": 91,
+      "n_activation_seeds": 10,
+      "date_range": [
+        "2025-10-01",
+        "2025-12-31"
+      ],
+      "anchors": {
+        "U_mean_daily_eur": {
+          "value": 1187.074913074834,
+          "ci95": [
+            1115.9241810623753,
+            1265.6423866480409
+          ]
+        },
+        "U_rep_mean_daily_eur": {
+          "value": 1166.5866238835126,
+          "ci95": [
+            1095.8846986011476,
+            1244.153864673611
+          ]
+        },
+        "J_L_mean_daily_eur": {
+          "value": 315.17593759779743,
+          "ci95": [
+            295.0270145745272,
+            336.4423776742986
+          ]
+        },
+        "relative_gap_U_minus_U_rep_over_U": 0.017259474499592923,
+        "max_mip_gap": 0.0021226511154366,
+        "episodes_excluded_from_score": 0,
+        "days_with_an_excluded_episode": 0,
+        "U_D_mean_daily_eur": {
+          "value": 518.0965136665407,
+          "ci95": [
+            490.0357185227404,
+            546.2285372864152
+          ]
+        },
+        "max_mip_gap_D": 0.0060768706835063,
+        "episodes_excluded_from_score_D": 0,
+        "episodes_U_D_below_J_L": 0
+      },
+      "controllers": {
+        "da-only": {
+          "n_episodes": 910,
+          "n_rl_seeds": 0,
+          "score": {
+            "iqm": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "mean": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "median": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 315.17593759779743,
+            "ci95": [
+              295.0270145745272,
+              336.4423776742986
+            ]
+          },
+          "cvar5_daily_profit_eur": 127.59573282932097,
+          "reserve_deliverability": 0.8907265211972993,
+          "penalties_eur_per_day": 0.8354433183815286,
+          "cost_kw_per_day": 167.08866367630569,
+          "equivalent_full_cycles_per_day": 0.8469771228126557,
+          "curtailment_kwh_per_day": 60.210438896286135,
+          "decision_time_ms_per_step": 0.13522782078037407,
+          "components_eur_per_day": {
+            "dam_eur": 193.57238691592644,
+            "id_eur": 0.0,
+            "afrr_capacity_eur": 158.7966315112379,
+            "afrr_activation_eur": 2.0408792021582305,
+            "imbalance_eur": 10.605195013214876,
+            "degradation_eur": 9.341734176062184,
+            "penalties_eur": 0.8354433183815286,
+            "terminal_value_eur": -39.661977550296214
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": 0.1272779304029304,
+            "mean_imbalance_kwh_per_day": 188.03336801700158,
+            "correlation_with_id_minus_imbalance_price": -0.014566538265465443
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 1491.4630104128457,
+            "metered_kwh_per_day": 1679.4963784298475,
+            "share_steps_short": 0.29953067765567765,
+            "share_steps_long": 0.5257440476190476
+          },
+          "score_D": {
+            "iqm": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "mean": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "median": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "da-opt-rbc": {
+          "n_episodes": 910,
+          "n_rl_seeds": 0,
+          "score": {
+            "iqm": {
+              "value": -0.0019482754823283669,
+              "ci95": [
+                -0.0033020732202196364,
+                -0.0005182961195888688
+              ]
+            },
+            "mean": {
+              "value": -0.0010157614687174223,
+              "ci95": [
+                -0.0026947866176160345,
+                0.0006666656514624762
+              ]
+            },
+            "median": {
+              "value": -0.00181664276594945,
+              "ci95": [
+                -0.0030228528933308497,
+                -0.00097518747692545
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 314.5011880354214,
+            "ci95": [
+              294.6652502391801,
+              334.93651893177986
+            ]
+          },
+          "cvar5_daily_profit_eur": 133.95035243831745,
+          "reserve_deliverability": 0.8964625671474484,
+          "penalties_eur_per_day": 0.7917507040140105,
+          "cost_kw_per_day": 158.35014080280212,
+          "equivalent_full_cycles_per_day": 0.8494574655400239,
+          "curtailment_kwh_per_day": 60.375508390490786,
+          "decision_time_ms_per_step": 0.14434216731934463,
+          "components_eur_per_day": {
+            "dam_eur": 193.57238691592644,
+            "id_eur": -0.713184959470865,
+            "afrr_capacity_eur": 158.7966315112379,
+            "afrr_activation_eur": 2.0408792021582305,
+            "imbalance_eur": 12.03092775353184,
+            "degradation_eur": 9.369091116173692,
+            "penalties_eur": 0.7917507040140105,
+            "terminal_value_eur": -41.06561056777436
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": 0.12024954212454211,
+            "mean_imbalance_kwh_per_day": 198.45555797448975,
+            "correlation_with_id_minus_imbalance_price": -0.007079468813002634
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 1491.175104442378,
+            "metered_kwh_per_day": 1689.6306624168678,
+            "share_steps_short": 0.2995535714285714,
+            "share_steps_long": 0.5228594322344322
+          },
+          "score_D": {
+            "iqm": {
+              "value": -0.008766675916610489,
+              "ci95": [
+                -0.014303282100376832,
+                -0.00314633348220743
+              ]
+            },
+            "mean": {
+              "value": -0.011387258140933337,
+              "ci95": [
+                -0.02005789749129762,
+                -0.0026847116516044464
+              ]
+            },
+            "median": {
+              "value": -0.0085385485633996,
+              "ci95": [
+                -0.0128754591731316,
+                -0.0040247643693506
+              ]
+            }
+          }
+        },
+        "da-opt-rt-mpc": {
+          "n_episodes": 910,
+          "n_rl_seeds": 0,
+          "score": {
+            "iqm": {
+              "value": -0.0046601355353400944,
+              "ci95": [
+                -0.006803388928353684,
+                -0.00254101022625582
+              ]
+            },
+            "mean": {
+              "value": -0.004037098222784475,
+              "ci95": [
+                -0.006192119690927799,
+                -0.0019025451838122211
+              ]
+            },
+            "median": {
+              "value": -0.0042826204373276,
+              "ci95": [
+                -0.006123900809126,
+                -0.001417566530625
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 313.16063658729644,
+            "ci95": [
+              293.1082879163131,
+              333.79843666631064
+            ]
+          },
+          "cvar5_daily_profit_eur": 128.35758761426604,
+          "reserve_deliverability": 0.9400885774677739,
+          "penalties_eur_per_day": 0.42910966717085264,
+          "cost_kw_per_day": 85.82193343417053,
+          "equivalent_full_cycles_per_day": 0.7815939838905749,
+          "curtailment_kwh_per_day": 60.25457219128055,
+          "decision_time_ms_per_step": 28.491206524514137,
+          "components_eur_per_day": {
+            "dam_eur": 193.57238691592644,
+            "id_eur": -0.713184959470865,
+            "afrr_capacity_eur": 158.7966315112379,
+            "afrr_activation_eur": 2.0408792021582305,
+            "imbalance_eur": 2.8209109783237682,
+            "degradation_eur": 8.620590845321095,
+            "penalties_eur": 0.42910966717085264,
+            "terminal_value_eur": -34.30728654838709
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": -0.5009958791208792,
+            "mean_imbalance_kwh_per_day": 143.54937301256768,
+            "correlation_with_id_minus_imbalance_price": -0.02126270476099196
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 1491.175104442378,
+            "metered_kwh_per_day": 1634.7244774549456,
+            "share_steps_short": 0.5809409340659341,
+            "share_steps_long": 0.15695970695970696
+          },
+          "score_D": {
+            "iqm": {
+              "value": -0.020258617402155003,
+              "ci95": [
+                -0.028963566579959847,
+                -0.010992660754817285
+              ]
+            },
+            "mean": {
+              "value": -0.026800691979023072,
+              "ci95": [
+                -0.03657030806083116,
+                -0.01645640903618469
+              ]
+            },
+            "median": {
+              "value": -0.01680188108548055,
+              "ci95": [
+                -0.024470052899974976,
+                -0.00730800521728925
+              ]
+            }
+          }
+        },
+        "da-opt-id-mpc": {
+          "n_episodes": 910,
+          "n_rl_seeds": 0,
+          "score": {
+            "iqm": {
+              "value": -0.0013826450049561959,
+              "ci95": [
+                -0.004052094098362146,
+                0.0013585291849583284
+              ]
+            },
+            "mean": {
+              "value": -0.0012316526291284242,
+              "ci95": [
+                -0.005095257946123084,
+                0.0027227686980441463
+              ]
+            },
+            "median": {
+              "value": -0.0023734127254708,
+              "ci95": [
+                -0.0045087808055662,
+                -0.0001071346377692
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 308.42336216093355,
+            "ci95": [
+              287.3707312521896,
+              329.4780661561294
+            ]
+          },
+          "cvar5_daily_profit_eur": 91.201010313556,
+          "reserve_deliverability": 0.8676732990769668,
+          "penalties_eur_per_day": 1.0176352032891653,
+          "cost_kw_per_day": 203.52704065783303,
+          "equivalent_full_cycles_per_day": 0.8346962779030171,
+          "curtailment_kwh_per_day": 60.44671906145794,
+          "decision_time_ms_per_step": 1.3631291032000574,
+          "components_eur_per_day": {
+            "dam_eur": 193.57238691592644,
+            "id_eur": 114.60339413043457,
+            "afrr_capacity_eur": 158.7966315112379,
+            "afrr_activation_eur": 2.0408792021582305,
+            "imbalance_eur": -105.04062418863364,
+            "degradation_eur": 9.206282597131324,
+            "penalties_eur": 1.0176352032891653,
+            "terminal_value_eur": -45.32538760976944
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": -0.10816163003663001,
+            "mean_imbalance_kwh_per_day": -390.6970303539404,
+            "correlation_with_id_minus_imbalance_price": 0.023051784681579524
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 2119.4189309939634,
+            "metered_kwh_per_day": 1728.7219006400235,
+            "share_steps_short": 0.38848443223443224,
+            "share_steps_long": 0.4279418498168498
+          },
+          "score_D": {
+            "iqm": {
+              "value": -0.008509882237974753,
+              "ci95": [
+                -0.020660014846996647,
+                0.0035510849639715037
+              ]
+            },
+            "mean": {
+              "value": -0.018167755765974125,
+              "ci95": [
+                -0.03781779209870749,
+                0.0011048301645599373
+              ]
+            },
+            "median": {
+              "value": -0.009203807313221051,
+              "ci95": [
+                -0.0177607263348235,
+                2.3291913959200007e-05
+              ]
+            }
+          }
+        },
+        "da-opt-mpc": {
+          "n_episodes": 910,
+          "n_rl_seeds": 0,
+          "score": {
+            "iqm": {
+              "value": -0.000346132839047504,
+              "ci95": [
+                -0.0036357372827941947,
+                0.0028294752083150897
+              ]
+            },
+            "mean": {
+              "value": 0.0012688089725096646,
+              "ci95": [
+                -0.002448825468220088,
+                0.004959116132019348
+              ]
+            },
+            "median": {
+              "value": -0.0009086749384914,
+              "ci95": [
+                -0.0051110354124923995,
+                0.0018700798122973092
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 312.5919971464748,
+            "ci95": [
+              292.16303672126224,
+              333.55084031338254
+            ]
+          },
+          "cvar5_daily_profit_eur": 124.36674984772517,
+          "reserve_deliverability": 0.9140320869556632,
+          "penalties_eur_per_day": 0.6586577848289378,
+          "cost_kw_per_day": 131.73122162455408,
+          "equivalent_full_cycles_per_day": 0.8018754994192244,
+          "curtailment_kwh_per_day": 60.54964515737701,
+          "decision_time_ms_per_step": 28.953776216868903,
+          "components_eur_per_day": {
+            "dam_eur": 193.57238691592644,
+            "id_eur": 114.60339413043457,
+            "afrr_capacity_eur": 158.7966315112379,
+            "afrr_activation_eur": 2.0408792021582305,
+            "imbalance_eur": -105.6529302452147,
+            "degradation_eur": 8.844285820844336,
+            "penalties_eur": 0.6586577848289378,
+            "terminal_value_eur": -41.265420762394356
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": -0.5644001831501831,
+            "mean_imbalance_kwh_per_day": -427.84709739784245,
+            "correlation_with_id_minus_imbalance_price": 0.011011043970508949
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 2119.4189309939634,
+            "metered_kwh_per_day": 1691.5718335961215,
+            "share_steps_short": 0.6071199633699633,
+            "share_steps_long": 0.1345352564102564
+          },
+          "score_D": {
+            "iqm": {
+              "value": -0.006316414702302061,
+              "ci95": [
+                -0.019668688549340056,
+                0.00711331732903198
+              ]
+            },
+            "mean": {
+              "value": -0.00916506564423159,
+              "ci95": [
+                -0.0265497967344766,
+                0.00842607349153358
+              ]
+            },
+            "median": {
+              "value": -0.004635907744397301,
+              "ci95": [
+                -0.0210613963749631,
+                0.0089776081644494
+              ]
+            }
+          }
+        },
+        "da-opt-daid-mpc": {
+          "n_episodes": 910,
+          "n_rl_seeds": 0,
+          "score": {
+            "iqm": {
+              "value": -0.011128622363507833,
+              "ci95": [
+                -0.014197353529119007,
+                -0.008166596816461867
+              ]
+            },
+            "mean": {
+              "value": -0.01317844013145318,
+              "ci95": [
+                -0.016138069823136134,
+                -0.010315962373518138
+              ]
+            },
+            "median": {
+              "value": -0.01071291606586205,
+              "ci95": [
+                -0.0140200868536661,
+                -0.0076328655502027
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 305.0248122961176,
+            "ci95": [
+              284.904071069905,
+              325.6096646384881
+            ]
+          },
+          "cvar5_daily_profit_eur": 135.81307046211003,
+          "reserve_deliverability": 0.9482476970159368,
+          "penalties_eur_per_day": 0.3749426676522567,
+          "cost_kw_per_day": 74.98182670578187,
+          "equivalent_full_cycles_per_day": 0.9467183391623106,
+          "curtailment_kwh_per_day": 216.34578371875443,
+          "decision_time_ms_per_step": 2.324035360553411,
+          "components_eur_per_day": {
+            "dam_eur": 193.57238691592644,
+            "id_eur": -7.159447237454977,
+            "afrr_capacity_eur": 158.7966315112379,
+            "afrr_activation_eur": 2.0408792021582305,
+            "imbalance_eur": -19.19140238181043,
+            "degradation_eur": 10.441829921790703,
+            "penalties_eur": 0.3749426676522567,
+            "terminal_value_eur": -12.217463124496579
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": -0.018772893772893776,
+            "mean_imbalance_kwh_per_day": -26.595393620002216,
+            "correlation_with_id_minus_imbalance_price": -0.009485218142595076
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 1288.682162995024,
+            "metered_kwh_per_day": 1262.0867693750222,
+            "share_steps_short": 0.3825663919413919,
+            "share_steps_long": 0.38495879120879123
+          },
+          "score_D": {
+            "iqm": {
+              "value": -0.05035424536289771,
+              "ci95": [
+                -0.06408003354764225,
+                -0.03682078577473208
+              ]
+            },
+            "mean": {
+              "value": -0.07962417083028868,
+              "ci95": [
+                -0.09455366297935026,
+                -0.06530290656616956
+              ]
+            },
+            "median": {
+              "value": -0.041855243311413604,
+              "ci95": [
+                -0.058741747004405,
+                -0.030183502714358483
+              ]
+            }
+          }
+        },
+        "da-opt-daid-mpc-rt-mpc": {
+          "n_episodes": 910,
+          "n_rl_seeds": 0,
+          "score": {
+            "iqm": {
+              "value": -0.01185336291764433,
+              "ci95": [
+                -0.014477009618030896,
+                -0.009089234104595799
+              ]
+            },
+            "mean": {
+              "value": -0.01456779143392134,
+              "ci95": [
+                -0.017490706649702068,
+                -0.011659155944502845
+              ]
+            },
+            "median": {
+              "value": -0.01031462885795395,
+              "ci95": [
+                -0.0130106767023619,
+                -0.0082686239794548
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 304.05947391526195,
+            "ci95": [
+              284.5966133360708,
+              323.99406684939055
+            ]
+          },
+          "cvar5_daily_profit_eur": 132.331277980031,
+          "reserve_deliverability": 0.9321974876831478,
+          "penalties_eur_per_day": 0.4781960072206117,
+          "cost_kw_per_day": 95.63534501993739,
+          "equivalent_full_cycles_per_day": 0.9331775678696148,
+          "curtailment_kwh_per_day": 216.96251998332696,
+          "decision_time_ms_per_step": 29.76821980913471,
+          "components_eur_per_day": {
+            "dam_eur": 193.57238691592644,
+            "id_eur": -12.708389003436261,
+            "afrr_capacity_eur": 158.7966315112379,
+            "afrr_activation_eur": 2.0408792021582305,
+            "imbalance_eur": -7.046815030167147,
+            "degradation_eur": 10.292481984817913,
+            "penalties_eur": 0.4781960072206117,
+            "terminal_value_eur": -19.824541688418705
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": -0.4127174908424908,
+            "mean_imbalance_kwh_per_day": 78.72499779721629,
+            "correlation_with_id_minus_imbalance_price": -0.008288397463125095
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 1250.9809635700756,
+            "metered_kwh_per_day": 1329.7059613672918,
+            "share_steps_short": 0.6427312271062271,
+            "share_steps_long": 0.26691849816849816
+          },
+          "score_D": {
+            "iqm": {
+              "value": -0.05352400575461146,
+              "ci95": [
+                -0.06594088386578359,
+                -0.041816284480946264
+              ]
+            },
+            "mean": {
+              "value": -0.08609903546717732,
+              "ci95": [
+                -0.100680535608093,
+                -0.07219329473522945
+              ]
+            },
+            "median": {
+              "value": -0.04609797384204725,
+              "ci95": [
+                -0.057574271295533476,
+                -0.0345314255691443
+              ]
+            }
+          }
+        },
+        "da-opt-ppo": {
+          "n_episodes": 4550,
+          "n_rl_seeds": 5,
+          "score": {
+            "iqm": {
+              "value": -0.06309196242547338,
+              "ci95": [
+                -0.06771201991333578,
+                -0.05846023214958194
+              ]
+            },
+            "mean": {
+              "value": -0.0586159536460859,
+              "ci95": [
+                -0.06291968633900943,
+                -0.05424044150345544
+              ]
+            },
+            "median": {
+              "value": -0.0633207907030736,
+              "ci95": [
+                -0.0695567691758526,
+                -0.05650154534007208
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 262.1678474255667,
+            "ci95": [
+              238.3273157244974,
+              286.29930880327925
+            ]
+          },
+          "cvar5_daily_profit_eur": -69.4223671379736,
+          "reserve_deliverability": 0.9288602185567022,
+          "penalties_eur_per_day": 1.528469511969106,
+          "cost_kw_per_day": 305.69390239382125,
+          "equivalent_full_cycles_per_day": 0.3700004045677579,
+          "curtailment_kwh_per_day": 61.88323303297451,
+          "decision_time_ms_per_step": 0.27959757220947057,
+          "components_eur_per_day": {
+            "dam_eur": 193.57238691592642,
+            "id_eur": 49.215696914055066,
+            "afrr_capacity_eur": 158.79663151123788,
+            "afrr_activation_eur": 2.040879202158231,
+            "imbalance_eur": -140.41133462741988,
+            "degradation_eur": 4.080919462180086,
+            "penalties_eur": 1.528469511969106,
+            "terminal_value_eur": 4.56297648375819
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": -0.05660714285714287,
+            "mean_imbalance_kwh_per_day": -458.3766018130338,
+            "correlation_with_id_minus_imbalance_price": -0.014332867160992269
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 1779.7598489462819,
+            "metered_kwh_per_day": 1321.3832471332482,
+            "share_steps_short": 0.5283035714285714,
+            "share_steps_long": 0.47169642857142857
+          },
+          "score_D": {
+            "iqm": {
+              "value": -0.25032406449714284,
+              "ci95": [
+                -0.2678090507015699,
+                -0.23222690350989936
+              ]
+            },
+            "mean": {
+              "value": -0.2612079330783942,
+              "ci95": [
+                -0.28292050522174894,
+                -0.2395242797010952
+              ]
+            },
+            "median": {
+              "value": -0.24529274606636953,
+              "ci95": [
+                -0.26773074953357295,
+                -0.22474472432772674
+              ]
+            }
+          },
+          "score_iqm_per_rl_seed": {
+            "0": -0.07746333653759395,
+            "1": -0.06462743339234106,
+            "2": -0.052975552595394555,
+            "3": -0.0534100249736963,
+            "4": -0.06441990244391531
+          },
+          "score_iqm_std_over_rl_seeds": 0.010067581389151493,
+          "score_D_iqm_std_over_rl_seeds": 0.04810641460231169
+        },
+        "da-opt-sac": {
+          "n_episodes": 4550,
+          "n_rl_seeds": 5,
+          "score": {
+            "iqm": {
+              "value": -0.10908646712132006,
+              "ci95": [
+                -0.11574432917181751,
+                -0.10256349979443405
+              ]
+            },
+            "mean": {
+              "value": -0.15517485389178937,
+              "ci95": [
+                -0.17417381020842485,
+                -0.1383054055440121
+              ]
+            },
+            "median": {
+              "value": -0.1054392144948826,
+              "ci95": [
+                -0.11104181636267195,
+                -0.0995128511027137
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 163.16229534152112,
+            "ci95": [
+              77.58726735346862,
+              227.26492579879078
+            ]
+          },
+          "cvar5_daily_profit_eur": -1384.1667796506301,
+          "reserve_deliverability": 0.7138068542365023,
+          "penalties_eur_per_day": 83.33551725730065,
+          "cost_kw_per_day": 2865.017697934176,
+          "equivalent_full_cycles_per_day": 0.43359728746015386,
+          "curtailment_kwh_per_day": 62.12238376267973,
+          "decision_time_ms_per_step": 0.18434254311689466,
+          "components_eur_per_day": {
+            "dam_eur": 193.57238691592642,
+            "id_eur": 272.2430275129794,
+            "afrr_capacity_eur": 158.79663151123788,
+            "afrr_activation_eur": 2.040879202158231,
+            "imbalance_eur": -390.889845052969,
+            "degradation_eur": 4.782361282041766,
+            "penalties_eur": 83.33551725730065,
+            "terminal_value_eur": 15.517093791530591
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": -0.4228434065934066,
+            "mean_imbalance_kwh_per_day": -2820.247147951761,
+            "correlation_with_id_minus_imbalance_price": 0.008639388337314629
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 4037.14721910249,
+            "metered_kwh_per_day": 1216.9000711507297,
+            "share_steps_short": 0.7114217032967033,
+            "share_steps_long": 0.2885782967032967
+          },
+          "score_D": {
+            "iqm": {
+              "value": -0.4299897446301135,
+              "ci95": [
+                -0.45656926500848977,
+                -0.40338294821787574
+              ]
+            },
+            "mean": {
+              "value": -0.7476501798764645,
+              "ci95": [
+                -0.8401252687567721,
+                -0.6652398635128995
+              ]
+            },
+            "median": {
+              "value": -0.41676806279996254,
+              "ci95": [
+                -0.44607318387375305,
+                -0.39362899605194424
+              ]
+            }
+          },
+          "score_iqm_per_rl_seed": {
+            "0": -0.12046402067984725,
+            "1": -0.09216407531358732,
+            "2": -0.08742452424219108,
+            "3": -0.1247997238923974,
+            "4": -0.11487006292323579
+          },
+          "score_iqm_std_over_rl_seeds": 0.01702124849050846,
+          "score_D_iqm_std_over_rl_seeds": 0.07281866600782395
+        },
+        "da-opt-ppol": {
+          "n_episodes": 4550,
+          "n_rl_seeds": 5,
+          "score": {
+            "iqm": {
+              "value": -0.05935990537331413,
+              "ci95": [
+                -0.06619809927912179,
+                -0.05219547591302612
+              ]
+            },
+            "mean": {
+              "value": -0.04532909725606515,
+              "ci95": [
+                -0.05117106816587367,
+                -0.0393889072178434
+              ]
+            },
+            "median": {
+              "value": -0.056276768686623596,
+              "ci95": [
+                -0.0636154350165988,
+                -0.05102139200211942
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 266.51405600761825,
+            "ci95": [
+              235.57983295842774,
+              298.28462783957735
+            ]
+          },
+          "cvar5_daily_profit_eur": -219.195199735555,
+          "reserve_deliverability": 0.9851340951384154,
+          "penalties_eur_per_day": 0.14257882677090172,
+          "cost_kw_per_day": 28.515765354180342,
+          "equivalent_full_cycles_per_day": 0.418849702110803,
+          "curtailment_kwh_per_day": 60.08192598087705,
+          "decision_time_ms_per_step": 0.2314648359523394,
+          "components_eur_per_day": {
+            "dam_eur": 193.57238691592642,
+            "id_eur": 282.5252404229705,
+            "afrr_capacity_eur": 158.79663151123788,
+            "afrr_activation_eur": 2.040879202158231,
+            "imbalance_eur": -359.3174998138125,
+            "degradation_eur": 4.619702789431102,
+            "penalties_eur": 0.14257882677090172,
+            "terminal_value_eur": -6.341300614660337
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": -0.3628205128205128,
+            "mean_imbalance_kwh_per_day": -2449.4526151410473,
+            "correlation_with_id_minus_imbalance_price": -0.008883839435534448
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 3860.0293807556095,
+            "metered_kwh_per_day": 1410.5767656145626,
+            "share_steps_short": 0.6814102564102564,
+            "share_steps_long": 0.31858974358974357
+          },
+          "score_D": {
+            "iqm": {
+              "value": -0.22643223897105003,
+              "ci95": [
+                -0.25514512669160067,
+                -0.1974261196249079
+              ]
+            },
+            "mean": {
+              "value": -0.23322857038889486,
+              "ci95": [
+                -0.26413651206142763,
+                -0.2022804399994167
+              ]
+            },
+            "median": {
+              "value": -0.2214881121298461,
+              "ci95": [
+                -0.24830693072882193,
+                -0.19576123024691455
+              ]
+            }
+          },
+          "score_iqm_per_rl_seed": {
+            "0": -0.07291489461205976,
+            "1": -0.08773160476426674,
+            "2": -0.046895622770028206,
+            "3": -0.06911336607576751,
+            "4": -0.025997935645081433
+          },
+          "score_iqm_std_over_rl_seeds": 0.024214390340305286,
+          "score_D_iqm_std_over_rl_seeds": 0.09443347146746653
+        },
+        "da-opt-daid-resppo": {
+          "n_episodes": 4550,
+          "n_rl_seeds": 5,
+          "score": {
+            "iqm": {
+              "value": -0.02133349456567805,
+              "ci95": [
+                -0.023054612020734087,
+                -0.01958602138372781
+              ]
+            },
+            "mean": {
+              "value": -0.02514233716152451,
+              "ci95": [
+                -0.026783200932315513,
+                -0.023500121129994722
+              ]
+            },
+            "median": {
+              "value": -0.019907909619611502,
+              "ci95": [
+                -0.021770935928536073,
+                -0.01775398960534525
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 294.1623852103024,
+            "ci95": [
+              274.4374774176268,
+              314.6099162715722
+            ]
+          },
+          "cvar5_daily_profit_eur": 117.10989171633719,
+          "reserve_deliverability": 0.9661313948389809,
+          "penalties_eur_per_day": 0.22647983786815065,
+          "cost_kw_per_day": 45.295967573630136,
+          "equivalent_full_cycles_per_day": 1.0149090952292417,
+          "curtailment_kwh_per_day": 225.00645925502988,
+          "decision_time_ms_per_step": 2.5296887636855674,
+          "components_eur_per_day": {
+            "dam_eur": 193.57238691592642,
+            "id_eur": -7.338112001826595,
+            "afrr_capacity_eur": 158.79663151123788,
+            "afrr_activation_eur": 2.040879202158231,
+            "imbalance_eur": -51.52881833257472,
+            "degradation_eur": 11.193939865830924,
+            "penalties_eur": 0.22647983786815065,
+            "terminal_value_eur": 10.03983761908024
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": -0.12184065934065934,
+            "mean_imbalance_kwh_per_day": -206.95564522725385,
+            "correlation_with_id_minus_imbalance_price": -0.0024489955847247172
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 1252.4541370825364,
+            "metered_kwh_per_day": 1045.498491855282,
+            "share_steps_short": 0.5608653846153846,
+            "share_steps_long": 0.43875686813186815
+          },
+          "score_D": {
+            "iqm": {
+              "value": -0.08938574507011095,
+              "ci95": [
+                -0.09717429751824556,
+                -0.08196109095846793
+              ]
+            },
+            "mean": {
+              "value": -0.1339830340014875,
+              "ci95": [
+                -0.142431184771391,
+                -0.12538996417950818
+              ]
+            },
+            "median": {
+              "value": -0.0792074926041101,
+              "ci95": [
+                -0.08879487735682945,
+                -0.0712340791824023
+              ]
+            }
+          },
+          "score_iqm_per_rl_seed": {
+            "0": -0.018845978714752448,
+            "1": -0.030304447239097684,
+            "2": -0.01627286691612066,
+            "3": -0.028967906272067124,
+            "4": -0.012749009185425134
+          },
+          "score_iqm_std_over_rl_seeds": 0.007813587760446793,
+          "score_D_iqm_std_over_rl_seeds": 0.029012549735547812
+        }
+      },
+      "layer_attribution": {
+        "n_paired_episodes": 910,
+        "delta_id": {
+          "value": 0.00254500801744157,
+          "ci95": [
+            -0.008147685120602335,
+            0.013567552968585165
+          ]
+        },
+        "delta_rt": {
+          "value": -0.00026043757621448257,
+          "ci95": [
+            -0.004625703893617316,
+            0.003980145260477312
+          ]
+        },
+        "interaction": {
+          "value": 0.005521798355705141,
+          "ci95": [
+            0.0024880820912632144,
+            0.008748847054254607
+          ]
+        }
+      },
+      "layer_attribution_D": {
+        "n_paired_episodes": 910,
+        "delta_id": {
+          "value": 0.005427564354875352,
+          "ci95": [
+            -0.043237511208050444,
+            0.05531763112947469
+          ]
+        },
+        "delta_rt": {
+          "value": -0.003205371858173605,
+          "ci95": [
+            -0.02307823958256407,
+            0.01723158370059742
+          ]
+        },
+        "interaction": {
+          "value": 0.024416123959832264,
+          "ci95": [
+            0.011378086151929706,
+            0.03783381193101703
+          ]
+        }
+      }
+    },
+    "validation": {
+      "n_days": 61,
+      "n_activation_seeds": 10,
+      "date_range": [
+        "2025-08-01",
+        "2025-09-30"
+      ],
+      "anchors": {
+        "U_mean_daily_eur": {
+          "value": 1200.01809910644,
+          "ci95": [
+            1143.8284192885078,
+            1260.1732573123475
+          ]
+        },
+        "U_rep_mean_daily_eur": {
+          "value": 1142.376303204749,
+          "ci95": [
+            1080.2512201740153,
+            1208.8385202082525
+          ]
+        },
+        "J_L_mean_daily_eur": {
+          "value": 321.91951002862197,
+          "ci95": [
+            303.4281555375566,
+            340.32449211793875
+          ]
+        },
+        "relative_gap_U_minus_U_rep_over_U": 0.048034105439419605,
+        "max_mip_gap": 0.0001334553045126,
+        "episodes_excluded_from_score": 0,
+        "days_with_an_excluded_episode": 0
+      },
+      "controllers": {
+        "da-only": {
+          "n_episodes": 610,
+          "n_rl_seeds": 0,
+          "score": {
+            "iqm": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "mean": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "median": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 321.91951002862197,
+            "ci95": [
+              303.4281555375566,
+              340.32449211793875
+            ]
+          },
+          "cvar5_daily_profit_eur": 186.41474932684739,
+          "reserve_deliverability": 0.8929568310229794,
+          "penalties_eur_per_day": 0.8792956579469211,
+          "cost_kw_per_day": 175.85913158938425,
+          "equivalent_full_cycles_per_day": 0.9473488268179749,
+          "curtailment_kwh_per_day": 667.1419186892072,
+          "decision_time_ms_per_step": 0.1661727127872246,
+          "components_eur_per_day": {
+            "dam_eur": 198.7580990473086,
+            "id_eur": 0.0,
+            "afrr_capacity_eur": 157.33132428288818,
+            "afrr_activation_eur": -0.5515657441275921,
+            "imbalance_eur": 4.712958976876713,
+            "degradation_eur": 10.448783885388853,
+            "penalties_eur": 0.8792956579469211,
+            "terminal_value_eur": -27.00322699098818
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": -0.05870901639344262,
+            "mean_imbalance_kwh_per_day": 94.83030261778909,
+            "correlation_with_id_minus_imbalance_price": -0.015983258327657394
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 2179.638584727911,
+            "metered_kwh_per_day": 2274.4688873457003,
+            "share_steps_short": 0.3763831967213115,
+            "share_steps_long": 0.4706454918032787
+          }
+        },
+        "da-opt-rbc": {
+          "n_episodes": 610,
+          "n_rl_seeds": 0,
+          "score": {
+            "iqm": {
+              "value": -0.0004119629911975568,
+              "ci95": [
+                -0.0012221974508341172,
+                0.00039249500645597565
+              ]
+            },
+            "mean": {
+              "value": 2.5013528352713725e-05,
+              "ci95": [
+                -0.00098130174382008,
+                0.0010526495631310406
+              ]
+            },
+            "median": {
+              "value": -6.792557450709478e-05,
+              "ci95": [
+                -0.0007700870770704,
+                0.0004606122130396
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 322.52616930520946,
+            "ci95": [
+              303.645566902762,
+              341.42561661538434
+            ]
+          },
+          "cvar5_daily_profit_eur": 187.2510556033398,
+          "reserve_deliverability": 0.89265900616464,
+          "penalties_eur_per_day": 0.8781618145529707,
+          "cost_kw_per_day": 175.63236291059417,
+          "equivalent_full_cycles_per_day": 0.9563764613149115,
+          "curtailment_kwh_per_day": 667.0663911588113,
+          "decision_time_ms_per_step": 0.17595388201636195,
+          "components_eur_per_day": {
+            "dam_eur": 198.7580990473086,
+            "id_eur": -1.5721584927537309,
+            "afrr_capacity_eur": 157.33132428288818,
+            "afrr_activation_eur": -0.5515657441275921,
+            "imbalance_eur": 6.798058844095183,
+            "degradation_eur": 10.548354180072813,
+            "penalties_eur": 0.8781618145529707,
+            "terminal_value_eur": -26.811072637575318
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": -0.07814207650273224,
+            "mean_imbalance_kwh_per_day": 104.20951653057588,
+            "correlation_with_id_minus_imbalance_price": -0.012357405323248081
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 2168.0375038725792,
+            "metered_kwh_per_day": 2272.2470204031556,
+            "share_steps_short": 0.396943306010929,
+            "share_steps_long": 0.4609289617486339
+          }
+        },
+        "da-opt-rt-mpc": {
+          "n_episodes": 610,
+          "n_rl_seeds": 0,
+          "score": {
+            "iqm": {
+              "value": -0.008681509345090963,
+              "ci95": [
+                -0.010108043642925538,
+                -0.007285333762793695
+              ]
+            },
+            "mean": {
+              "value": -0.009016714135423754,
+              "ci95": [
+                -0.010548982098030681,
+                -0.007479408750370425
+              ]
+            },
+            "median": {
+              "value": -0.00885712610326975,
+              "ci95": [
+                -0.01060097425708492,
+                -0.0067472224346262506
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 314.92155057325084,
+            "ci95": [
+              296.596233048576,
+              334.0571369972881
+            ]
+          },
+          "cvar5_daily_profit_eur": 189.07555770968287,
+          "reserve_deliverability": 0.915195128516146,
+          "penalties_eur_per_day": 0.6490487137853301,
+          "cost_kw_per_day": 129.809742757066,
+          "equivalent_full_cycles_per_day": 0.8647908266298865,
+          "curtailment_kwh_per_day": 667.3901964438832,
+          "decision_time_ms_per_step": 28.319882849221266,
+          "components_eur_per_day": {
+            "dam_eur": 198.7580990473086,
+            "id_eur": -1.5721584927537309,
+            "afrr_capacity_eur": 157.33132428288818,
+            "afrr_activation_eur": -0.5515657441275921,
+            "imbalance_eur": -3.829539292691444,
+            "degradation_eur": 9.538210422314334,
+            "penalties_eur": 0.6490487137853301,
+            "terminal_value_eur": -25.02735009127358
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": -0.5382684426229508,
+            "mean_imbalance_kwh_per_day": 96.87943358583162,
+            "correlation_with_id_minus_imbalance_price": -0.014337133211013592
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 2168.0375038725792,
+            "metered_kwh_per_day": 2264.916937458411,
+            "share_steps_short": 0.5939890710382514,
+            "share_steps_long": 0.2040983606557377
+          }
+        },
+        "da-opt-id-mpc": {
+          "n_episodes": 610,
+          "n_rl_seeds": 0,
+          "score": {
+            "iqm": {
+              "value": 0.00670810925202427,
+              "ci95": [
+                0.004317707120382816,
+                0.009620576328056204
+              ]
+            },
+            "mean": {
+              "value": 0.012532029908247519,
+              "ci95": [
+                0.008875488343801346,
+                0.01618327123681107
+              ]
+            },
+            "median": {
+              "value": 0.00380376877663545,
+              "ci95": [
+                0.0021462638144549,
+                0.00600916339883595
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 332.9093762063624,
+            "ci95": [
+              310.5958998287672,
+              355.5455506953465
+            ]
+          },
+          "cvar5_daily_profit_eur": 161.47139791923692,
+          "reserve_deliverability": 0.8872474023649611,
+          "penalties_eur_per_day": 0.9331537052713347,
+          "cost_kw_per_day": 186.63074105426696,
+          "equivalent_full_cycles_per_day": 0.9706932987886935,
+          "curtailment_kwh_per_day": 667.1621184399974,
+          "decision_time_ms_per_step": 1.4048853302545252,
+          "components_eur_per_day": {
+            "dam_eur": 198.7580990473086,
+            "id_eur": 59.55506311523316,
+            "afrr_capacity_eur": 157.33132428288818,
+            "afrr_activation_eur": -0.5515657441275921,
+            "imbalance_eur": -40.54410986700461,
+            "degradation_eur": 10.70626173898989,
+            "penalties_eur": 0.9331537052713347,
+            "terminal_value_eur": -30.000019183674116
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": -0.22079918032786885,
+            "mean_imbalance_kwh_per_day": -173.990364138142,
+            "correlation_with_id_minus_imbalance_price": -0.025971649100003536
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 2478.4246162116106,
+            "metered_kwh_per_day": 2304.434252073469,
+            "share_steps_short": 0.46209016393442626,
+            "share_steps_long": 0.3886782786885246
+          }
+        },
+        "da-opt-mpc": {
+          "n_episodes": 610,
+          "n_rl_seeds": 0,
+          "score": {
+            "iqm": {
+              "value": 0.000969772617985796,
+              "ci95": [
+                -0.0014932380622569449,
+                0.003630200355400444
+              ]
+            },
+            "mean": {
+              "value": 0.002928655912883658,
+              "ci95": [
+                -0.0009399944050356473,
+                0.006998571927288151
+              ]
+            },
+            "median": {
+              "value": -0.0010711452147832501,
+              "ci95": [
+                -0.002448675645618063,
+                0.0019917970601148003
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 324.701900752858,
+            "ci95": [
+              302.93797837021253,
+              346.95462351519257
+            ]
+          },
+          "cvar5_daily_profit_eur": 158.4526588909514,
+          "reserve_deliverability": 0.9108088831331892,
+          "penalties_eur_per_day": 0.6994463085903853,
+          "cost_kw_per_day": 139.88926171807705,
+          "equivalent_full_cycles_per_day": 0.8875973677454962,
+          "curtailment_kwh_per_day": 667.581243167811,
+          "decision_time_ms_per_step": 28.4376694397323,
+          "components_eur_per_day": {
+            "dam_eur": 198.7580990473086,
+            "id_eur": 59.55506311523316,
+            "afrr_capacity_eur": 157.33132428288818,
+            "afrr_activation_eur": -0.5515657441275921,
+            "imbalance_eur": -50.85015560985302,
+            "degradation_eur": 9.789755167548948,
+            "penalties_eur": 0.6994463085903853,
+            "terminal_value_eur": -29.05166286245198
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": -0.5779030054644809,
+            "mean_imbalance_kwh_per_day": -174.964804684338,
+            "correlation_with_id_minus_imbalance_price": -0.022413215344438395
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 2478.4246162116106,
+            "metered_kwh_per_day": 2303.459811527274,
+            "share_steps_short": 0.6036031420765028,
+            "share_steps_long": 0.18541666666666667
+          }
+        },
+        "da-opt-daid-mpc": {
+          "n_episodes": 610,
+          "n_rl_seeds": 0,
+          "score": {
+            "iqm": {
+              "value": -0.010162442852890696,
+              "ci95": [
+                -0.013825159305310064,
+                -0.006493886944455134
+              ]
+            },
+            "mean": {
+              "value": -0.008697539407089984,
+              "ci95": [
+                -0.012231944285351926,
+                -0.005128331799282439
+              ]
+            },
+            "median": {
+              "value": -0.010973490379251001,
+              "ci95": [
+                -0.0152041653867042,
+                -0.007124832505740432
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 315.8746426137045,
+            "ci95": [
+              296.8667126185542,
+              335.761041728435
+            ]
+          },
+          "cvar5_daily_profit_eur": 191.93478082933083,
+          "reserve_deliverability": 0.9439052538887854,
+          "penalties_eur_per_day": 0.44593284144392153,
+          "cost_kw_per_day": 89.1865682887843,
+          "equivalent_full_cycles_per_day": 0.9762609134725766,
+          "curtailment_kwh_per_day": 756.0563482339379,
+          "decision_time_ms_per_step": 2.328242669526387,
+          "components_eur_per_day": {
+            "dam_eur": 198.7580990473086,
+            "id_eur": 13.572349521738364,
+            "afrr_capacity_eur": 157.33132428288818,
+            "afrr_activation_eur": -0.5515657441275921,
+            "imbalance_eur": -19.800438132456357,
+            "degradation_eur": 10.767669745145783,
+            "penalties_eur": 0.44593284144392153,
+            "terminal_value_eur": -22.22152377505697
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": 0.014583333333333337,
+            "mean_imbalance_kwh_per_day": 91.00552855454833,
+            "correlation_with_id_minus_imbalance_price": -0.02242716324581
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 2045.6236969897855,
+            "metered_kwh_per_day": 2136.6292255443336,
+            "share_steps_short": 0.38903688524590163,
+            "share_steps_long": 0.3894467213114754
+          }
+        },
+        "da-opt-daid-mpc-rt-mpc": {
+          "n_episodes": 610,
+          "n_rl_seeds": 0,
+          "score": {
+            "iqm": {
+              "value": -0.012201916784052372,
+              "ci95": [
+                -0.0157609422340298,
+                -0.00852952235338757
+              ]
+            },
+            "mean": {
+              "value": -0.01081574345949433,
+              "ci95": [
+                -0.014305071640882015,
+                -0.0072528268531333855
+              ]
+            },
+            "median": {
+              "value": -0.0124050857138669,
+              "ci95": [
+                -0.0166284649586975,
+                -0.0079035109493807
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 313.27431927151935,
+            "ci95": [
+              294.08053902537534,
+              333.11281274091914
+            ]
+          },
+          "cvar5_daily_profit_eur": 170.78803863487244,
+          "reserve_deliverability": 0.9172783165636585,
+          "penalties_eur_per_day": 0.6322793460384937,
+          "cost_kw_per_day": 126.45586920769875,
+          "equivalent_full_cycles_per_day": 0.9707996017926559,
+          "curtailment_kwh_per_day": 771.5403313055889,
+          "decision_time_ms_per_step": 28.945932600385714,
+          "components_eur_per_day": {
+            "dam_eur": 198.7580990473086,
+            "id_eur": 12.93547382626702,
+            "afrr_capacity_eur": 157.33132428288818,
+            "afrr_activation_eur": -0.5515657441275921,
+            "imbalance_eur": -18.6931843519491,
+            "degradation_eur": 10.707434207972097,
+            "penalties_eur": 0.6322793460384937,
+            "terminal_value_eur": -25.166114234857154
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": -0.4307206284153006,
+            "mean_imbalance_kwh_per_day": 109.73097966401802,
+            "correlation_with_id_minus_imbalance_price": -0.004934833090617418
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 2045.8263373593002,
+            "metered_kwh_per_day": 2155.5573170233183,
+            "share_steps_short": 0.6476946721311475,
+            "share_steps_long": 0.2734460382513661
+          }
+        },
+        "da-opt-ppo": {
+          "n_episodes": 3050,
+          "n_rl_seeds": 5,
+          "score": {
+            "iqm": {
+              "value": -0.10816960268014787,
+              "ci95": [
+                -0.11446812731340829,
+                -0.10197317820288213
+              ]
+            },
+            "mean": {
+              "value": -0.10319708107031937,
+              "ci95": [
+                -0.10907699856320999,
+                -0.09745162246542788
+              ]
+            },
+            "median": {
+              "value": -0.1088064293737091,
+              "ci95": [
+                -0.11780648713437605,
+                -0.1005988615791972
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 242.8930285405273,
+            "ci95": [
+              210.24393396635912,
+              277.36914351950617
+            ]
+          },
+          "cvar5_daily_profit_eur": -61.87752203555193,
+          "reserve_deliverability": 0.9207768163763164,
+          "penalties_eur_per_day": 1.4951197261742581,
+          "cost_kw_per_day": 299.02394523485157,
+          "equivalent_full_cycles_per_day": 0.37378891548327836,
+          "curtailment_kwh_per_day": 685.7767181339419,
+          "decision_time_ms_per_step": 0.31105631682840795,
+          "components_eur_per_day": {
+            "dam_eur": 198.75809904729954,
+            "id_eur": 10.78999247693347,
+            "afrr_capacity_eur": 157.33132428288818,
+            "afrr_activation_eur": -0.5515657441275921,
+            "imbalance_eur": -113.8747789458766,
+            "degradation_eur": 4.122704843322818,
+            "penalties_eur": 1.4951197261742581,
+            "terminal_value_eur": -3.9422180070926625
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": 0.07708333333333332,
+            "mean_imbalance_kwh_per_day": 484.5993319386892,
+            "correlation_with_id_minus_imbalance_price": -0.039647562067105555
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 1570.074543031057,
+            "metered_kwh_per_day": 2054.673874969746,
+            "share_steps_short": 0.46145833333333336,
+            "share_steps_long": 0.5385416666666667
+          },
+          "score_iqm_per_rl_seed": {
+            "0": -0.1763503316937673,
+            "1": -0.1343319245966294,
+            "2": -0.1077576425586239,
+            "3": -0.03996807141399605,
+            "4": -0.07478981655326106
+          },
+          "score_iqm_std_over_rl_seeds": 0.0526478926539273
+        },
+        "da-opt-sac": {
+          "n_episodes": 3050,
+          "n_rl_seeds": 5,
+          "score": {
+            "iqm": {
+              "value": -0.08500805308413173,
+              "ci95": [
+                -0.09257938791408755,
+                -0.07720099245027097
+              ]
+            },
+            "mean": {
+              "value": -0.36323278686874955,
+              "ci95": [
+                -0.4880539955967107,
+                -0.2557816814895158
+              ]
+            },
+            "median": {
+              "value": -0.0921327940362213,
+              "ci95": [
+                -0.0979601023794778,
+                -0.08569044512480335
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 28.0030159211284,
+            "ci95": [
+              -337.5244105622465,
+              253.32888252174976
+            ]
+          },
+          "cvar5_daily_profit_eur": -4682.845631029744,
+          "reserve_deliverability": 0.655989643667325,
+          "penalties_eur_per_day": 254.32026587032084,
+          "cost_kw_per_day": 3414.767501821954,
+          "equivalent_full_cycles_per_day": 0.41962551780205387,
+          "curtailment_kwh_per_day": 674.6248736378144,
+          "decision_time_ms_per_step": 0.2083248831689063,
+          "components_eur_per_day": {
+            "dam_eur": 198.75809904729954,
+            "id_eur": 179.025687643778,
+            "afrr_capacity_eur": 157.33132428288818,
+            "afrr_activation_eur": -0.5515657441275921,
+            "imbalance_eur": -243.91965664369235,
+            "degradation_eur": 4.628259648597753,
+            "penalties_eur": 254.32026587032084,
+            "terminal_value_eur": -3.6923471460988257
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": -0.38149590163934427,
+            "mean_imbalance_kwh_per_day": -2188.5497058946885,
+            "correlation_with_id_minus_imbalance_price": -0.026371492345768154
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 4251.944193057858,
+            "metered_kwh_per_day": 2063.3944871631693,
+            "share_steps_short": 0.6907479508196721,
+            "share_steps_long": 0.3092520491803279
+          },
+          "score_iqm_per_rl_seed": {
+            "0": -0.12430629606634415,
+            "1": -0.01416084711606029,
+            "2": -0.11746638972010497,
+            "3": -0.1251396237217908,
+            "4": -0.016764997787946875
+          },
+          "score_iqm_std_over_rl_seeds": 0.05860223694852928
+        },
+        "da-opt-ppol": {
+          "n_episodes": 3050,
+          "n_rl_seeds": 5,
+          "score": {
+            "iqm": {
+              "value": -0.03925153403811585,
+              "ci95": [
+                -0.046241715663346075,
+                -0.032136286158396754
+              ]
+            },
+            "mean": {
+              "value": -0.029890447993302413,
+              "ci95": [
+                -0.036309034971059244,
+                -0.023671889273141792
+              ]
+            },
+            "median": {
+              "value": -0.03940463158220825,
+              "ci95": [
+                -0.0477481436904643,
+                -0.02847864371292186
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 295.2075678620416,
+            "ci95": [
+              260.6273714117536,
+              331.3865208064261
+            ]
+          },
+          "cvar5_daily_profit_eur": -51.06934515823076,
+          "reserve_deliverability": 0.9597254607260403,
+          "penalties_eur_per_day": 0.4792494654057661,
+          "cost_kw_per_day": 95.84989308115323,
+          "equivalent_full_cycles_per_day": 0.4361745952449241,
+          "curtailment_kwh_per_day": 671.925344878989,
+          "decision_time_ms_per_step": 0.2670852993715514,
+          "components_eur_per_day": {
+            "dam_eur": 198.75809904729954,
+            "id_eur": 190.37541063944929,
+            "afrr_capacity_eur": 157.33132428288818,
+            "afrr_activation_eur": -0.5515657441275922,
+            "imbalance_eur": -255.33824974466947,
+            "degradation_eur": 4.810787698253891,
+            "penalties_eur": 0.4792494654057661,
+            "terminal_value_eur": 9.92258654486125
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": -0.37366803278688526,
+            "mean_imbalance_kwh_per_day": -2080.127310942128,
+            "correlation_with_id_minus_imbalance_price": -0.029646799456754195
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 3956.6155540813247,
+            "metered_kwh_per_day": 1876.4882431391973,
+            "share_steps_short": 0.6868340163934427,
+            "share_steps_long": 0.3131659836065574
+          },
+          "score_iqm_per_rl_seed": {
+            "0": -0.0536224727739349,
+            "1": -0.13866205765705,
+            "2": 0.010801792174006956,
+            "3": -0.019032651513481182,
+            "4": -0.009091317722481961
+          },
+          "score_iqm_std_over_rl_seeds": 0.05890058159858726
+        },
+        "da-opt-daid-resppo": {
+          "n_episodes": 3050,
+          "n_rl_seeds": 5,
+          "score": {
+            "iqm": {
+              "value": -0.0047929311258325495,
+              "ci95": [
+                -0.006438614131956681,
+                -0.003222332938406215
+              ]
+            },
+            "mean": {
+              "value": -0.003735830162553758,
+              "ci95": [
+                -0.005394287604338486,
+                -0.0021504080832017744
+              ]
+            },
+            "median": {
+              "value": -0.004868844319081,
+              "ci95": [
+                -0.006751433092146364,
+                -0.00326322332381636
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 320.73212959447335,
+            "ci95": [
+              300.25084374135974,
+              342.01860043082513
+            ]
+          },
+          "cvar5_daily_profit_eur": 182.26100183251253,
+          "reserve_deliverability": 0.96548959795315,
+          "penalties_eur_per_day": 0.2463014689590076,
+          "cost_kw_per_day": 49.260293791801516,
+          "equivalent_full_cycles_per_day": 1.0775341661273872,
+          "curtailment_kwh_per_day": 766.6486510890416,
+          "decision_time_ms_per_step": 2.509431732913052,
+          "components_eur_per_day": {
+            "dam_eur": 198.75809904729954,
+            "id_eur": 16.043853580277123,
+            "afrr_capacity_eur": 157.33132428288818,
+            "afrr_activation_eur": -0.5515657441275921,
+            "imbalance_eur": -30.646993664751584,
+            "degradation_eur": 11.88466308530202,
+            "penalties_eur": 0.2463014689590076,
+            "terminal_value_eur": -8.071623352851327
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": -0.06341871584699453,
+            "mean_imbalance_kwh_per_day": -64.21276450819497,
+            "correlation_with_id_minus_imbalance_price": -0.06115688798511746
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 2012.0876097593334,
+            "metered_kwh_per_day": 1947.8748452511386,
+            "share_steps_short": 0.5315881147540984,
+            "share_steps_long": 0.46813183060109287
+          },
+          "score_iqm_per_rl_seed": {
+            "0": 0.0024368535060297573,
+            "1": -0.0028602071688407327,
+            "2": -0.00928866342260827,
+            "3": -0.012531908772456544,
+            "4": -0.002638703455697683
+          },
+          "score_iqm_std_over_rl_seeds": 0.005928337737806046
+        }
+      },
+      "layer_attribution": {
+        "n_paired_episodes": 610,
+        "delta_id": {
+          "value": 0.01222619321410111,
+          "ci95": [
+            0.0014208354062011828,
+            0.02335458974876701
+          ]
+        },
+        "delta_rt": {
+          "value": -0.009322550829570161,
+          "ci95": [
+            -0.012705954912936275,
+            -0.005992895796241765
+          ]
+        },
+        "interaction": {
+          "value": -0.0005616463315873925,
+          "ci95": [
+            -0.001650629875302738,
+            0.000578042734859604
+          ]
+        }
+      }
+    },
+    "heldout": {
+      "n_days": 42,
+      "n_activation_seeds": 10,
+      "date_range": [
+        "2025-01-27",
+        "2025-07-27"
+      ],
+      "anchors": {
+        "U_mean_daily_eur": {
+          "value": 1293.8383468055897,
+          "ci95": [
+            1176.6081027851926,
+            1416.3744428773055
+          ]
+        },
+        "U_rep_mean_daily_eur": {
+          "value": 1279.0170565516116,
+          "ci95": [
+            1163.394692640242,
+            1399.063949783552
+          ]
+        },
+        "J_L_mean_daily_eur": {
+          "value": 375.49921194401554,
+          "ci95": [
+            351.93750543938097,
+            398.80494772901557
+          ]
+        },
+        "relative_gap_U_minus_U_rep_over_U": 0.011455287509889257,
+        "max_mip_gap": 0.0039345220401836,
+        "episodes_excluded_from_score": 0,
+        "days_with_an_excluded_episode": 0
+      },
+      "controllers": {
+        "da-only": {
+          "n_episodes": 420,
+          "n_rl_seeds": 0,
+          "score": {
+            "iqm": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "mean": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "median": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 375.49921194401554,
+            "ci95": [
+              351.93750543938097,
+              398.80494772901557
+            ]
+          },
+          "cvar5_daily_profit_eur": 225.18344613698852,
+          "reserve_deliverability": 0.8906322235064016,
+          "penalties_eur_per_day": 0.8699517819752661,
+          "cost_kw_per_day": 173.99035639505323,
+          "equivalent_full_cycles_per_day": 0.9632001843397217,
+          "curtailment_kwh_per_day": 85.41056712349051,
+          "decision_time_ms_per_step": 0.16290019258290261,
+          "components_eur_per_day": {
+            "dam_eur": 260.74137501517833,
+            "id_eur": 0.0,
+            "afrr_capacity_eur": 151.30549085054741,
+            "afrr_activation_eur": 0.19266550154204612,
+            "imbalance_eur": 14.178113559345407,
+            "degradation_eur": 10.62361643317496,
+            "penalties_eur": 0.8699517819752661,
+            "terminal_value_eur": -39.42486476744735
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": 0.22113095238095234,
+            "mean_imbalance_kwh_per_day": 175.8424226398776,
+            "correlation_with_id_minus_imbalance_price": -0.04252482781714958
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 2551.9159909075674,
+            "metered_kwh_per_day": 2727.758413547445,
+            "share_steps_short": 0.32566964285714284,
+            "share_steps_long": 0.6105654761904762
+          }
+        },
+        "da-opt-rbc": {
+          "n_episodes": 420,
+          "n_rl_seeds": 0,
+          "score": {
+            "iqm": {
+              "value": -0.001662585453538375,
+              "ci95": [
+                -0.003068647621496584,
+                -0.00032040702239083483
+              ]
+            },
+            "mean": {
+              "value": -0.004788657644335009,
+              "ci95": [
+                -0.00841261162683048,
+                -0.0014264394647988444
+              ]
+            },
+            "median": {
+              "value": -0.0013474863143428,
+              "ci95": [
+                -0.0026391563064317733,
+                -0.0003358832398121
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 369.0230679873266,
+            "ci95": [
+              345.5140370803236,
+              392.69185283116786
+            ]
+          },
+          "cvar5_daily_profit_eur": 195.71125564275,
+          "reserve_deliverability": 0.8924099139262026,
+          "penalties_eur_per_day": 0.8604642509186325,
+          "cost_kw_per_day": 172.09285018372654,
+          "equivalent_full_cycles_per_day": 0.9251611701276942,
+          "curtailment_kwh_per_day": 85.61184976230341,
+          "decision_time_ms_per_step": 0.1652485320154962,
+          "components_eur_per_day": {
+            "dam_eur": 260.74137501517833,
+            "id_eur": 7.293136193537175,
+            "afrr_capacity_eur": 151.30549085054741,
+            "afrr_activation_eur": 0.19266550154204612,
+            "imbalance_eur": 2.34777465853124,
+            "degradation_eur": 10.2040651259234,
+            "penalties_eur": 0.8604642509186325,
+            "terminal_value_eur": -41.792844855167495
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": 0.17008928571428572,
+            "mean_imbalance_kwh_per_day": 92.7152418576029,
+            "correlation_with_id_minus_imbalance_price": -0.01600321758062712
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 2657.718180879713,
+            "metered_kwh_per_day": 2750.4334227373165,
+            "share_steps_short": 0.3541666666666667,
+            "share_steps_long": 0.5850446428571429
+          }
+        },
+        "da-opt-rt-mpc": {
+          "n_episodes": 420,
+          "n_rl_seeds": 0,
+          "score": {
+            "iqm": {
+              "value": -0.009493756460308254,
+              "ci95": [
+                -0.013012795785831843,
+                -0.00609325639209493
+              ]
+            },
+            "mean": {
+              "value": -0.0080160182395671,
+              "ci95": [
+                -0.011889643591929547,
+                -0.004216670874044534
+              ]
+            },
+            "median": {
+              "value": -0.00762019609970985,
+              "ci95": [
+                -0.012494660871021551,
+                -0.005101236620227219
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 369.84745122842725,
+            "ci95": [
+              347.31416564778493,
+              393.1533451441513
+            ]
+          },
+          "cvar5_daily_profit_eur": 234.53140190195253,
+          "reserve_deliverability": 0.923845348957869,
+          "penalties_eur_per_day": 0.5565826421051282,
+          "cost_kw_per_day": 111.31468403460735,
+          "equivalent_full_cycles_per_day": 0.8255455228174935,
+          "curtailment_kwh_per_day": 85.90058140335445,
+          "decision_time_ms_per_step": 28.393867623122333,
+          "components_eur_per_day": {
+            "dam_eur": 260.74137501517833,
+            "id_eur": 7.293136193537175,
+            "afrr_capacity_eur": 151.30549085054741,
+            "afrr_activation_eur": 0.19266550154204612,
+            "imbalance_eur": -4.66281718665013,
+            "degradation_eur": 9.105354343915545,
+            "penalties_eur": 0.5565826421051282,
+            "terminal_value_eur": -35.36046215970691
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": -0.5966021825396826,
+            "mean_imbalance_kwh_per_day": 45.09631114714972,
+            "correlation_with_id_minus_imbalance_price": -0.05314554501347103
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 2657.718180879713,
+            "metered_kwh_per_day": 2702.814492026863,
+            "share_steps_short": 0.6219246031746032,
+            "share_steps_long": 0.16939484126984128
+          }
+        },
+        "da-opt-id-mpc": {
+          "n_episodes": 420,
+          "n_rl_seeds": 0,
+          "score": {
+            "iqm": {
+              "value": 0.0006551375619243555,
+              "ci95": [
+                -0.003987416787127261,
+                0.005891233084053152
+              ]
+            },
+            "mean": {
+              "value": 0.003230578201214509,
+              "ci95": [
+                -0.004432887998760011,
+                0.01099343987890146
+              ]
+            },
+            "median": {
+              "value": -0.0015659246047234,
+              "ci95": [
+                -0.0042149835719187505,
+                8.64321249401345e-05
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 366.80583150032834,
+            "ci95": [
+              328.0909147212202,
+              397.08162657402175
+            ]
+          },
+          "cvar5_daily_profit_eur": 33.857269347639516,
+          "reserve_deliverability": 0.8752025919394189,
+          "penalties_eur_per_day": 1.0301681613120017,
+          "cost_kw_per_day": 206.03363226240037,
+          "equivalent_full_cycles_per_day": 0.9303809370885142,
+          "curtailment_kwh_per_day": 85.71789963175252,
+          "decision_time_ms_per_step": 1.380537562552924,
+          "components_eur_per_day": {
+            "dam_eur": 260.74137501517833,
+            "id_eur": 111.25321814028447,
+            "afrr_capacity_eur": 151.30549085054741,
+            "afrr_activation_eur": 0.19266550154204612,
+            "imbalance_eur": -98.43454226748709,
+            "degradation_eur": 10.261636545617765,
+            "penalties_eur": 1.0301681613120017,
+            "terminal_value_eur": -46.960571032806996
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": -0.004960317460317462,
+            "mean_imbalance_kwh_per_day": -440.1879397362341,
+            "correlation_with_id_minus_imbalance_price": -0.008397958133622253
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 3240.7076111005254,
+            "metered_kwh_per_day": 2800.5196713642918,
+            "share_steps_short": 0.4363343253968254,
+            "share_steps_long": 0.4975198412698413
+          }
+        },
+        "da-opt-mpc": {
+          "n_episodes": 420,
+          "n_rl_seeds": 0,
+          "score": {
+            "iqm": {
+              "value": 0.0023904183885306864,
+              "ci95": [
+                -0.004101427034446325,
+                0.008754427360178063
+              ]
+            },
+            "mean": {
+              "value": 0.0017763101732808817,
+              "ci95": [
+                -0.005290230866738936,
+                0.008895786581550026
+              ]
+            },
+            "median": {
+              "value": -0.00291702807310085,
+              "ci95": [
+                -0.008245221561969263,
+                0.0046400852983353
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 369.4189233612641,
+            "ci95": [
+              338.5596873883125,
+              397.09053867726016
+            ]
+          },
+          "cvar5_daily_profit_eur": 111.23721526305395,
+          "reserve_deliverability": 0.915159828117971,
+          "penalties_eur_per_day": 0.6992006784548442,
+          "cost_kw_per_day": 139.83875240115515,
+          "equivalent_full_cycles_per_day": 0.8636896150496784,
+          "curtailment_kwh_per_day": 86.06914929341633,
+          "decision_time_ms_per_step": 28.371492282873923,
+          "components_eur_per_day": {
+            "dam_eur": 260.74137501517833,
+            "id_eur": 111.25321814028447,
+            "afrr_capacity_eur": 151.30549085054741,
+            "afrr_activation_eur": 0.19266550154204612,
+            "imbalance_eur": -100.78138309758934,
+            "degradation_eur": 9.526064609190428,
+            "penalties_eur": 0.6992006784548442,
+            "terminal_value_eur": -43.067177761053536
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": -0.640625,
+            "mean_imbalance_kwh_per_day": -469.15129935660474,
+            "correlation_with_id_minus_imbalance_price": -0.025508791352315367
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 3240.7076111005254,
+            "metered_kwh_per_day": 2771.556311743921,
+            "share_steps_short": 0.6381200396825397,
+            "share_steps_long": 0.15052083333333333
+          }
+        },
+        "da-opt-daid-mpc": {
+          "n_episodes": 420,
+          "n_rl_seeds": 0,
+          "score": {
+            "iqm": {
+              "value": -0.026546267809288725,
+              "ci95": [
+                -0.03111327583437746,
+                -0.021933382854198397
+              ]
+            },
+            "mean": {
+              "value": -0.023094463840402712,
+              "ci95": [
+                -0.027883838993689215,
+                -0.018378373806246545
+              ]
+            },
+            "median": {
+              "value": -0.0293933321580459,
+              "ci95": [
+                -0.0322301821111942,
+                -0.02526596391056555
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 353.863529399949,
+            "ci95": [
+              329.04015582420897,
+              378.7554351004432
+            ]
+          },
+          "cvar5_daily_profit_eur": 192.8088777921143,
+          "reserve_deliverability": 0.9384576118542615,
+          "penalties_eur_per_day": 0.43461154230726134,
+          "cost_kw_per_day": 86.92230846145227,
+          "equivalent_full_cycles_per_day": 0.948488485307212,
+          "curtailment_kwh_per_day": 115.77217133084099,
+          "decision_time_ms_per_step": 2.301071075865476,
+          "components_eur_per_day": {
+            "dam_eur": 260.74137501517833,
+            "id_eur": 3.2878625466530997,
+            "afrr_capacity_eur": 151.30549085054741,
+            "afrr_activation_eur": 0.19266550154204612,
+            "imbalance_eur": -23.196331103229568,
+            "degradation_eur": 10.461353748695894,
+            "penalties_eur": 0.43461154230726134,
+            "terminal_value_eur": -27.571568119739158
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": -0.17249503968253968,
+            "mean_imbalance_kwh_per_day": -108.17703804781806,
+            "correlation_with_id_minus_imbalance_price": -0.02715044742917787
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 2694.9538238528394,
+            "metered_kwh_per_day": 2586.776785805022,
+            "share_steps_short": 0.4517609126984127,
+            "share_steps_long": 0.3309275793650794
+          }
+        },
+        "da-opt-daid-mpc-rt-mpc": {
+          "n_episodes": 420,
+          "n_rl_seeds": 0,
+          "score": {
+            "iqm": {
+              "value": -0.02858876126482166,
+              "ci95": [
+                -0.03223169606796682,
+                -0.024999078658623185
+              ]
+            },
+            "mean": {
+              "value": -0.026059601089546656,
+              "ci95": [
+                -0.030754231572934478,
+                -0.02140963476472672
+              ]
+            },
+            "median": {
+              "value": -0.0298247396307906,
+              "ci95": [
+                -0.0323196169214746,
+                -0.0273427143366931
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 352.8227137317478,
+            "ci95": [
+              329.2638823926427,
+              377.45395546432553
+            ]
+          },
+          "cvar5_daily_profit_eur": 200.85256173227356,
+          "reserve_deliverability": 0.904955663844445,
+          "penalties_eur_per_day": 0.6723596414118282,
+          "cost_kw_per_day": 134.47192828236567,
+          "equivalent_full_cycles_per_day": 0.9395437691549647,
+          "curtailment_kwh_per_day": 120.17406359967933,
+          "decision_time_ms_per_step": 26.984294514804127,
+          "components_eur_per_day": {
+            "dam_eur": 260.74137501517833,
+            "id_eur": -1.3113015464066924,
+            "afrr_capacity_eur": 151.30549085054741,
+            "afrr_activation_eur": 0.19266550154204612,
+            "imbalance_eur": -14.510520385887208,
+            "degradation_eur": 10.362698001894682,
+            "penalties_eur": 0.6723596414118282,
+            "terminal_value_eur": -32.55993805991959
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": -0.47222222222222227,
+            "mean_imbalance_kwh_per_day": -30.102363376213404,
+            "correlation_with_id_minus_imbalance_price": -0.021057490429795996
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 2658.9484493256336,
+            "metered_kwh_per_day": 2628.8460859494207,
+            "share_steps_short": 0.6688244047619047,
+            "share_steps_long": 0.24712301587301588
+          }
+        },
+        "da-opt-ppo": {
+          "n_episodes": 2100,
+          "n_rl_seeds": 5,
+          "score": {
+            "iqm": {
+              "value": -0.031194014531870623,
+              "ci95": [
+                -0.039460716120988316,
+                -0.02309907953201668
+              ]
+            },
+            "mean": {
+              "value": -0.03514564495133612,
+              "ci95": [
+                -0.043004030426399525,
+                -0.027441211222392344
+              ]
+            },
+            "median": {
+              "value": -0.030611095202100848,
+              "ci95": [
+                -0.0415987713314717,
+                -0.017054220404554503
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 355.73800197960327,
+            "ci95": [
+              319.16738844106857,
+              392.37638396055
+            ]
+          },
+          "cvar5_daily_profit_eur": -15.458690365522084,
+          "reserve_deliverability": 0.9307008835483703,
+          "penalties_eur_per_day": 1.2379445693751756,
+          "cost_kw_per_day": 247.58891387503516,
+          "equivalent_full_cycles_per_day": 0.3719977830212463,
+          "curtailment_kwh_per_day": 115.8126490370666,
+          "decision_time_ms_per_step": 0.29580201163791625,
+          "components_eur_per_day": {
+            "dam_eur": 260.741375014582,
+            "id_eur": 31.73566181719402,
+            "afrr_capacity_eur": 151.30549085054744,
+            "afrr_activation_eur": 0.19266550154204598,
+            "imbalance_eur": -84.95322624921764,
+            "degradation_eur": 4.102949547832837,
+            "penalties_eur": 1.2379445693751756,
+            "terminal_value_eur": 2.0569291621633634
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": 0.00030753968253968705,
+            "mean_imbalance_kwh_per_day": 42.84776600469552,
+            "correlation_with_id_minus_imbalance_price": -0.10838826415132212
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 2327.6813306933127,
+            "metered_kwh_per_day": 2370.5290966980087,
+            "share_steps_short": 0.49984623015873014,
+            "share_steps_long": 0.5001537698412698
+          },
+          "score_iqm_per_rl_seed": {
+            "0": -0.01130736382564289,
+            "1": -0.06691510569563593,
+            "2": -0.014933032375024878,
+            "3": 0.00568627765672121,
+            "4": -0.05361550806914945
+          },
+          "score_iqm_std_over_rl_seeds": 0.030636821897163928
+        },
+        "da-opt-sac": {
+          "n_episodes": 2100,
+          "n_rl_seeds": 5,
+          "score": {
+            "iqm": {
+              "value": -0.059521223869221915,
+              "ci95": [
+                -0.06844523256916998,
+                -0.05061986083516891
+              ]
+            },
+            "mean": {
+              "value": -0.2630750956363401,
+              "ci95": [
+                -0.33063780985953345,
+                -0.2015099806241699
+              ]
+            },
+            "median": {
+              "value": -0.05364614410589845,
+              "ci95": [
+                -0.06300919789175335,
+                -0.047649907667459246
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 135.77385855443,
+            "ci95": [
+              -57.17908124856071,
+              274.6808698420585
+            ]
+          },
+          "cvar5_daily_profit_eur": -3370.1736166780283,
+          "reserve_deliverability": 0.7062447167404815,
+          "penalties_eur_per_day": 192.3944011165042,
+          "cost_kw_per_day": 2918.347257195705,
+          "equivalent_full_cycles_per_day": 0.4743341465501883,
+          "curtailment_kwh_per_day": 115.53226733924133,
+          "decision_time_ms_per_step": 0.20252445112508005,
+          "components_eur_per_day": {
+            "dam_eur": 260.741375014582,
+            "id_eur": 236.99875593807405,
+            "afrr_capacity_eur": 151.30549085054744,
+            "afrr_activation_eur": 0.19266550154204598,
+            "imbalance_eur": -322.04790071475855,
+            "degradation_eur": 5.231668469375301,
+            "penalties_eur": 192.3944011165042,
+            "terminal_value_eur": 6.209541550322614
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": -0.3924801587301587,
+            "mean_imbalance_kwh_per_day": -2285.705523471764,
+            "correlation_with_id_minus_imbalance_price": -0.08319984583624256
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 4614.104570186522,
+            "metered_kwh_per_day": 2328.3990467147582,
+            "share_steps_short": 0.6962400793650794,
+            "share_steps_long": 0.30375992063492063
+          },
+          "score_iqm_per_rl_seed": {
+            "0": -0.09001756220759247,
+            "1": -0.04043014012836759,
+            "2": -0.011994467284675906,
+            "3": -0.08866226015990165,
+            "4": -0.045792884554380534
+          },
+          "score_iqm_std_over_rl_seeds": 0.03356033781614539
+        },
+        "da-opt-ppol": {
+          "n_episodes": 2100,
+          "n_rl_seeds": 5,
+          "score": {
+            "iqm": {
+              "value": 0.0023823443725993613,
+              "ci95": [
+                -0.007785380985304669,
+                0.01251982305362174
+              ]
+            },
+            "mean": {
+              "value": 0.0016815172327722485,
+              "ci95": [
+                -0.007393063509001403,
+                0.010438618178760625
+              ]
+            },
+            "median": {
+              "value": -0.0025743972348167,
+              "ci95": [
+                -0.012605412586259052,
+                0.008936132108171365
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 367.16207224847733,
+            "ci95": [
+              328.79697726282416,
+              402.01866626505057
+            ]
+          },
+          "cvar5_daily_profit_eur": -89.95200447366054,
+          "reserve_deliverability": 0.9748028397803191,
+          "penalties_eur_per_day": 0.24136921146068493,
+          "cost_kw_per_day": 48.27384229213699,
+          "equivalent_full_cycles_per_day": 0.4379929230486299,
+          "curtailment_kwh_per_day": 96.86418768202913,
+          "decision_time_ms_per_step": 0.24347255028763506,
+          "components_eur_per_day": {
+            "dam_eur": 260.741375014582,
+            "id_eur": 258.126344917831,
+            "afrr_capacity_eur": 151.30549085054744,
+            "afrr_activation_eur": 0.19266550154204598,
+            "imbalance_eur": -298.18953822679634,
+            "degradation_eur": 4.830842944764862,
+            "penalties_eur": 0.24136921146068493,
+            "terminal_value_eur": 0.05794634699676234
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": -0.36310515873015875,
+            "mean_imbalance_kwh_per_day": -2008.7848540718815,
+            "correlation_with_id_minus_imbalance_price": -0.11098188407217986
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 4397.687917384571,
+            "metered_kwh_per_day": 2388.90306331269,
+            "share_steps_short": 0.6815525793650794,
+            "share_steps_long": 0.31844742063492065
+          },
+          "score_iqm_per_rl_seed": {
+            "0": -0.05639475463640131,
+            "1": 0.07454897871069564,
+            "2": -0.0061132865982266756,
+            "3": 0.05148764135135953,
+            "4": -0.023509078082521236
+          },
+          "score_iqm_std_over_rl_seeds": 0.053987574326370975
+        },
+        "da-opt-daid-resppo": {
+          "n_episodes": 2100,
+          "n_rl_seeds": 5,
+          "score": {
+            "iqm": {
+              "value": -0.020980096910629176,
+              "ci95": [
+                -0.023385888657636505,
+                -0.018467545870106402
+              ]
+            },
+            "mean": {
+              "value": -0.01969147955603192,
+              "ci95": [
+                -0.022235103330372038,
+                -0.017187027706816616
+              ]
+            },
+            "median": {
+              "value": -0.0212228450253358,
+              "ci95": [
+                -0.023523547672197,
+                -0.018523930247062448
+              ]
+            }
+          },
+          "mean_daily_profit_eur": {
+            "value": 354.77532988961985,
+            "ci95": [
+              331.871194348929,
+              377.6437574230909
+            ]
+          },
+          "cvar5_daily_profit_eur": 191.99983651208655,
+          "reserve_deliverability": 0.9509595021528591,
+          "penalties_eur_per_day": 0.3401149475701354,
+          "cost_kw_per_day": 68.02298951402709,
+          "equivalent_full_cycles_per_day": 1.0239718366093427,
+          "curtailment_kwh_per_day": 128.37390810470802,
+          "decision_time_ms_per_step": 1.8969916623504446,
+          "components_eur_per_day": {
+            "dam_eur": 260.741375014582,
+            "id_eur": 8.791841445245431,
+            "afrr_capacity_eur": 151.30549085054744,
+            "afrr_activation_eur": 0.19266550154204598,
+            "imbalance_eur": -44.851153383589356,
+            "degradation_eur": 11.293897371882743,
+            "penalties_eur": 0.3401149475701354,
+            "terminal_value_eur": -9.77087721925478
+          },
+          "imbalance": {
+            "mean_sign_of_step_imbalance": -0.16487103174603174,
+            "mean_imbalance_kwh_per_day": -306.4325373672715,
+            "correlation_with_id_minus_imbalance_price": -0.056270889846870314
+          },
+          "delivery": {
+            "scheduled_kwh_per_day": 2712.434433968678,
+            "metered_kwh_per_day": 2406.0018966014063,
+            "share_steps_short": 0.582296626984127,
+            "share_steps_long": 0.4171279761904762
+          },
+          "score_iqm_per_rl_seed": {
+            "0": -0.013083098036968032,
+            "1": -0.028186467857875406,
+            "2": -0.020986271796614022,
+            "3": -0.025753401555079762,
+            "4": -0.01800333265266726
+          },
+          "score_iqm_std_over_rl_seeds": 0.006035160035001085
+        }
+      },
+      "layer_attribution": {
+        "n_paired_episodes": 420,
+        "delta_id": {
+          "value": 0.008905782129198746,
+          "ci95": [
+            -0.008797641400324912,
+            0.0269406591598381
+          ]
+        },
+        "delta_rt": {
+          "value": -0.0023408143115828594,
+          "ci95": [
+            -0.010102578837144884,
+            0.005869925870191198
+          ]
+        },
+        "interaction": {
+          "value": 0.0017730925672984645,
+          "ci95": [
+            -0.0013933692824586947,
+            0.005235580781764184
+          ]
+        }
+      }
+    }
+  },
+  "meta": {
+    "commit": "e854535b3290aa67c1bf4847bf50b8072afec795",
+    "dirty": true,
+    "versions": {
+      "python": "3.9.6",
+      "pv_bess_gym": "2.2.0",
+      "numpy": "1.26.4",
+      "scipy": "1.13.1",
+      "pandas": "2.0.3",
+      "gymnasium": "0.28.1",
+      "cvxpy": "1.7.5",
+      "clarabel": "0.11.1",
+      "highspy": "unknown",
+      "pvlib": "0.13.0",
+      "stable_baselines3": null,
+      "torch": "2.8.0",
+      "omnisafe": "0.5.0",
+      "rliable": "unknown"
+    },
+    "solvers": {
+      "qp": "CLARABEL (via cvxpy)",
+      "milp": "HiGHS (via scipy.optimize.milp)"
+    },
+    "seed": 0,
+    "created_utc": "2026-12-17T08:43:14Z",
+    "machine": {
+      "platform": "macOS-26.7.3-arm64-arm-64bit",
+      "processor": "arm"
+    },
+    "task": "T5-Combined",
+    "bootstrap_reps": 5000,
+    "source_commits": [
+      "e854535b3290aa67c1bf4847bf50b8072afec795"
+    ],
+    "source_wall_clock_seconds": 56125.757768154144,
+    "score_min_range_eur": 1.0,
+    "wall_clock_seconds": 12.998220205307007
+  }
+}

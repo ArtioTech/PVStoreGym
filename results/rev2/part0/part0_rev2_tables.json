@@ -1,0 +1,192 @@
+{
+  "0.4": {
+    "T1-Nominal/da-opt-id-mpc": {
+      "episodes": 910,
+      "blocks_unpublished_per_day": 0.0,
+      "traded_blocks_per_day": 12.428571428571429,
+      "traded_energy_unpublished_kwh_per_day": 0.0,
+      "traded_energy_kwh_per_day": 730.5511971716329,
+      "share_traded_energy_unpublished": 0.0,
+      "id_revenue_unpublished_eur_per_day": 0.0,
+      "id_revenue_eur_per_day": 111.21488003372016,
+      "unpublished_hours": [],
+      "labels_when_unpublished": {}
+    },
+    "T1-Nominal/da-opt-mpc": {
+      "episodes": 910,
+      "blocks_unpublished_per_day": 0.0,
+      "traded_blocks_per_day": 12.428571428571429,
+      "traded_energy_unpublished_kwh_per_day": 0.0,
+      "traded_energy_kwh_per_day": 730.5511971716329,
+      "share_traded_energy_unpublished": 0.0,
+      "id_revenue_unpublished_eur_per_day": 0.0,
+      "id_revenue_eur_per_day": 111.21488003372016,
+      "unpublished_hours": [],
+      "labels_when_unpublished": {}
+    },
+    "T2-Forecast/da-opt-id-mpc": {
+      "episodes": 910,
+      "blocks_unpublished_per_day": 0.0,
+      "traded_blocks_per_day": 12.373626373626374,
+      "traded_energy_unpublished_kwh_per_day": 0.0,
+      "traded_energy_kwh_per_day": 899.8585364117303,
+      "share_traded_energy_unpublished": 0.0,
+      "id_revenue_unpublished_eur_per_day": 0.0,
+      "id_revenue_eur_per_day": 116.71629163882932,
+      "unpublished_hours": [],
+      "labels_when_unpublished": {}
+    },
+    "T2-Forecast/da-opt-mpc": {
+      "episodes": 910,
+      "blocks_unpublished_per_day": 0.0,
+      "traded_blocks_per_day": 12.373626373626374,
+      "traded_energy_unpublished_kwh_per_day": 0.0,
+      "traded_energy_kwh_per_day": 899.8585364117303,
+      "share_traded_energy_unpublished": 0.0,
+      "id_revenue_unpublished_eur_per_day": 0.0,
+      "id_revenue_eur_per_day": 116.71629163882932,
+      "unpublished_hours": [],
+      "labels_when_unpublished": {}
+    },
+    "T3-Gate/da-opt-id-mpc": {
+      "episodes": 910,
+      "blocks_unpublished_per_day": 1.0,
+      "traded_blocks_per_day": 12.417582417582418,
+      "traded_energy_unpublished_kwh_per_day": 36.909237788163054,
+      "traded_energy_kwh_per_day": 725.119899512487,
+      "share_traded_energy_unpublished": 0.05090087558344199,
+      "id_revenue_unpublished_eur_per_day": 2.2331122215669246,
+      "id_revenue_eur_per_day": 110.31235078687145,
+      "unpublished_hours": [
+        13
+      ],
+      "labels_when_unpublished": {
+        "ida2->ida3": 3640
+      }
+    },
+    "T3-Gate/da-opt-mpc": {
+      "episodes": 910,
+      "blocks_unpublished_per_day": 1.0,
+      "traded_blocks_per_day": 12.417582417582418,
+      "traded_energy_unpublished_kwh_per_day": 36.909237788163054,
+      "traded_energy_kwh_per_day": 725.119899512487,
+      "share_traded_energy_unpublished": 0.05090087558344199,
+      "id_revenue_unpublished_eur_per_day": 2.2331122215669246,
+      "id_revenue_eur_per_day": 110.31235078687145,
+      "unpublished_hours": [
+        13
+      ],
+      "labels_when_unpublished": {
+        "ida2->ida3": 3640
+      }
+    },
+    "T4-Ageing/da-opt-id-mpc": {
+      "episodes": 910,
+      "blocks_unpublished_per_day": 0.0,
+      "traded_blocks_per_day": 12.428571428571429,
+      "traded_energy_unpublished_kwh_per_day": 0.0,
+      "traded_energy_kwh_per_day": 730.5511971716329,
+      "share_traded_energy_unpublished": 0.0,
+      "id_revenue_unpublished_eur_per_day": 0.0,
+      "id_revenue_eur_per_day": 111.21488003372016,
+      "unpublished_hours": [],
+      "labels_when_unpublished": {}
+    },
+    "T4-Ageing/da-opt-mpc": {
+      "episodes": 910,
+      "blocks_unpublished_per_day": 0.0,
+      "traded_blocks_per_day": 12.428571428571429,
+      "traded_energy_unpublished_kwh_per_day": 0.0,
+      "traded_energy_kwh_per_day": 730.5511971716329,
+      "share_traded_energy_unpublished": 0.0,
+      "id_revenue_unpublished_eur_per_day": 0.0,
+      "id_revenue_eur_per_day": 111.21488003372016,
+      "unpublished_hours": [],
+      "labels_when_unpublished": {}
+    },
+    "T5-Combined/da-opt-id-mpc": {
+      "episodes": 910,
+      "blocks_unpublished_per_day": 1.0,
+      "traded_blocks_per_day": 12.362637362637363,
+      "traded_energy_unpublished_kwh_per_day": 60.09004585182036,
+      "traded_energy_kwh_per_day": 895.7903323350763,
+      "share_traded_energy_unpublished": 0.06708048042356332,
+      "id_revenue_unpublished_eur_per_day": 2.9132640455810344,
+      "id_revenue_eur_per_day": 115.90382908301328,
+      "unpublished_hours": [
+        13
+      ],
+      "labels_when_unpublished": {
+        "ida2->ida3": 3640
+      }
+    },
+    "T5-Combined/da-opt-mpc": {
+      "episodes": 910,
+      "blocks_unpublished_per_day": 1.0,
+      "traded_blocks_per_day": 12.362637362637363,
+      "traded_energy_unpublished_kwh_per_day": 60.09004585182036,
+      "traded_energy_kwh_per_day": 895.7903323350763,
+      "share_traded_energy_unpublished": 0.06708048042356332,
+      "id_revenue_unpublished_eur_per_day": 2.9132640455810344,
+      "id_revenue_eur_per_day": 115.90382908301328,
+      "unpublished_hours": [
+        13
+      ],
+      "labels_when_unpublished": {
+        "ida2->ida3": 3640
+      }
+    }
+  },
+  "0.10": {
+    "da-only: T1 vs T3-Gate": {
+      "episodes": 910,
+      "identical_share": 1.0,
+      "steps_compared": 87360
+    },
+    "da-only: T1 vs T4-Ageing": {
+      "episodes": 910,
+      "identical_share": 1.0,
+      "steps_compared": 87360
+    },
+    "da-opt-rbc: T1 vs T3-Gate": {
+      "episodes": 910,
+      "identical_share": 1.0,
+      "steps_compared": 87360
+    },
+    "da-opt-rbc: T1 vs T4-Ageing": {
+      "episodes": 910,
+      "identical_share": 1.0,
+      "steps_compared": 87360
+    },
+    "da-opt-rt-mpc: T1 vs T3-Gate": {
+      "episodes": 910,
+      "identical_share": 0.23516483516483516,
+      "steps_compared": 87360
+    },
+    "da-opt-rt-mpc: T1 vs T4-Ageing": {
+      "episodes": 910,
+      "identical_share": 1.0,
+      "steps_compared": 87360
+    },
+    "da-opt-id-mpc: T1 vs T3-Gate": {
+      "episodes": 910,
+      "identical_share": 0.7582417582417582,
+      "steps_compared": 87360
+    },
+    "da-opt-id-mpc: T1 vs T4-Ageing": {
+      "episodes": 910,
+      "identical_share": 1.0,
+      "steps_compared": 87360
+    },
+    "da-opt-mpc: T1 vs T3-Gate": {
+      "episodes": 910,
+      "identical_share": 0.08791208791208792,
+      "steps_compared": 87360
+    },
+    "da-opt-mpc: T1 vs T4-Ageing": {
+      "episodes": 910,
+      "identical_share": 1.0,
+      "steps_compared": 87360
+    }
+  }
+}

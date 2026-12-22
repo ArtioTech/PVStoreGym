@@ -60,6 +60,18 @@ def figures_root(protocol: Optional[dict[str, Any]] = None) -> Path:
     return REPO_ROOT / "figures" / str(proto.get("results_subdir", "") or "")
 
 
+def _forecast_degradation_coef(sim: dict[str, Any], kappa: float) -> Optional[dict[str, float]]:
+    """rev2 A3: coefficients c of the task's kappa from ``simulator.forecast_degradation_coef_file``."""
+    if sim.get("forecast_degradation", "residual_scale") != "past_residual" or kappa in (0.0, 1.0):
+        return None
+    path = REPO_ROOT / str(sim["forecast_degradation_coef_file"])
+    table = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    coef = {float(k): v for k, v in table.items()}.get(float(kappa))
+    if coef is None:
+        raise ValueError(f"{path} has no coefficients for kappa = {kappa}; run scripts/data/calibrate_forecast_degradation.py.")
+    return {str(k): float(v) for k, v in coef.items()}
+
+
 def make_task_env(
     task: str | Task = "T1-Nominal",
     *,
@@ -107,6 +119,14 @@ def make_task_env(
         radiation_stamp=str(sim.get("radiation_stamp", "as_published")),
         id_reference=str(sim.get("id_reference", "pv_only")),
         id_position_limit=str(sim.get("id_position_limit", "off")),
+        d1_curtailment=bool(sim.get("d1_curtailment", False)),
+        id_settlement=str(sim.get("id_settlement", "delivery")),
+        forecast_degradation=str(sim.get("forecast_degradation", "residual_scale")),
+        forecast_degradation_coef=_forecast_degradation_coef(sim, float(spec.forecast_residual_scaling)),
+        terminal_value=str(sim.get("terminal_value", "none")),
+        baselines_price_degradation=bool(sim.get("baselines_price_degradation", False)),
+        d1_terminal=str(sim.get("d1_terminal", "target")),
+        price_resolution_minutes=int(sim.get("price_resolution_minutes", 15)),
         pv_forecast_error_scale=float(spec.forecast_residual_scaling),
         intraday_gate_closure_minutes=int(spec.gate_closure_minutes),
         c_thr_eur_mwh=float(c_thr),

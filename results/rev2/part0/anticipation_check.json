@@ -1,0 +1,193 @@
+{
+  "factor": 1.2,
+  "tasks": {
+    "T1-Nominal": {
+      "kappa": 1.0,
+      "cases": [
+        {
+          "date": "2025-10-01",
+          "k": 32,
+          "steps_le_k_with_changed_obs": 0,
+          "first_changed_step": null,
+          "entries": []
+        },
+        {
+          "date": "2025-10-01",
+          "k": 48,
+          "steps_le_k_with_changed_obs": 0,
+          "first_changed_step": null,
+          "entries": []
+        },
+        {
+          "date": "2025-10-01",
+          "k": 64,
+          "steps_le_k_with_changed_obs": 0,
+          "first_changed_step": null,
+          "entries": []
+        },
+        {
+          "date": "2025-11-01",
+          "k": 32,
+          "steps_le_k_with_changed_obs": 0,
+          "first_changed_step": null,
+          "entries": []
+        },
+        {
+          "date": "2025-11-01",
+          "k": 48,
+          "steps_le_k_with_changed_obs": 0,
+          "first_changed_step": null,
+          "entries": []
+        },
+        {
+          "date": "2025-11-01",
+          "k": 64,
+          "steps_le_k_with_changed_obs": 0,
+          "first_changed_step": null,
+          "entries": []
+        },
+        {
+          "date": "2025-12-01",
+          "k": 32,
+          "steps_le_k_with_changed_obs": 0,
+          "first_changed_step": null,
+          "entries": []
+        },
+        {
+          "date": "2025-12-01",
+          "k": 48,
+          "steps_le_k_with_changed_obs": 0,
+          "first_changed_step": null,
+          "entries": []
+        },
+        {
+          "date": "2025-12-01",
+          "k": 64,
+          "steps_le_k_with_changed_obs": 0,
+          "first_changed_step": null,
+          "entries": []
+        }
+      ],
+      "entries_changed_any_case": []
+    },
+    "T2-Forecast": {
+      "kappa": 2.0,
+      "cases": [
+        {
+          "date": "2025-10-01",
+          "k": 32,
+          "steps_le_k_with_changed_obs": 33,
+          "first_changed_step": 0,
+          "entries": [
+            "day_ahead_context.pv_fcst",
+            "forecast.ghi_fcst",
+            "forecast.pv_fcst",
+            "forecast.temp_fcst"
+          ]
+        },
+        {
+          "date": "2025-10-01",
+          "k": 48,
+          "steps_le_k_with_changed_obs": 49,
+          "first_changed_step": 0,
+          "entries": [
+            "day_ahead_context.pv_fcst",
+            "forecast.ghi_fcst",
+            "forecast.pv_fcst",
+            "forecast.temp_fcst"
+          ]
+        },
+        {
+          "date": "2025-10-01",
+          "k": 64,
+          "steps_le_k_with_changed_obs": 65,
+          "first_changed_step": 0,
+          "entries": [
+            "day_ahead_context.pv_fcst",
+            "forecast.ghi_fcst",
+            "forecast.pv_fcst",
+            "forecast.temp_fcst"
+          ]
+        },
+        {
+          "date": "2025-11-01",
+          "k": 32,
+          "steps_le_k_with_changed_obs": 33,
+          "first_changed_step": 0,
+          "entries": [
+            "day_ahead_context.pv_fcst",
+            "forecast.ghi_fcst",
+            "forecast.pv_fcst",
+            "forecast.temp_fcst"
+          ]
+        },
+        {
+          "date": "2025-11-01",
+          "k": 48,
+          "steps_le_k_with_changed_obs": 49,
+          "first_changed_step": 0,
+          "entries": [
+            "day_ahead_context.pv_fcst",
+            "forecast.ghi_fcst",
+            "forecast.pv_fcst",
+            "forecast.temp_fcst"
+          ]
+        },
+        {
+          "date": "2025-11-01",
+          "k": 64,
+          "steps_le_k_with_changed_obs": 64,
+          "first_changed_step": 1,
+          "entries": [
+            "day_ahead_context.pv_fcst",
+            "forecast.ghi_fcst",
+            "forecast.pv_fcst",
+            "forecast.temp_fcst"
+          ]
+        },
+        {
+          "date": "2025-12-01",
+          "k": 32,
+          "steps_le_k_with_changed_obs": 33,
+          "first_changed_step": 0,
+          "entries": [
+            "day_ahead_context.pv_fcst",
+            "forecast.ghi_fcst",
+            "forecast.pv_fcst",
+            "forecast.temp_fcst"
+          ]
+        },
+        {
+          "date": "2025-12-01",
+          "k": 48,
+          "steps_le_k_with_changed_obs": 49,
+          "first_changed_step": 0,
+          "entries": [
+            "day_ahead_context.pv_fcst",
+            "forecast.ghi_fcst",
+            "forecast.pv_fcst",
+            "forecast.temp_fcst"
+          ]
+        },
+        {
+          "date": "2025-12-01",
+          "k": 64,
+          "steps_le_k_with_changed_obs": 65,
+          "first_changed_step": 0,
+          "entries": [
+            "day_ahead_context.pv_fcst",
+            "forecast.ghi_fcst",
+            "forecast.pv_fcst",
+            "forecast.temp_fcst"
+          ]
+        }
+      ],
+      "entries_changed_any_case": [
+        "day_ahead_context.pv_fcst",
+        "forecast.ghi_fcst",
+        "forecast.pv_fcst",
+        "forecast.temp_fcst"
+      ]
+    }
+  }
+}

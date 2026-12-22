@@ -39,7 +39,8 @@ from pv_bess_gym.benchmark.runinfo import run_metadata  # noqa: E402
 from pv_bess_gym.benchmark.tasks import load_protocol, results_root  # noqa: E402
 
 REPS = 5000
-ORDER = ["da-only", "da-opt-rbc", "da-opt-rt-mpc", "da-opt-id-mpc", "da-opt-mpc", "da-opt-ppo", "da-opt-sac", "da-opt-ppol"]
+ORDER = ["da-only", "da-opt-rbc", "da-opt-rt-mpc", "da-opt-id-mpc", "da-opt-mpc", "da-opt-daid-mpc", "da-opt-daid-mpc-rt-mpc",
+         "da-opt-ppo", "da-opt-sac", "da-opt-ppol", "da-opt-daid-resppo"]
 COMPONENTS = ["dam_eur", "id_eur", "afrr_capacity_eur", "afrr_activation_eur", "imbalance_eur", "degradation_eur", "penalties_eur"]
 
 
@@ -130,7 +131,7 @@ def summarise(task: str) -> dict:
                 "equivalent_full_cycles_per_day": float(rows.equivalent_full_cycles.mean()),
                 "curtailment_kwh_per_day": float(rows.curtailed_kwh.mean()),
                 "decision_time_ms_per_step": float(1000.0 * rows.decision_seconds_per_step.mean()),
-                "components_eur_per_day": {c: float(rows[c].mean()) for c in COMPONENTS},
+                "components_eur_per_day": {c: float(rows[c].mean()) for c in COMPONENTS + ["terminal_value_eur"] if c in rows},  # A4 term (zero / absent before rev2)
                 "imbalance": {
                     "mean_sign_of_step_imbalance": float(rows.imbalance_sign_mean.mean()),
                     "mean_imbalance_kwh_per_day": float(rows.imbalance_kwh.mean()),

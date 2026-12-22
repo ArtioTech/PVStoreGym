@@ -1,0 +1,258 @@
+{
+  "d1_curtailment=False": {
+    "days": 91,
+    "days_failing": 25,
+    "fails": [
+      {
+        "date": "2025-10-04",
+        "max_abs_imbalance_kwh": 0.00025706736805332754,
+        "curtail_kwh": 0.0
+      },
+      {
+        "date": "2025-10-05",
+        "max_abs_imbalance_kwh": 88.66495319858588,
+        "curtail_kwh": 0.0
+      },
+      {
+        "date": "2025-10-07",
+        "max_abs_imbalance_kwh": 0.05831652764535278,
+        "curtail_kwh": 0.0
+      },
+      {
+        "date": "2025-10-09",
+        "max_abs_imbalance_kwh": 0.3651834292123599,
+        "curtail_kwh": 0.0
+      },
+      {
+        "date": "2025-10-11",
+        "max_abs_imbalance_kwh": 1.5263522226063735,
+        "curtail_kwh": 0.0
+      },
+      {
+        "date": "2025-10-12",
+        "max_abs_imbalance_kwh": 1.8280317718038368,
+        "curtail_kwh": 0.0
+      },
+      {
+        "date": "2025-10-14",
+        "max_abs_imbalance_kwh": 0.0021088834917864572,
+        "curtail_kwh": 0.0
+      },
+      {
+        "date": "2025-10-24",
+        "max_abs_imbalance_kwh": 1.569120486542861,
+        "curtail_kwh": 0.0
+      },
+      {
+        "date": "2025-10-25",
+        "max_abs_imbalance_kwh": 0.12551170538277567,
+        "curtail_kwh": 0.0
+      },
+      {
+        "date": "2025-10-28",
+        "max_abs_imbalance_kwh": 0.006075753166351561,
+        "curtail_kwh": 0.0
+      },
+      {
+        "date": "2025-10-30",
+        "max_abs_imbalance_kwh": 0.13897038275885976,
+        "curtail_kwh": 0.0
+      },
+      {
+        "date": "2025-11-03",
+        "max_abs_imbalance_kwh": 0.010725522962909295,
+        "curtail_kwh": 0.0
+      },
+      {
+        "date": "2025-11-13",
+        "max_abs_imbalance_kwh": 0.19337858728125323,
+        "curtail_kwh": 0.0
+      },
+      {
+        "date": "2025-11-14",
+        "max_abs_imbalance_kwh": 0.07274629359728202,
+        "curtail_kwh": 0.0
+      },
+      {
+        "date": "2025-11-15",
+        "max_abs_imbalance_kwh": 0.37416570400653626,
+        "curtail_kwh": 0.0
+      },
+      {
+        "date": "2025-11-16",
+        "max_abs_imbalance_kwh": 0.004297135674843701,
+        "curtail_kwh": 0.0
+      },
+      {
+        "date": "2025-11-17",
+        "max_abs_imbalance_kwh": 0.05667384846256596,
+        "curtail_kwh": 0.0
+      },
+      {
+        "date": "2025-11-20",
+        "max_abs_imbalance_kwh": 0.8410898753684819,
+        "curtail_kwh": 0.0
+      },
+      {
+        "date": "2025-11-21",
+        "max_abs_imbalance_kwh": 0.05873018844660649,
+        "curtail_kwh": 0.0
+      },
+      {
+        "date": "2025-11-22",
+        "max_abs_imbalance_kwh": 0.656234841418132,
+        "curtail_kwh": 0.0
+      },
+      {
+        "date": "2025-11-23",
+        "max_abs_imbalance_kwh": 1.8067894438227352,
+        "curtail_kwh": 0.0
+      },
+      {
+        "date": "2025-11-24",
+        "max_abs_imbalance_kwh": 0.5202599515841823,
+        "curtail_kwh": 0.0
+      },
+      {
+        "date": "2025-11-26",
+        "max_abs_imbalance_kwh": 0.22534354112436716,
+        "curtail_kwh": 0.0
+      },
+      {
+        "date": "2025-12-09",
+        "max_abs_imbalance_kwh": 0.5830299658078717,
+        "curtail_kwh": 0.0
+      },
+      {
+        "date": "2025-12-11",
+        "max_abs_imbalance_kwh": 0.06074635499155523,
+        "curtail_kwh": 0.0
+      }
+    ],
+    "plan_curtailment_kwh_total": 0.0,
+    "days_with_plan_curtailment": 0
+  },
+  "d1_curtailment=True": {
+    "days": 91,
+    "days_failing": 23,
+    "fails": [
+      {
+        "date": "2025-10-05",
+        "max_abs_imbalance_kwh": 80.34203719085343,
+        "curtail_kwh": 1593.7953812681135
+      },
+      {
+        "date": "2025-10-07",
+        "max_abs_imbalance_kwh": 3.9683344931638977,
+        "curtail_kwh": 7.1433445095550425
+      },
+      {
+        "date": "2025-10-09",
+        "max_abs_imbalance_kwh": 54.089798272465295,
+        "curtail_kwh": 675.4623715801764
+      },
+      {
+        "date": "2025-10-11",
+        "max_abs_imbalance_kwh": 72.20872311713606,
+        "curtail_kwh": 1262.573042451397
+      },
+      {
+        "date": "2025-10-12",
+        "max_abs_imbalance_kwh": 53.738995642092284,
+        "curtail_kwh": 997.6579520437267
+      },
+      {
+        "date": "2025-10-24",
+        "max_abs_imbalance_kwh": 64.18045296134046,
+        "curtail_kwh": 1044.3577413524313
+      },
+      {
+        "date": "2025-10-25",
+        "max_abs_imbalance_kwh": 9.247661098667162,
+        "curtail_kwh": 34.55789119344332
+      },
+      {
+        "date": "2025-10-28",
+        "max_abs_imbalance_kwh": 4.006793575652054,
+        "curtail_kwh": 17.878776333240292
+      },
+      {
+        "date": "2025-10-29",
+        "max_abs_imbalance_kwh": 0.06457423593459694,
+        "curtail_kwh": 0.06522858574041729
+      },
+      {
+        "date": "2025-10-30",
+        "max_abs_imbalance_kwh": 3.0644342976300756,
+        "curtail_kwh": 14.939903140547443
+      },
+      {
+        "date": "2025-11-03",
+        "max_abs_imbalance_kwh": 1.5947308191932255,
+        "curtail_kwh": 1.6108360232742467
+      },
+      {
+        "date": "2025-11-13",
+        "max_abs_imbalance_kwh": 0.7273295866604113,
+        "curtail_kwh": 1.0504572392389289
+      },
+      {
+        "date": "2025-11-14",
+        "max_abs_imbalance_kwh": 1.016478707991899,
+        "curtail_kwh": 1.6901527271973655
+      },
+      {
+        "date": "2025-11-15",
+        "max_abs_imbalance_kwh": 18.733246160600835,
+        "curtail_kwh": 130.6612737631387
+      },
+      {
+        "date": "2025-11-17",
+        "max_abs_imbalance_kwh": 2.1679277656798206,
+        "curtail_kwh": 4.946144507618185
+      },
+      {
+        "date": "2025-11-20",
+        "max_abs_imbalance_kwh": 5.456600132141887,
+        "curtail_kwh": 17.083463318334704
+      },
+      {
+        "date": "2025-11-21",
+        "max_abs_imbalance_kwh": 19.673629381142415,
+        "curtail_kwh": 156.49195638449777
+      },
+      {
+        "date": "2025-11-22",
+        "max_abs_imbalance_kwh": 21.788083453842557,
+        "curtail_kwh": 257.6808964801022
+      },
+      {
+        "date": "2025-11-23",
+        "max_abs_imbalance_kwh": 51.610318537267055,
+        "curtail_kwh": 901.0953541300324
+      },
+      {
+        "date": "2025-11-24",
+        "max_abs_imbalance_kwh": 42.052561656124276,
+        "curtail_kwh": 464.4896898358787
+      },
+      {
+        "date": "2025-11-26",
+        "max_abs_imbalance_kwh": 6.222956609160857,
+        "curtail_kwh": 31.632759164095308
+      },
+      {
+        "date": "2025-12-09",
+        "max_abs_imbalance_kwh": 1.0205432420949352,
+        "curtail_kwh": 1.0308500618708432
+      },
+      {
+        "date": "2025-12-11",
+        "max_abs_imbalance_kwh": 11.262143955711934,
+        "curtail_kwh": 80.24205535176714
+      }
+    ],
+    "plan_curtailment_kwh_total": 7698.137879886404,
+    "days_with_plan_curtailment": 23
+  }
+}

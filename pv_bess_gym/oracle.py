@@ -27,7 +27,14 @@ exactly and only *relaxes* the plant physics:
   environment; setpoint plus reserve above the PCS rating is penalised as in
   the environment;
 - when the battery sits at the SOC floor the auxiliary load is not served and
-  self-discharge does not lower the energy further (as in the environment).
+  self-discharge does not lower the energy further (as in the environment);
+- with ``id_settlement="decision_time"`` (rev2 A2) each intraday correction is
+  priced at the newest auction published at its decision step, as in the
+  environment;
+- with ``terminal_value="day_mean_dam"`` (rev2 A4) every day adds
+  ``1e-3 * mean_DAM_d * (e_end - e_start)``, as in the environment; the
+  oracle's energy is a relaxation from above (maximum efficiency), so the
+  term cannot lower the bound below any admissible policy's value.
 
 Hence ``U >= J(pi)`` for every admissible policy on the same realisation. The
 reported ``upper_bound_eur`` is the solver's proven dual bound, so it remains
@@ -105,6 +112,23 @@ class _Model:
             self.cost[int(col)] = self.cost.get(int(col), 0.0) + float(coeff)
 
 
+def _decision_time_id_prices(env: Any, days: Sequence[int], L: int, gate: int, block: int,
+                             idp: np.ndarray) -> np.ndarray:
+    """rev2 A2: per step, the intraday price observable at the step's decision time.
+
+    Resets ``env`` to each day to read the publication times of that day.
+    """
+    out = idp.copy()
+    for day_i, day in enumerate(days):
+        env.reset(options={"day": int(day)})
+        for t_dec in range(0, L, block):
+            lo, hi = min(L, t_dec + gate), min(L, t_dec + gate + block)
+            if lo < hi:
+                price, _ = env.id_decision_prices_at(t_dec)
+                out[day_i * L + lo: day_i * L + hi] = price[lo:hi]
+    return out
+
+
 def solve_oracle(
     env: Any,
     days: Sequence[int] | int,
@@ -153,7 +177,9 @@ def solve_oracle(
     starts = [env.day_start_index(d) for d in days]
     gi = np.concatenate([np.arange(s, s + L) for s in starts])
     pv = env._pv_act[gi]
-    dam, idp, imb = env._dam[gi], env._idp[gi], env._imb[gi]
+    dam, idp, imb = env._dam[gi], env._idp[gi].astype(float).copy(), env._imb[gi]
+    if getattr(opts, "id_settlement", "delivery") == "decision_time":
+        idp = _decision_time_id_prices(env, days, L, gate, block, idp)
     cup, cdn = env._cup[gi], env._cdn[gi]
     acts = [env.activation_series(s, activation_seed) for s in starts]
     alpha = np.clip(np.concatenate([a[0] for a in acts]), 0.0, 1.0)
@@ -263,6 +289,14 @@ def solve_oracle(
             eps_kw = float(deliver_epsilon_kwh) / dt
             m.row(terms, -eps_kw, eps_kw)
 
+    terminal = getattr(opts, "terminal_value", "none") == "day_mean_dam"
+    if terminal:
+        for day_i in range(N):
+            lam = 1e-3 * float(np.mean(dam[day_i * L:(day_i + 1) * L]))
+            m.add_cost(e[(day_i + 1) * L], lam)
+            if day_i > 0:                                         # e[0] is fixed: a constant
+                m.add_cost(e[day_i * L], -lam)
+
     c = np.zeros(m.n)
     for col, coeff in m.cost.items():
         c[col] = -coeff                                           # milp minimises
@@ -291,8 +325,11 @@ def solve_oracle(
 
     x = res.x
     objective = float(-res.fun)
+    if terminal:                                                  # constant part of day 1 (e[0] fixed)
+        const = -1e-3 * float(np.mean(dam[:L])) * e0
+        objective += const
     dual = getattr(res, "mip_dual_bound", None)
-    upper = float(-dual) if dual is not None and np.isfinite(dual) else objective
+    upper = float(-dual) + (const if terminal else 0.0) if dual is not None and np.isfinite(dual) else objective
     upper = max(upper, objective)
 
     a_step = np.where(id_of_step >= 0, x[a][np.clip(id_of_step, 0, None)], 0.0)
@@ -307,6 +344,8 @@ def solve_oracle(
         "afrr_activation_eur": float(np.sum(k * (en_up * alpha * cap_u_step - en_dn * beta * cap_d_step))),
         "degradation_eur": float(np.sum(c_deg * dt * x[deg])),
         "penalties_eur": float(np.sum(pen_violation * (x[v1] + x[v2]) + pen_shortfall * k * x[short])),
+        "terminal_value_eur": float(sum(1e-3 * np.mean(dam[i * L:(i + 1) * L]) * (x[e][(i + 1) * L] - x[e][i * L])
+                                        for i in range(N))) if terminal else 0.0,
     }
     plan = {
         "day_ahead_kw": x[s].reshape(N, L),
@@ -366,6 +405,8 @@ class OraclePlanAgent:
             ).astype(np.float32),
             "intraday": np.array([intraday], dtype=np.float32),
             "real_time": np.array([plan["real_time_kw"][d, t]], dtype=np.float32),
+            # rev2 A1: the plant applies the planned curtailment when pv_curtailment is on
+            "curtail": np.array([plan["curtailment_kw"][d, t]], dtype=np.float32),
         }
 
 

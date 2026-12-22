@@ -19,6 +19,9 @@ pytestmark = pytest.mark.skipif(
 R4_TOL_KWH = 1e-4      # float32 actions; observed maximum 5e-6 kWh
 
 
+@pytest.mark.xfail(strict=True, reason="U9 under rev1 (d1_curtailment off): the D-1 QP pairs export with import at "
+                   "prices <= 0.78 EUR/MWh, so 25 of 91 test days fail (results/status_rev2.md, 0.3). "
+                   "Fixed by rev2 A1: tests/test_rev2.py::test_U9_rev2_*.")
 def test_R4_balanced_d1_plan_delivered_exactly_has_zero_imbalance():
     """Perfect forecast, no activation: executing the D-1 plan meters the schedule at every step."""
     env = make_task_env("T1-Nominal", pv_forecast_error_scale=0.0, da_price_info="realised", da_plant_consistent=True)
@@ -87,6 +90,9 @@ def test_U7_weather_provenance_is_exposed_in_the_observation_audit():
                        env._observed_weather(prov["t"], True)["pv"], atol=1e-3)
 
 
+@pytest.mark.skipif(
+    load_protocol().get("simulator", {}).get("forecast_degradation", "residual_scale") != "residual_scale",
+    reason="R5 tests f' = a + kappa (f - a) (v3/rev1); rev2 A3 replaces it by the past-residual method, tested by U10")
 def test_R5_kappa_scales_each_layer_residual():
     e1 = make_task_env("T2-Forecast", pv_forecast_error_scale=1.0)
     e2 = make_task_env("T2-Forecast")      # kappa = 2

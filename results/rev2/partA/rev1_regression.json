@@ -1,0 +1,22 @@
+{
+  "T1-Nominal": {
+    "episodes": 455,
+    "max_abs_diff_eur": 2.0840208898366654
+  },
+  "T2-Forecast": {
+    "episodes": 455,
+    "max_abs_diff_eur": 3.108471070954465
+  },
+  "T3-Gate": {
+    "episodes": 455,
+    "max_abs_diff_eur": 3.612333750668654
+  },
+  "T4-Ageing": {
+    "episodes": 455,
+    "max_abs_diff_eur": 2.138609451151524
+  },
+  "T5-Combined": {
+    "episodes": 455,
+    "max_abs_diff_eur": 2.796300692865998
+  }
+}

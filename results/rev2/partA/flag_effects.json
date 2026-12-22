@@ -1,0 +1,230 @@
+{
+  "A1": {
+    "T1-Nominal": {
+      "J_L": {
+        "episodes": 910,
+        "mean_rev1": 373.7286659868176,
+        "mean_new": 371.28874379787516,
+        "mean_change": -2.4399221889424823,
+        "max_abs_change": 74.94651966022354,
+        "episodes_changed_gt_1ct": 245,
+        "final_soc_mean_new": 0.12189864122673752,
+        "terminal_value_mean": 0.0
+      },
+      "DA-OPT-MPC": {
+        "episodes": 910,
+        "mean_rev1": 370.1742070051811,
+        "mean_new": 367.5270777147258,
+        "mean_change": -2.6471292904552874,
+        "max_abs_change": 98.05583864669688,
+        "episodes_changed_gt_1ct": 258,
+        "final_soc_mean_new": 0.14568032915363802,
+        "terminal_value_mean": 0.0
+      }
+    },
+    "T2-Forecast": {
+      "J_L": {
+        "episodes": 910,
+        "mean_rev1": 369.4283724834698,
+        "mean_new": 367.385045321531,
+        "mean_change": -2.043327161938778,
+        "max_abs_change": 69.34927401403911,
+        "episodes_changed_gt_1ct": 215,
+        "final_soc_mean_new": 0.1396201731093715,
+        "terminal_value_mean": 0.0
+      },
+      "DA-OPT-MPC": {
+        "episodes": 910,
+        "mean_rev1": 365.948167409941,
+        "mean_new": 364.24155363668183,
+        "mean_change": -1.706613773259161,
+        "max_abs_change": 61.08731290999225,
+        "episodes_changed_gt_1ct": 237,
+        "final_soc_mean_new": 0.14757018039655403,
+        "terminal_value_mean": 0.0
+      }
+    }
+  },
+  "A2": {
+    "T1-Nominal": {
+      "J_L": {
+        "episodes": 910,
+        "mean_rev1": 373.7286659868176,
+        "mean_new": 373.7286659868176,
+        "mean_change": 0.0,
+        "max_abs_change": 0.0,
+        "episodes_changed_gt_1ct": 0,
+        "final_soc_mean_new": 0.11569873328761388,
+        "terminal_value_mean": 0.0
+      },
+      "DA-OPT-MPC": {
+        "episodes": 910,
+        "mean_rev1": 370.1742070051811,
+        "mean_new": 370.1742070051811,
+        "mean_change": 0.0,
+        "max_abs_change": 0.0,
+        "episodes_changed_gt_1ct": 0,
+        "final_soc_mean_new": 0.1403072427660769,
+        "terminal_value_mean": 0.0
+      }
+    }
+  },
+  "A3": {
+    "T2-Forecast": {
+      "J_L": {
+        "episodes": 910,
+        "mean_rev1": 369.4283724834698,
+        "mean_new": 367.61060702941023,
+        "mean_change": -1.817765454059568,
+        "max_abs_change": 281.3924514287578,
+        "episodes_changed_gt_1ct": 909,
+        "final_soc_mean_new": 0.1409006783049513,
+        "terminal_value_mean": 0.0
+      },
+      "DA-OPT-MPC": {
+        "episodes": 910,
+        "mean_rev1": 365.948167409941,
+        "mean_new": 365.75807387723705,
+        "mean_change": -0.1900935327039176,
+        "max_abs_change": 189.4875003413486,
+        "episodes_changed_gt_1ct": 910,
+        "final_soc_mean_new": 0.15335458465730786,
+        "terminal_value_mean": 0.0
+      }
+    }
+  },
+  "A4": {
+    "T1-Nominal": {
+      "J_L": {
+        "episodes": 910,
+        "mean_rev1": 373.7286659868176,
+        "mean_new": 327.931996984558,
+        "mean_change": -45.79666900225959,
+        "max_abs_change": 76.93761562500003,
+        "episodes_changed_gt_1ct": 910,
+        "final_soc_mean_new": 0.11569873328761388,
+        "terminal_value_mean": -45.79666900225959
+      },
+      "DA-OPT-MPC": {
+        "episodes": 910,
+        "mean_rev1": 370.1742070051811,
+        "mean_new": 326.8467389990059,
+        "mean_change": -43.327468006175174,
+        "max_abs_change": 76.9376156249997,
+        "episodes_changed_gt_1ct": 910,
+        "final_soc_mean_new": 0.1403072427660769,
+        "terminal_value_mean": -43.327468006175174
+      },
+      "U": {
+        "episodes": 910,
+        "mean_rev1": 1231.6503124863993,
+        "mean_new": 1210.1393464978028,
+        "mean_change": -21.510965988596777,
+        "max_abs_change": 76.21691881913603,
+        "max_mip_gap": 0.0013672526546832,
+        "terminal_value_mean": 1.694804380570329
+      },
+      "U_D": {
+        "episodes": 910,
+        "mean_rev1": 557.5385605943428,
+        "mean_new": 527.0611282452114,
+        "mean_change": -30.477432349131284,
+        "max_abs_change": 74.92335833421566,
+        "max_mip_gap": 0.0047856784522145,
+        "terminal_value_mean": 35.42014148580088
+      }
+    },
+    "T2-Forecast": {
+      "J_L": {
+        "episodes": 910,
+        "mean_rev1": 369.4283724834698,
+        "mean_new": 326.1113263522779,
+        "mean_change": -43.317046131191894,
+        "max_abs_change": 76.93761562500003,
+        "episodes_changed_gt_1ct": 910,
+        "final_soc_mean_new": 0.1338405956165118,
+        "terminal_value_mean": -43.317046131191894
+      },
+      "DA-OPT-MPC": {
+        "episodes": 910,
+        "mean_rev1": 365.948167409941,
+        "mean_new": 322.9571477607546,
+        "mean_change": -42.99101964918645,
+        "max_abs_change": 76.93761562499992,
+        "episodes_changed_gt_1ct": 910,
+        "final_soc_mean_new": 0.14274652725620335,
+        "terminal_value_mean": -42.991019649186434
+      }
+    }
+  },
+  "A5": {
+    "T4-Ageing": {
+      "J_L": {
+        "episodes": 910,
+        "mean_rev1": 364.0963726302961,
+        "mean_new": 364.2659519201351,
+        "mean_change": 0.16957928983892984,
+        "max_abs_change": 67.61939295215268,
+        "episodes_changed_gt_1ct": 806,
+        "final_soc_mean_new": 0.11587731796329102,
+        "terminal_value_mean": 0.0
+      },
+      "DA-OPT-MPC": {
+        "episodes": 910,
+        "mean_rev1": 360.4950115441662,
+        "mean_new": 361.31631551082324,
+        "mean_change": 0.8213039666571165,
+        "max_abs_change": 93.18240391227044,
+        "episodes_changed_gt_1ct": 878,
+        "final_soc_mean_new": 0.13217836667714614,
+        "terminal_value_mean": 0.0
+      }
+    }
+  },
+  "rev2": {
+    "T1-Nominal": {
+      "J_L": {
+        "episodes": 910,
+        "mean_rev1": 373.7286659868176,
+        "mean_new": 326.2313912463912,
+        "mean_change": -47.497274740426406,
+        "max_abs_change": 124.48567079651372,
+        "episodes_changed_gt_1ct": 910,
+        "final_soc_mean_new": 0.12189864122673752,
+        "terminal_value_mean": -45.057352551483916
+      },
+      "DA-OPT-MPC": {
+        "episodes": 910,
+        "mean_rev1": 370.1742070051811,
+        "mean_new": 324.8374209501469,
+        "mean_change": -45.33678605503416,
+        "max_abs_change": 157.43031111904656,
+        "episodes_changed_gt_1ct": 910,
+        "final_soc_mean_new": 0.14568032915363802,
+        "terminal_value_mean": -42.68965676457887
+      }
+    },
+    "T2-Forecast": {
+      "J_L": {
+        "episodes": 910,
+        "mean_rev1": 369.4283724834698,
+        "mean_new": 324.0698190232594,
+        "mean_change": -45.35855346021036,
+        "max_abs_change": 221.11531675120477,
+        "episodes_changed_gt_1ct": 910,
+        "final_soc_mean_new": 0.14558413179876628,
+        "terminal_value_mean": -42.249126263652954
+      },
+      "DA-OPT-MPC": {
+        "episodes": 910,
+        "mean_rev1": 365.948167409941,
+        "mean_new": 322.3011395307366,
+        "mean_change": -43.64702787920441,
+        "max_abs_change": 165.751558841798,
+        "episodes_changed_gt_1ct": 910,
+        "final_soc_mean_new": 0.1564471636639767,
+        "terminal_value_mean": -41.49481091872304
+      }
+    }
+  }
+}

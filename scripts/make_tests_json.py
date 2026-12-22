@@ -42,6 +42,11 @@ ITEMS = {
     "U6 SOC energy-balance residual on random admissible days": "test_U6_",
     "U7 observation audit: nothing observed before publication": "test_U7_",
     "U8 inactive action keys ignored": "test_U8_",
+    "U9 D-1 plan delivered exactly, perfect forecasts (rev2, all 91 test days)": "test_U9_",
+    "U10 forecast degradation: RMSE(f') = kappa RMSE(f) on the training split, within 1%": "test_U10_",
+    "U11 oracle ordering: U_D <= U; J_DA-ONLY <= U_D without imbalance revenue": "test_U11_",
+    "U12 intraday trades settle at a price observable when decided": "test_U12_",
+    "U13 perturbing realised data after k leaves observations up to k unchanged": "test_U13_",
     "Oracle >= every baseline on every day and seed": "test_oracle_bounds_every_baseline_on_every_day_and_seed",
 }
 

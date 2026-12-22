@@ -1,0 +1,133 @@
+{
+  "dataset": "greek_2025_06",
+  "year": 2025,
+  "month": 6,
+  "timezone": "Europe/Athens",
+  "lat": 37.98,
+  "lon": 23.72,
+  "allow_missing_market_data": false,
+  "real_columns": [
+    "timestamp",
+    "ghi_wm2",
+    "temp_air_c",
+    "wind_mps",
+    "ghi_fcst_wm2",
+    "temp_air_fcst_c",
+    "wind_fcst_mps",
+    "price_dam_eur_mwh",
+    "price_id_eur_mwh",
+    "price_imb_eur_mwh",
+    "afrr_cap_up_eur_mw_h",
+    "afrr_cap_down_eur_mw_h"
+  ],
+  "proxy_columns": [],
+  "synthetic_columns": [
+    "afrr_act_up",
+    "afrr_act_down"
+  ],
+  "derived_columns": [],
+  "columns": {
+    "timestamp": {
+      "classification": "real",
+      "source": "Europe/Athens"
+    },
+    "ghi_wm2": {
+      "classification": "real",
+      "source": "Open-Meteo archive API",
+      "notes": [
+        "Historical weather actuals at hourly resolution, interpolated to 15-minute Europe/Athens index."
+      ]
+    },
+    "temp_air_c": {
+      "classification": "real",
+      "source": "Open-Meteo archive API",
+      "notes": [
+        "Historical weather actuals at hourly resolution, interpolated to 15-minute Europe/Athens index."
+      ]
+    },
+    "wind_mps": {
+      "classification": "real",
+      "source": "Open-Meteo archive API",
+      "notes": [
+        "Historical weather actuals at hourly resolution, interpolated to 15-minute Europe/Athens index."
+      ]
+    },
+    "ghi_fcst_wm2": {
+      "classification": "real",
+      "source": "Open-Meteo historical forecast API",
+      "notes": [
+        "Archived weather forecast series at hourly resolution, interpolated to 15-minute Europe/Athens index."
+      ]
+    },
+    "temp_air_fcst_c": {
+      "classification": "real",
+      "source": "Open-Meteo historical forecast API",
+      "notes": [
+        "Archived weather forecast series at hourly resolution, interpolated to 15-minute Europe/Athens index."
+      ]
+    },
+    "wind_fcst_mps": {
+      "classification": "real",
+      "source": "Open-Meteo historical forecast API",
+      "notes": [
+        "Archived weather forecast series at hourly resolution, interpolated to 15-minute Europe/Athens index."
+      ]
+    },
+    "price_dam_eur_mwh": {
+      "classification": "real",
+      "source": "HEnEx published DAM results workbooks (first file: 20250101_EL-DAM_Results_EN_v01.xlsx)",
+      "notes": [
+        "Parsed 365 downloaded HEnEx workbook(s); latest file version preferred for duplicate timestamps.",
+        "Each clearing price is held constant over its market time unit (no interpolation).",
+        "0 of 35040 steps had no published price and were forward/back-filled."
+      ]
+    },
+    "price_id_eur_mwh": {
+      "classification": "real",
+      "source": "HEnEx published ID results workbooks (first file: 20250101_EL-IDA1_Results_EN_v01.xlsx)",
+      "notes": [
+        "Parsed 1085 downloaded HEnEx workbook(s); the canonical ID series uses the latest available official auction price per timestamp (IDA3 > IDA2 > IDA1, latest version preferred).",
+        "Each clearing price is held constant over its market time unit (no interpolation).",
+        "0 of 35040 steps had no published price and were forward/back-filled."
+      ]
+    },
+    "price_imb_eur_mwh": {
+      "classification": "real",
+      "source": "IPTO IMBABE weekly workbooks (first file: 20241230_IMBABE_01.xlsx)",
+      "notes": [
+        "IPTO IMBABE weekly workbooks (106 file(s)), 'Imbalance Price' column; latest published version per 15-minute period.",
+        "8 of 35040 steps had no published price and were forward/back-filled."
+      ]
+    },
+    "afrr_cap_up_eur_mw_h": {
+      "classification": "real",
+      "source": "IPTO ISP1ISPResults (aFRR sheet)",
+      "notes": [
+        "IPTO ISP1 results, aFRR sheet, 'Price Up' row; 365 daily workbook(s), latest published version per dispatch period.",
+        "ISP dispatch periods (30 minutes, 15 minutes from October 2025) held constant over the steps they cover.",
+        "ASSUMPTION: the published value is used as EUR/MW per hour of awarded capacity. Verify the unit against the Balancing Market Rulebook before quoting capacity revenues.",
+        "7 of 35040 steps had no published value and were forward/back-filled."
+      ]
+    },
+    "afrr_cap_down_eur_mw_h": {
+      "classification": "real",
+      "source": "IPTO ISP1ISPResults (aFRR sheet)",
+      "notes": [
+        "IPTO ISP1 results, aFRR sheet, 'Price Down' row; 365 daily workbook(s), latest published version per dispatch period.",
+        "ISP dispatch periods (30 minutes, 15 minutes from October 2025) held constant over the steps they cover.",
+        "ASSUMPTION: the published value is used as EUR/MW per hour of awarded capacity. Verify the unit against the Balancing Market Rulebook before quoting capacity revenues.",
+        "7 of 35040 steps had no published value and were forward/back-filled."
+      ]
+    },
+    "afrr_act_up": {
+      "classification": "synthetic",
+      "source": "Seeded regime-based aFRR activation model",
+      "notes": []
+    },
+    "afrr_act_down": {
+      "classification": "synthetic",
+      "source": "Seeded regime-based aFRR activation model",
+      "notes": []
+    }
+  }
+}

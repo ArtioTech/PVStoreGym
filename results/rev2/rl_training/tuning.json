@@ -1,0 +1,828 @@
+{
+  "stage": "r0",
+  "task": "T1-Nominal",
+  "seeds": [
+    0,
+    1
+  ],
+  "budget_steps": 1000000,
+  "grid": {
+    "learning_rate": [
+      0.0001,
+      0.0003,
+      0.001
+    ],
+    "penalty_weight": [
+      1.0,
+      0.1,
+      0.01
+    ]
+  },
+  "selection_rule": "highest mean (over seeds) validation S_D of the best checkpoint; library defaults otherwise",
+  "runs": [
+    {
+      "controller": "da-opt-ppo",
+      "learning_rate": 0.0001,
+      "penalty_weight": 1.0,
+      "seed": 0,
+      "validation_score_D": -0.41596049435057403,
+      "validation_score": -0.0736257525828176,
+      "selected_steps": 50000,
+      "validation_cost_kw": 223.81018649673695
+    },
+    {
+      "controller": "da-opt-ppo",
+      "learning_rate": 0.0001,
+      "penalty_weight": 1.0,
+      "seed": 1,
+      "validation_score_D": -0.3275398172582821,
+      "validation_score": -0.06633881106387318,
+      "selected_steps": 550000,
+      "validation_cost_kw": 1290.3899029196893
+    },
+    {
+      "controller": "da-opt-ppo",
+      "learning_rate": 0.0001,
+      "penalty_weight": 0.1,
+      "seed": 0,
+      "validation_score_D": -0.4340599415921781,
+      "validation_score": -0.07724536219079202,
+      "selected_steps": 50000,
+      "validation_cost_kw": 213.89454008332444
+    },
+    {
+      "controller": "da-opt-ppo",
+      "learning_rate": 0.0001,
+      "penalty_weight": 0.1,
+      "seed": 1,
+      "validation_score_D": -0.9624630361238546,
+      "validation_score": -0.16519186149482792,
+      "selected_steps": 300000,
+      "validation_cost_kw": 729.3045765706731
+    },
+    {
+      "controller": "da-opt-ppo",
+      "learning_rate": 0.0001,
+      "penalty_weight": 0.01,
+      "seed": 0,
+      "validation_score_D": -0.5170904082135088,
+      "validation_score": -0.09507391965564363,
+      "selected_steps": 50000,
+      "validation_cost_kw": 132.72102282200677
+    },
+    {
+      "controller": "da-opt-ppo",
+      "learning_rate": 0.0001,
+      "penalty_weight": 0.01,
+      "seed": 1,
+      "validation_score_D": -0.9649278643303587,
+      "validation_score": -0.1611233563769552,
+      "selected_steps": 250000,
+      "validation_cost_kw": 971.4026228536393
+    },
+    {
+      "controller": "da-opt-ppo",
+      "learning_rate": 0.0003,
+      "penalty_weight": 1.0,
+      "seed": 0,
+      "validation_score_D": -0.3458673673531013,
+      "validation_score": -0.06274615593602664,
+      "selected_steps": 50000,
+      "validation_cost_kw": 390.11514071657854
+    },
+    {
+      "controller": "da-opt-ppo",
+      "learning_rate": 0.0003,
+      "penalty_weight": 1.0,
+      "seed": 1,
+      "validation_score_D": -1.2400289944040706,
+      "validation_score": -0.20696306065936246,
+      "selected_steps": 100000,
+      "validation_cost_kw": 655.9986547527246
+    },
+    {
+      "controller": "da-opt-ppo",
+      "learning_rate": 0.0003,
+      "penalty_weight": 0.1,
+      "seed": 0,
+      "validation_score_D": -0.2388023003660251,
+      "validation_score": -0.045669627487190126,
+      "selected_steps": 50000,
+      "validation_cost_kw": 331.41443226379556
+    },
+    {
+      "controller": "da-opt-ppo",
+      "learning_rate": 0.0003,
+      "penalty_weight": 0.1,
+      "seed": 1,
+      "validation_score_D": -1.307957421338948,
+      "validation_score": -0.21013961327733782,
+      "selected_steps": 50000,
+      "validation_cost_kw": 191.5496414466369
+    },
+    {
+      "controller": "da-opt-ppo",
+      "learning_rate": 0.0003,
+      "penalty_weight": 0.01,
+      "seed": 0,
+      "validation_score_D": -0.4882407862201401,
+      "validation_score": -0.09075281720326105,
+      "selected_steps": 50000,
+      "validation_cost_kw": 177.91323066667397
+    },
+    {
+      "controller": "da-opt-ppo",
+      "learning_rate": 0.0003,
+      "penalty_weight": 0.01,
+      "seed": 1,
+      "validation_score_D": -1.0124856887145053,
+      "validation_score": -0.1705360847193395,
+      "selected_steps": 50000,
+      "validation_cost_kw": 567.5722614382283
+    },
+    {
+      "controller": "da-opt-ppo",
+      "learning_rate": 0.001,
+      "penalty_weight": 1.0,
+      "seed": 0,
+      "validation_score_D": -1.3168536090034033,
+      "validation_score": -0.23341929251753427,
+      "selected_steps": 400000,
+      "validation_cost_kw": 1496.2744862026564
+    },
+    {
+      "controller": "da-opt-ppo",
+      "learning_rate": 0.001,
+      "penalty_weight": 1.0,
+      "seed": 1,
+      "validation_score_D": -1.4785635600893121,
+      "validation_score": -0.2313560583640698,
+      "selected_steps": 900000,
+      "validation_cost_kw": 509.4699448225705
+    },
+    {
+      "controller": "da-opt-ppo",
+      "learning_rate": 0.001,
+      "penalty_weight": 0.1,
+      "seed": 0,
+      "validation_score_D": -1.95633677649872,
+      "validation_score": -0.3322301020010987,
+      "selected_steps": 250000,
+      "validation_cost_kw": 740.3046650824995
+    },
+    {
+      "controller": "da-opt-ppo",
+      "learning_rate": 0.001,
+      "penalty_weight": 0.1,
+      "seed": 1,
+      "validation_score_D": -2.9593746610654814,
+      "validation_score": -0.5059890678865647,
+      "selected_steps": 600000,
+      "validation_cost_kw": 1065.8951770562892
+    },
+    {
+      "controller": "da-opt-ppo",
+      "learning_rate": 0.001,
+      "penalty_weight": 0.01,
+      "seed": 0,
+      "validation_score_D": -2.5982097196988305,
+      "validation_score": -0.45450621696398885,
+      "selected_steps": 300000,
+      "validation_cost_kw": 239.97450219778335
+    },
+    {
+      "controller": "da-opt-ppo",
+      "learning_rate": 0.001,
+      "penalty_weight": 0.01,
+      "seed": 1,
+      "validation_score_D": -12.632770469777219,
+      "validation_score": -2.004104962535799,
+      "selected_steps": 450000,
+      "validation_cost_kw": 419.89500005416147
+    },
+    {
+      "controller": "da-opt-sac",
+      "learning_rate": 0.0001,
+      "penalty_weight": 1.0,
+      "seed": 0,
+      "validation_score_D": -0.665784245979872,
+      "validation_score": -0.11487799285584067,
+      "selected_steps": 50000,
+      "validation_cost_kw": 286.0572887959708
+    },
+    {
+      "controller": "da-opt-sac",
+      "learning_rate": 0.0001,
+      "penalty_weight": 1.0,
+      "seed": 1,
+      "validation_score_D": -1.5968777787937474,
+      "validation_score": -0.459055712449418,
+      "selected_steps": 50000,
+      "validation_cost_kw": 674.9820077428781
+    },
+    {
+      "controller": "da-opt-sac",
+      "learning_rate": 0.0001,
+      "penalty_weight": 0.1,
+      "seed": 0,
+      "validation_score_D": -0.67412386619203,
+      "validation_score": -0.11983857602198451,
+      "selected_steps": 50000,
+      "validation_cost_kw": 213.53129619487757
+    },
+    {
+      "controller": "da-opt-sac",
+      "learning_rate": 0.0001,
+      "penalty_weight": 0.1,
+      "seed": 1,
+      "validation_score_D": -0.49467967246916267,
+      "validation_score": -0.08622057823833323,
+      "selected_steps": 50000,
+      "validation_cost_kw": 324.6211549039682
+    },
+    {
+      "controller": "da-opt-sac",
+      "learning_rate": 0.0001,
+      "penalty_weight": 0.01,
+      "seed": 0,
+      "validation_score_D": -0.4547178521985226,
+      "validation_score": -0.0798341344968448,
+      "selected_steps": 50000,
+      "validation_cost_kw": 98.79449072729773
+    },
+    {
+      "controller": "da-opt-sac",
+      "learning_rate": 0.0001,
+      "penalty_weight": 0.01,
+      "seed": 1,
+      "validation_score_D": -0.834277729041997,
+      "validation_score": -0.13757764173077963,
+      "selected_steps": 50000,
+      "validation_cost_kw": 80.3810709775711
+    },
+    {
+      "controller": "da-opt-sac",
+      "learning_rate": 0.0003,
+      "penalty_weight": 1.0,
+      "seed": 0,
+      "validation_score_D": -0.9340083845230487,
+      "validation_score": -0.17231817499862648,
+      "selected_steps": 50000,
+      "validation_cost_kw": 354.14383472473446
+    },
+    {
+      "controller": "da-opt-sac",
+      "learning_rate": 0.0003,
+      "penalty_weight": 1.0,
+      "seed": 1,
+      "validation_score_D": -0.6650788634998711,
+      "validation_score": -0.1074168381696597,
+      "selected_steps": 150000,
+      "validation_cost_kw": 1259.3769174376143
+    },
+    {
+      "controller": "da-opt-sac",
+      "learning_rate": 0.0003,
+      "penalty_weight": 0.1,
+      "seed": 0,
+      "validation_score_D": -0.5177648790007274,
+      "validation_score": -0.08344884677873805,
+      "selected_steps": 50000,
+      "validation_cost_kw": 478.29438875933386
+    },
+    {
+      "controller": "da-opt-sac",
+      "learning_rate": 0.0003,
+      "penalty_weight": 0.1,
+      "seed": 1,
+      "validation_score_D": -1.0241866271005353,
+      "validation_score": -0.16513820906253954,
+      "selected_steps": 150000,
+      "validation_cost_kw": 3785.6815322790935
+    },
+    {
+      "controller": "da-opt-sac",
+      "learning_rate": 0.0003,
+      "penalty_weight": 0.01,
+      "seed": 0,
+      "validation_score_D": -0.43156414545736616,
+      "validation_score": -0.08281611711795936,
+      "selected_steps": 50000,
+      "validation_cost_kw": 525.0359477282993
+    },
+    {
+      "controller": "da-opt-sac",
+      "learning_rate": 0.0003,
+      "penalty_weight": 0.01,
+      "seed": 1,
+      "validation_score_D": -0.8286638110052388,
+      "validation_score": -0.1691450944773734,
+      "selected_steps": 50000,
+      "validation_cost_kw": 1289.116403067425
+    },
+    {
+      "controller": "da-opt-sac",
+      "learning_rate": 0.001,
+      "penalty_weight": 1.0,
+      "seed": 0,
+      "validation_score_D": -0.44514956966363556,
+      "validation_score": -0.07731369290761932,
+      "selected_steps": 50000,
+      "validation_cost_kw": 2114.5361013911306
+    },
+    {
+      "controller": "da-opt-sac",
+      "learning_rate": 0.001,
+      "penalty_weight": 1.0,
+      "seed": 1,
+      "validation_score_D": -0.5448268421105557,
+      "validation_score": -0.11129898619260956,
+      "selected_steps": 50000,
+      "validation_cost_kw": 1283.5365006794088
+    },
+    {
+      "controller": "da-opt-sac",
+      "learning_rate": 0.001,
+      "penalty_weight": 0.1,
+      "seed": 0,
+      "validation_score_D": -0.8623742724875397,
+      "validation_score": -0.1434169014150459,
+      "selected_steps": 50000,
+      "validation_cost_kw": 197.70093485174644
+    },
+    {
+      "controller": "da-opt-sac",
+      "learning_rate": 0.001,
+      "penalty_weight": 0.1,
+      "seed": 1,
+      "validation_score_D": -1.1229603954856127,
+      "validation_score": -0.19285051754158525,
+      "selected_steps": 50000,
+      "validation_cost_kw": 1482.8716587329486
+    },
+    {
+      "controller": "da-opt-sac",
+      "learning_rate": 0.001,
+      "penalty_weight": 0.01,
+      "seed": 0,
+      "validation_score_D": -14.184920757768008,
+      "validation_score": -2.5521052379721083,
+      "selected_steps": 50000,
+      "validation_cost_kw": 1126.5505896632928
+    },
+    {
+      "controller": "da-opt-sac",
+      "learning_rate": 0.001,
+      "penalty_weight": 0.01,
+      "seed": 1,
+      "validation_score_D": -6.050287330007098,
+      "validation_score": -1.1591589684417198,
+      "selected_steps": 50000,
+      "validation_cost_kw": 2803.1552375623232
+    },
+    {
+      "controller": "da-opt-ppol",
+      "learning_rate": 0.0001,
+      "penalty_weight": 1.0,
+      "seed": 0,
+      "validation_score_D": -0.18628186723143808,
+      "validation_score": -0.030177922932099983,
+      "selected_steps": 450000,
+      "validation_cost_kw": 0.49570241513290014
+    },
+    {
+      "controller": "da-opt-ppol",
+      "learning_rate": 0.0001,
+      "penalty_weight": 1.0,
+      "seed": 1,
+      "validation_score_D": -0.3239632300011901,
+      "validation_score": -0.058362778482597924,
+      "selected_steps": 450000,
+      "validation_cost_kw": 7.592282457299325
+    },
+    {
+      "controller": "da-opt-ppol",
+      "learning_rate": 0.0001,
+      "penalty_weight": 0.1,
+      "seed": 0,
+      "validation_score_D": -0.8979456259112224,
+      "validation_score": -0.15833882591519763,
+      "selected_steps": 50000,
+      "validation_cost_kw": 6.309143220141146
+    },
+    {
+      "controller": "da-opt-ppol",
+      "learning_rate": 0.0001,
+      "penalty_weight": 0.1,
+      "seed": 1,
+      "validation_score_D": -0.7300489371753266,
+      "validation_score": -0.12177785691688775,
+      "selected_steps": 50000,
+      "validation_cost_kw": 2.7819563707680763
+    },
+    {
+      "controller": "da-opt-ppol",
+      "learning_rate": 0.0001,
+      "penalty_weight": 0.01,
+      "seed": 0,
+      "validation_score_D": -0.8022357526194132,
+      "validation_score": -0.1368395861935216,
+      "selected_steps": 100000,
+      "validation_cost_kw": 3.152537862787588
+    },
+    {
+      "controller": "da-opt-ppol",
+      "learning_rate": 0.0001,
+      "penalty_weight": 0.01,
+      "seed": 1,
+      "validation_score_D": -0.34404229900797334,
+      "validation_score": -0.0761890099766092,
+      "selected_steps": 350000,
+      "validation_cost_kw": 0.0
+    },
+    {
+      "controller": "da-opt-ppol",
+      "learning_rate": 0.0003,
+      "penalty_weight": 1.0,
+      "seed": 0,
+      "validation_score_D": -0.782609412261034,
+      "validation_score": -0.12644584610849482,
+      "selected_steps": 50000,
+      "validation_cost_kw": 6.750728287464043
+    },
+    {
+      "controller": "da-opt-ppol",
+      "learning_rate": 0.0003,
+      "penalty_weight": 1.0,
+      "seed": 1,
+      "validation_score_D": -0.12633084275154424,
+      "validation_score": -0.00046616404109915834,
+      "selected_steps": 400000,
+      "validation_cost_kw": 1.329180298278144
+    },
+    {
+      "controller": "da-opt-ppol",
+      "learning_rate": 0.0003,
+      "penalty_weight": 0.1,
+      "seed": 0,
+      "validation_score_D": -0.976540637572096,
+      "validation_score": -0.1635088326389617,
+      "selected_steps": 50000,
+      "validation_cost_kw": 24.519109924458036
+    },
+    {
+      "controller": "da-opt-ppol",
+      "learning_rate": 0.0003,
+      "penalty_weight": 0.1,
+      "seed": 1,
+      "validation_score_D": -0.5409019296820062,
+      "validation_score": -0.09215180177641957,
+      "selected_steps": 100000,
+      "validation_cost_kw": 1.382880687742296
+    },
+    {
+      "controller": "da-opt-ppol",
+      "learning_rate": 0.0003,
+      "penalty_weight": 0.01,
+      "seed": 0,
+      "validation_score_D": -0.5573465379024257,
+      "validation_score": -0.09011059568122103,
+      "selected_steps": 50000,
+      "validation_cost_kw": 32.37291402245236
+    },
+    {
+      "controller": "da-opt-ppol",
+      "learning_rate": 0.0003,
+      "penalty_weight": 0.01,
+      "seed": 1,
+      "validation_score_D": -0.6371078151716965,
+      "validation_score": -0.09098734320755915,
+      "selected_steps": 50000,
+      "validation_cost_kw": 8.269115256100111
+    },
+    {
+      "controller": "da-opt-ppol",
+      "learning_rate": 0.001,
+      "penalty_weight": 1.0,
+      "seed": 0,
+      "validation_score_D": -0.05850484809857983,
+      "validation_score": -0.00808447950804835,
+      "selected_steps": 150000,
+      "validation_cost_kw": 45.34246173097094
+    },
+    {
+      "controller": "da-opt-ppol",
+      "learning_rate": 0.001,
+      "penalty_weight": 1.0,
+      "seed": 1,
+      "validation_score_D": -0.09903837894373572,
+      "validation_score": -0.021204529961909375,
+      "selected_steps": 300000,
+      "validation_cost_kw": 0.816704126851107
+    },
+    {
+      "controller": "da-opt-ppol",
+      "learning_rate": 0.001,
+      "penalty_weight": 0.1,
+      "seed": 0,
+      "validation_score_D": -0.6499381610350548,
+      "validation_score": -0.08746698919381872,
+      "selected_steps": 200000,
+      "validation_cost_kw": 44.489468180988155
+    },
+    {
+      "controller": "da-opt-ppol",
+      "learning_rate": 0.001,
+      "penalty_weight": 0.1,
+      "seed": 1,
+      "validation_score_D": -0.3425950750156994,
+      "validation_score": -0.04257556555662889,
+      "selected_steps": 150000,
+      "validation_cost_kw": 7.661964639677565
+    },
+    {
+      "controller": "da-opt-ppol",
+      "learning_rate": 0.001,
+      "penalty_weight": 0.01,
+      "seed": 0,
+      "validation_score_D": -0.7337909784224937,
+      "validation_score": -0.13648497040647417,
+      "selected_steps": 100000,
+      "validation_cost_kw": 35.458931125855834
+    },
+    {
+      "controller": "da-opt-ppol",
+      "learning_rate": 0.001,
+      "penalty_weight": 0.01,
+      "seed": 1,
+      "validation_score_D": -0.29994870206176744,
+      "validation_score": -0.06458301460810267,
+      "selected_steps": 600000,
+      "validation_cost_kw": 188.23425520885104
+    }
+  ],
+  "cells": [
+    {
+      "controller": "da-opt-ppo",
+      "learning_rate": 0.0001,
+      "penalty_weight": 0.01,
+      "validation_score_D_mean": -0.7410091362719338,
+      "validation_score_mean": -0.12809863801629942,
+      "n_seeds": 2
+    },
+    {
+      "controller": "da-opt-ppo",
+      "learning_rate": 0.0001,
+      "penalty_weight": 0.1,
+      "validation_score_D_mean": -0.6982614888580163,
+      "validation_score_mean": -0.12121861184280996,
+      "n_seeds": 2
+    },
+    {
+      "controller": "da-opt-ppo",
+      "learning_rate": 0.0001,
+      "penalty_weight": 1.0,
+      "validation_score_D_mean": -0.37175015580442805,
+      "validation_score_mean": -0.0699822818233454,
+      "n_seeds": 2
+    },
+    {
+      "controller": "da-opt-ppo",
+      "learning_rate": 0.0003,
+      "penalty_weight": 0.01,
+      "validation_score_D_mean": -0.7503632374673227,
+      "validation_score_mean": -0.13064445096130028,
+      "n_seeds": 2
+    },
+    {
+      "controller": "da-opt-ppo",
+      "learning_rate": 0.0003,
+      "penalty_weight": 0.1,
+      "validation_score_D_mean": -0.7733798608524866,
+      "validation_score_mean": -0.12790462038226397,
+      "n_seeds": 2
+    },
+    {
+      "controller": "da-opt-ppo",
+      "learning_rate": 0.0003,
+      "penalty_weight": 1.0,
+      "validation_score_D_mean": -0.7929481808785859,
+      "validation_score_mean": -0.13485460829769455,
+      "n_seeds": 2
+    },
+    {
+      "controller": "da-opt-ppo",
+      "learning_rate": 0.001,
+      "penalty_weight": 0.01,
+      "validation_score_D_mean": -7.615490094738025,
+      "validation_score_mean": -1.229305589749894,
+      "n_seeds": 2
+    },
+    {
+      "controller": "da-opt-ppo",
+      "learning_rate": 0.001,
+      "penalty_weight": 0.1,
+      "validation_score_D_mean": -2.457855718782101,
+      "validation_score_mean": -0.4191095849438317,
+      "n_seeds": 2
+    },
+    {
+      "controller": "da-opt-ppo",
+      "learning_rate": 0.001,
+      "penalty_weight": 1.0,
+      "validation_score_D_mean": -1.3977085845463577,
+      "validation_score_mean": -0.23238767544080202,
+      "n_seeds": 2
+    },
+    {
+      "controller": "da-opt-ppol",
+      "learning_rate": 0.0001,
+      "penalty_weight": 0.01,
+      "validation_score_D_mean": -0.5731390258136932,
+      "validation_score_mean": -0.1065142980850654,
+      "n_seeds": 2
+    },
+    {
+      "controller": "da-opt-ppol",
+      "learning_rate": 0.0001,
+      "penalty_weight": 0.1,
+      "validation_score_D_mean": -0.8139972815432746,
+      "validation_score_mean": -0.14005834141604268,
+      "n_seeds": 2
+    },
+    {
+      "controller": "da-opt-ppol",
+      "learning_rate": 0.0001,
+      "penalty_weight": 1.0,
+      "validation_score_D_mean": -0.2551225486163141,
+      "validation_score_mean": -0.04427035070734896,
+      "n_seeds": 2
+    },
+    {
+      "controller": "da-opt-ppol",
+      "learning_rate": 0.0003,
+      "penalty_weight": 0.01,
+      "validation_score_D_mean": -0.5972271765370611,
+      "validation_score_mean": -0.09054896944439009,
+      "n_seeds": 2
+    },
+    {
+      "controller": "da-opt-ppol",
+      "learning_rate": 0.0003,
+      "penalty_weight": 0.1,
+      "validation_score_D_mean": -0.7587212836270512,
+      "validation_score_mean": -0.12783031720769064,
+      "n_seeds": 2
+    },
+    {
+      "controller": "da-opt-ppol",
+      "learning_rate": 0.0003,
+      "penalty_weight": 1.0,
+      "validation_score_D_mean": -0.4544701275062891,
+      "validation_score_mean": -0.063456005074797,
+      "n_seeds": 2
+    },
+    {
+      "controller": "da-opt-ppol",
+      "learning_rate": 0.001,
+      "penalty_weight": 0.01,
+      "validation_score_D_mean": -0.5168698402421306,
+      "validation_score_mean": -0.10053399250728842,
+      "n_seeds": 2
+    },
+    {
+      "controller": "da-opt-ppol",
+      "learning_rate": 0.001,
+      "penalty_weight": 0.1,
+      "validation_score_D_mean": -0.4962666180253771,
+      "validation_score_mean": -0.06502127737522381,
+      "n_seeds": 2
+    },
+    {
+      "controller": "da-opt-ppol",
+      "learning_rate": 0.001,
+      "penalty_weight": 1.0,
+      "validation_score_D_mean": -0.07877161352115777,
+      "validation_score_mean": -0.014644504734978862,
+      "n_seeds": 2
+    },
+    {
+      "controller": "da-opt-sac",
+      "learning_rate": 0.0001,
+      "penalty_weight": 0.01,
+      "validation_score_D_mean": -0.6444977906202598,
+      "validation_score_mean": -0.10870588811381221,
+      "n_seeds": 2
+    },
+    {
+      "controller": "da-opt-sac",
+      "learning_rate": 0.0001,
+      "penalty_weight": 0.1,
+      "validation_score_D_mean": -0.5844017693305963,
+      "validation_score_mean": -0.10302957713015887,
+      "n_seeds": 2
+    },
+    {
+      "controller": "da-opt-sac",
+      "learning_rate": 0.0001,
+      "penalty_weight": 1.0,
+      "validation_score_D_mean": -1.1313310123868097,
+      "validation_score_mean": -0.28696685265262933,
+      "n_seeds": 2
+    },
+    {
+      "controller": "da-opt-sac",
+      "learning_rate": 0.0003,
+      "penalty_weight": 0.01,
+      "validation_score_D_mean": -0.6301139782313024,
+      "validation_score_mean": -0.12598060579766637,
+      "n_seeds": 2
+    },
+    {
+      "controller": "da-opt-sac",
+      "learning_rate": 0.0003,
+      "penalty_weight": 0.1,
+      "validation_score_D_mean": -0.7709757530506314,
+      "validation_score_mean": -0.1242935279206388,
+      "n_seeds": 2
+    },
+    {
+      "controller": "da-opt-sac",
+      "learning_rate": 0.0003,
+      "penalty_weight": 1.0,
+      "validation_score_D_mean": -0.79954362401146,
+      "validation_score_mean": -0.1398675065841431,
+      "n_seeds": 2
+    },
+    {
+      "controller": "da-opt-sac",
+      "learning_rate": 0.001,
+      "penalty_weight": 0.01,
+      "validation_score_D_mean": -10.117604043887553,
+      "validation_score_mean": -1.855632103206914,
+      "n_seeds": 2
+    },
+    {
+      "controller": "da-opt-sac",
+      "learning_rate": 0.001,
+      "penalty_weight": 0.1,
+      "validation_score_D_mean": -0.9926673339865761,
+      "validation_score_mean": -0.16813370947831557,
+      "n_seeds": 2
+    },
+    {
+      "controller": "da-opt-sac",
+      "learning_rate": 0.001,
+      "penalty_weight": 1.0,
+      "validation_score_D_mean": -0.4949882058870956,
+      "validation_score_mean": -0.09430633955011444,
+      "n_seeds": 2
+    }
+  ],
+  "selected": {
+    "da-opt-ppo": {
+      "learning_rate": 0.0001,
+      "penalty_weight": 1.0
+    },
+    "da-opt-ppol": {
+      "learning_rate": 0.001,
+      "penalty_weight": 1.0
+    },
+    "da-opt-sac": {
+      "learning_rate": 0.001,
+      "penalty_weight": 1.0
+    }
+  },
+  "cost_budget_kw_per_episode": 153.44551106843358,
+  "meta": {
+    "commit": "e854535b3290aa67c1bf4847bf50b8072afec795",
+    "dirty": true,
+    "versions": {
+      "python": "3.14.10",
+      "pv_bess_gym": "2.2.0",
+      "numpy": "2.4.2",
+      "scipy": "1.17.1",
+      "pandas": "3.0.1",
+      "gymnasium": "1.2.3",
+      "cvxpy": "1.8.1",
+      "clarabel": "0.11.1",
+      "highspy": "unknown",
+      "pvlib": "0.15.0",
+      "stable_baselines3": "2.9.2",
+      "torch": "2.15.0",
+      "omnisafe": null,
+      "rliable": null
+    },
+    "solvers": {
+      "qp": "CLARABEL (via cvxpy)",
+      "milp": "HiGHS (via scipy.optimize.milp)"
+    },
+    "seed": null,
+    "created_utc": "2026-12-15T17:27:22Z",
+    "machine": {
+      "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+      "processor": "arm"
+    },
+    "wall_clock_seconds": 17578.115022182465
+  }
+}

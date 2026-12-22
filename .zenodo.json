@@ -1,16 +1,24 @@
 {
   "title": "PV-BESS-Gym: a market-sequenced Gymnasium benchmark for solar-plus-storage in the Greek electricity market",
   "upload_type": "software",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "license": "MIT",
   "creators": [
     {
       "name": "Korkas, Christos D.",
-      "affiliation": "Power & Energy Systems Laboratory, University of Western Macedonia"
+      "affiliation": "Power & Energy Systems Laboratory, University of Western Macedonia",
+      "orcid": "0000-0002-2491-2659"
     }
   ],
-  "description": "Gymnasium environment, perfect-foresight oracle, benchmark protocol and baselines (rule-based, MPC, PPO, SAC, PPO with a safety projection layer) for day-ahead, intraday, aFRR and real-time operation of a PV-plus-battery plant in the Greek electricity market. Market data are not redistributed; the repository contains the scripts that rebuild the dataset from HEnEx, IPTO and Open-Meteo publications.",
-  "keywords": ["Gymnasium", "reinforcement learning", "battery energy storage", "photovoltaics", "electricity markets", "benchmark"],
+  "description": "Gymnasium environment, perfect-foresight oracles (ORACLE and ORACLE-DELIVER), benchmark protocol and baselines (rule-based, MPC, delivery-aware intraday MPC, PPO, SAC, PPO-Lagrangian, residual PPO) for day-ahead, intraday, aFRR and real-time operation of a PV-plus-battery plant in the Greek electricity market. Version 2.2.0 is the protocol of the major revision (rev2). The Open-Meteo weather file (CC BY 4.0) and the column metadata are included; market files with HEnEx or IPTO prices are not (HEnEx terms require prior written consent; IPTO states no open licence) and are rebuilt from the publishers' sources with the included scripts. SHA-256 checksums of every processed file and the attribution of HEnEx, IPTO and Open-Meteo are in DATA_ATTRIBUTION.md.",
+  "keywords": [
+    "Gymnasium",
+    "reinforcement learning",
+    "battery energy storage",
+    "photovoltaics",
+    "electricity markets",
+    "benchmark"
+  ],
   "related_identifiers": [
     {
       "identifier": "https://github.com/ArtioTech/PVStoreGym",

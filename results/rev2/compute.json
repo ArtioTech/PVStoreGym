@@ -1,0 +1,137 @@
+{
+  "environment_steps_per_second_single_core": 14018.439796815632,
+  "d1_optimisation_ms": {
+    "n": 19,
+    "mean": 8.813956210935046,
+    "p95": 12.224133699783124,
+    "max": 12.28008400357794,
+    "first_call_incl_compilation_ms": 19.783916999585927,
+    "note": "convex QP, CLARABEL via CVXPY, compiled once and re-solved"
+  },
+  "intraday_mpc_ms": {
+    "n": 480,
+    "mean": 3.3182439270603936,
+    "p95": 3.5629753481771327,
+    "max": 53.79262499627657
+  },
+  "realtime_mpc_ms": {
+    "n": 1920,
+    "mean": 16.12853483377421,
+    "p95": 20.61481809942049,
+    "max": 109.07037499418948
+  },
+  "oracle_milp_s": {
+    "n": 7760,
+    "mean": 7.93120733127766,
+    "p95": 18.30446113348004,
+    "max": 490.48131585121155,
+    "max_mip_gap": 0.1463986553858557,
+    "note": "one delivery day, HiGHS via scipy.optimize.milp"
+  },
+  "rl_training": {
+    "da-opt-ppo": {
+      "total_timesteps": 1000000,
+      "runs": 25,
+      "mean_train_minutes_per_seed": 41.89240265973409,
+      "mean_steps_per_second": 1165.1151979686701
+    },
+    "da-opt-ppol": {
+      "total_timesteps": 1000000,
+      "runs": 25,
+      "mean_train_minutes_per_seed": 43.62060120375951,
+      "mean_steps_per_second": 789.6133648846312
+    },
+    "da-opt-sac": {
+      "total_timesteps": 1000000,
+      "runs": 25,
+      "mean_train_minutes_per_seed": 256.8735890471141,
+      "mean_steps_per_second": 104.16294207759348
+    },
+    "da-opt-daid-resppo": {
+      "total_timesteps": 1000000,
+      "runs": 25,
+      "mean_train_minutes_per_seed": 51.317601200103766,
+      "mean_steps_per_second": 325.78251354204656
+    }
+  },
+  "decision_time_ms_per_step": {
+    "da-only": 0.1255076198056963,
+    "da-opt-daid-mpc": 2.2519938543230835,
+    "da-opt-daid-mpc-rt-mpc": 29.524110369742083,
+    "da-opt-daid-resppo": 2.5508500777149874,
+    "da-opt-id-mpc": 1.3958806853507946,
+    "da-opt-mpc": 28.76437407553262,
+    "da-opt-ppo": 0.2547274074967147,
+    "da-opt-ppol": 0.2320419631023999,
+    "da-opt-rbc": 0.13710178202174933,
+    "da-opt-rt-mpc": 28.324828088607806,
+    "da-opt-sac": 0.2958942203187026
+  },
+  "cpu_hours": {
+    "baselines": 23.978006315496234,
+    "oracle": 17.150362165636487,
+    "oracle_deliver": 24.59269242538346,
+    "rl-train r0": 50.69585281961494,
+    "rl-train r1": 142.66108037941984,
+    "rl-train r4tune": 15.622698365516133,
+    "rl-train r4": 21.382333833376567,
+    "rl-train r2": 24.47057423532009,
+    "rl-select+eval r0": 2.6919273221492768,
+    "rl-select+eval r1": 18.349661425087188,
+    "rl-select+eval r4tune": 1.0803585010766983,
+    "rl-select+eval r4": 10.210926923420693,
+    "rl-select+eval r2": 1.085192834602462,
+    "part-c c3-multiday": 7.678887970116404,
+    "c2 oracle": 1.4048403365744484,
+    "c2 oracle_deliver": 4.475468598935339,
+    "c2 baselines": 2.6630741496218575,
+    "c2 c2-rl-eval": 0.5499054072962867,
+    "total": 370.74384400864443
+  },
+  "daid_intraday_qp_ms": {
+    "n": 480,
+    "mean": 4.940099581017421,
+    "p95": 5.403093159839045,
+    "max": 28.797374994610436,
+    "note": "DA-OPT-DAID-MPC intraday QP (CLARABEL via CVXPY), one solve per intraday decision"
+  },
+  "hardware": {
+    "cpu": "Apple M5 Pro",
+    "cores": 15,
+    "memory_gb": 48,
+    "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+    "accelerator": "none (CPU only)"
+  },
+  "meta": {
+    "commit": "e854535b3290aa67c1bf4847bf50b8072afec795",
+    "dirty": true,
+    "versions": {
+      "python": "3.14.10",
+      "pv_bess_gym": "2.2.0",
+      "numpy": "2.4.2",
+      "scipy": "1.17.1",
+      "pandas": "3.0.1",
+      "gymnasium": "1.2.3",
+      "cvxpy": "1.8.1",
+      "clarabel": "0.11.1",
+      "highspy": "unknown",
+      "pvlib": "0.15.0",
+      "stable_baselines3": "2.9.2",
+      "torch": "2.15.0",
+      "omnisafe": null,
+      "rliable": null
+    },
+    "solvers": {
+      "qp": "CLARABEL (via cvxpy)",
+      "milp": "HiGHS (via scipy.optimize.milp)"
+    },
+    "seed": 0,
+    "created_utc": "2026-12-16T15:35:04Z",
+    "machine": {
+      "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+      "processor": "arm"
+    },
+    "wall_clock_seconds": 37.189414978027344,
+    "command": "make compute"
+  }
+}

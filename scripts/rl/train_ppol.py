@@ -36,6 +36,9 @@ def main() -> None:
     parser.add_argument("--tag", default="main")
     parser.add_argument("--c-thr", type=float, default=None)
     parser.add_argument("--total-timesteps", type=int, default=None)
+    parser.add_argument("--checkpoint-every", type=int, default=None)
+    parser.add_argument("--penalty-weight", type=float, default=0.0,
+                        help="weight of the penalty term in the reward (rev1: 0); the cost and budget are separate")
     args = parser.parse_args()
     warnings.filterwarnings("ignore")
 
@@ -48,14 +51,15 @@ def main() -> None:
     proto = load_protocol()
     rl = proto["rl"]
     total = int(args.total_timesteps or rl["total_timesteps"])
-    run_dir = results_root() / "rl_training" / "runs" / args.tag / args.task / "da-opt-ppol" / f"lr{args.lr:g}_seed{args.seed}"
+    run_dir = (results_root() / "rl_training" / "runs" / args.tag / args.task / "da-opt-ppol"
+               / f"lr{args.lr:g}_w{args.penalty_weight:g}_seed{args.seed}")
     if (run_dir / "train.json").exists():
         print(f"exists: {run_dir}")
         return
     run_dir.mkdir(parents=True, exist_ok=True)
     omnisafe_env.CONFIG.update({"split": "train", "c_thr_eur_mwh": args.c_thr, "random_soc": False,
-                                "activation_seeds": rl["train_activation_seeds"]})
-    save_every = max(1, int(rl["checkpoint_every"]) // STEPS_PER_EPOCH)
+                                "activation_seeds": rl["train_activation_seeds"], "penalty_weight": args.penalty_weight})
+    save_every = max(1, int(args.checkpoint_every or rl["checkpoint_every"]) // STEPS_PER_EPOCH)
     custom_cfgs = {
         "seed": args.seed,
         "train_cfgs": {"total_steps": total, "torch_threads": 1, "vector_env_nums": 1, "parallel": 1, "device": "cpu"},
@@ -73,7 +77,7 @@ def main() -> None:
     config = json.loads((log_dir / "config.json").read_text(encoding="utf-8"))
     meta = {
         "library": "omnisafe", "algo": "PPOLag", "controller": "da-opt-ppol", "task": args.task, "seed": args.seed,
-        "learning_rate": args.lr, "tag": args.tag, "total_timesteps": total, "steps_per_epoch": STEPS_PER_EPOCH,
+        "learning_rate": args.lr, "penalty_weight": args.penalty_weight, "tag": args.tag, "total_timesteps": total, "steps_per_epoch": STEPS_PER_EPOCH,
         "checkpoint_every": save_every * STEPS_PER_EPOCH, "cost_limit": float(args.cost_limit),
         "train_seconds": elapsed, "steps_per_second": total / elapsed,
         "network": str(config["model_cfgs"]["actor"]["hidden_sizes"]), "discount": float(config["algo_cfgs"]["gamma"]),

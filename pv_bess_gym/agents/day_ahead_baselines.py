@@ -48,6 +48,9 @@ class DayAheadMPCConfig:
     terminal_soc_weight: float = 12.0
     solver: str = "CLARABEL"
     solver_max_iter: int = 20000
+    # rev2 A1 (env flag d1_curtailment): cost on export + import and on DC charge +
+    # discharge, so simultaneous flows in opposite directions are never optimal.
+    exclusive_flow_eps_eur_mwh: float = 0.01
 
 
 class DayAheadOptimizedDARBCAgent:
@@ -86,6 +89,14 @@ class DayAheadOptimizedDARBCAgent:
         self._d1_cap_down_kw: float = 0.0
         self._last_intraday = np.zeros(1, dtype=np.float32)
         self._d1_pv_kw: Optional[np.ndarray] = None
+        self._d1_curtail_kw: Optional[np.ndarray] = None
+
+    def _with_curtailment(self, action: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
+        """rev2 A1: pass the D-1 planned PV curtailment of the current step to the plant."""
+        if self._d1_curtail_kw is not None:
+            t = min(int(self.env.t), len(self._d1_curtail_kw) - 1)
+            action["curtail"] = np.array([self._d1_curtail_kw[t]], dtype=np.float32)
+        return action
 
     def _forecast_chunks(self, obs: dict[str, np.ndarray]) -> np.ndarray:
         forecast = np.asarray(obs.get("forecast", np.array([], dtype=np.float32)), dtype=float)
@@ -237,7 +248,33 @@ class DayAheadOptimizedDARBCAgent:
             # |metered - schedule|; used by the R4 consistency test, not by the agents.
             "battery_kw": np.asarray(handles["p_dis"].value - handles["p_ch"].value, dtype=float),
             "planned_imbalance_abs_kw": np.asarray(handles["imbalance_abs"].value, dtype=float),
+            "curtail_kw": (np.zeros(n) if handles["curtail"] is None
+                           else np.clip(np.asarray(handles["curtail"].value, dtype=float), 0.0, None)),
+            "energy_kwh": np.asarray(handles["energy"].value, dtype=float),
         }
+
+    @property
+    def d1_curtailment(self) -> bool:
+        """rev2 A1: PV curtailment and exclusive-flow cost in the D-1 QP (env attribute)."""
+        env = getattr(self.env, "unwrapped", self.env)
+        return bool(getattr(env, "d1_curtailment", False))
+
+    @property
+    def throughput_penalty_eur_mwh(self) -> float:
+        """rev2 A5: max(rho_thr, c_thr) when the env sets baselines_price_degradation."""
+        env = getattr(self.env, "unwrapped", self.env)
+        rho = float(self.config.throughput_penalty_eur_mwh)
+        if bool(getattr(env, "baselines_price_degradation", False)):
+            c_thr = 1000.0 * float(env.plant.battery.deg_eur_per_kwh_throughput)
+            if c_thr > 0.0:
+                return max(rho, c_thr)
+        return rho
+
+    @property
+    def d1_terminal(self) -> str:
+        """rev2 D1: 'target' (rev1 SOC target) or 'value' (A4 terminal value) in the D-1 QP (env attribute)."""
+        env = getattr(self.env, "unwrapped", self.env)
+        return str(getattr(env, "d1_terminal", "target"))
 
     @property
     def plant_consistent(self) -> bool:
@@ -253,8 +290,12 @@ class DayAheadOptimizedDARBCAgent:
         day re-solves the same compiled problem instead of rebuilding it.
         """
         consistent = self.plant_consistent
+        curtail = self.d1_curtailment
+        throughput = self.throughput_penalty_eur_mwh
+        terminal_mode = self.d1_terminal
+        key = (n, consistent, curtail, throughput, terminal_mode)
         cache = getattr(self, "_d1_cache", None)
-        if cache is not None and cache[0] == (n, consistent):
+        if cache is not None and cache[0] == key:
             return cache[1], cache[2]
 
         cfg, bat, grid = self.config, self.battery_cfg, self.grid_cfg
@@ -276,7 +317,10 @@ class DayAheadOptimizedDARBCAgent:
         e_min = bat.soc_min * bat.e_max_kwh
         e_max = bat.soc_max * bat.e_max_kwh
         sustain_h = max(dt, cfg.reserve_sustain_hours)
-        net_grid_kw = pv + p_dis - p_ch
+        # rev2 A1: PV curtailment 0 <= c <= forecast PV (the plant applies it, see
+        # SimOptions.pv_curtailment); without the flag the forecast PV must be used.
+        curt = cp.Variable(n, nonneg=True) if curtail else None
+        net_grid_kw = (pv - curt if curtail else pv) + p_dis - p_ch
 
         constraints = [
             energy[0] == e_init,
@@ -295,6 +339,9 @@ class DayAheadOptimizedDARBCAgent:
             energy[:-1] <= e_max - self.reserve_soc_buffer_kwh - (sustain_h * eta) * cap_down_d1,
         ]
         aux_unserved_cost = 0.0
+        exclusive_cost = 0.0
+        if curtail:
+            constraints.append(curt <= pv)
         if not consistent:
             # Version 4: AC battery power straight into the energy balance, no
             # auxiliary load, imbalance against the unmetered injection.
@@ -333,21 +380,32 @@ class DayAheadOptimizedDARBCAgent:
                 imbalance_abs == 0.0,
             ]
             aux_unserved_cost = 1000.0 * (dt / 1000.0) * cp.sum(aux_unserved)
+            if curtail:
+                exclusive_cost = cfg.exclusive_flow_eps_eur_mwh * (dt / 1000.0) * cp.sum(exp_kw + imp_kw + dc_dis + dc_ch)
         k = dt / 1000.0
         revenue = k * (dam @ schedule) + k * up_sum * cap_up_d1 + k * down_sum * cap_down_d1
         penalty = (
             cfg.day_ahead_tracking_penalty_eur_mwh * k * cp.sum(imbalance_abs)
-            + cfg.throughput_penalty_eur_mwh * k * cp.sum(p_dis + p_ch)
+            + throughput * k * cp.sum(p_dis + p_ch)
         )
-        target_energy = cfg.terminal_soc_target * bat.e_max_kwh
-        terminal_penalty = cfg.terminal_soc_weight * cp.square((energy[-1] - target_energy) / bat.e_max_kwh)
-        problem = cp.Problem(cp.Maximize(revenue - penalty - terminal_penalty - aux_unserved_cost), constraints)
+        if terminal_mode == "value":
+            # rev2 D1: the reward's A4 term with the mean D-1 DAM forecast of the day
+            # (the plan's own price input), so the plan optimises the reward's objective.
+            # The - e_0 part is a constant (it does not change the plan) and is left out
+            # to keep the problem DPP (parameter x parameter is not allowed).
+            terminal_penalty = -1e-3 * (cp.sum(dam) / n) * energy[-1]
+        else:
+            target_energy = cfg.terminal_soc_target * bat.e_max_kwh
+            terminal_penalty = cfg.terminal_soc_weight * cp.square((energy[-1] - target_energy) / bat.e_max_kwh)
+        problem = cp.Problem(cp.Maximize(revenue - penalty - terminal_penalty - aux_unserved_cost - exclusive_cost), constraints)
         handles = {
             "pv": pv, "dam": dam, "up_sum": up_sum, "down_sum": down_sum, "e_init": e_init,
             "schedule": schedule, "cap_up": cap_up_d1, "cap_down": cap_down_d1,
-            "p_dis": p_dis, "p_ch": p_ch, "imbalance_abs": imbalance_abs,
+            "p_dis": p_dis, "p_ch": p_ch, "imbalance_abs": imbalance_abs, "energy": energy, "curtail": curt,
         }
-        self._d1_cache = ((n, consistent), problem, handles)
+        if consistent:
+            handles.update({"exp": exp_kw, "imp": imp_kw, "dc_dis": dc_dis, "dc_ch": dc_ch})
+        self._d1_cache = (key, problem, handles)
         return problem, handles
 
     def _build_d1_plan(self, obs: dict[str, np.ndarray]) -> dict[str, Any]:
@@ -355,7 +413,10 @@ class DayAheadOptimizedDARBCAgent:
         # PV forecast behind the plan, kept for the rev1 intraday reference (A1).
         self._d1_pv_kw = self._episode_forecast_pv_kw(obs).astype(float)
         result = self._solve_d1_cooptimization(obs)
+        self._d1_curtail_kw = None
         if result is not None:
+            if self.d1_curtailment:
+                self._d1_curtail_kw = np.asarray(result["curtail_kw"], dtype=float)
             return result
         schedule = self._fallback_day_ahead_schedule(obs)
         cap_up, cap_down = self._rbc_reserve_offer(obs)
@@ -540,7 +601,7 @@ class DayAheadOptimizedDARBCAgent:
             action["intraday"] = self._last_intraday.copy()
 
         action["real_time"] = self._clip_low_level(self._rbc_realtime_dispatch_kw(obs))
-        return action
+        return self._with_curtailment(action)
 
 
 class DayAheadOptimizedDARTMPCAgent(DayAheadOptimizedDARBCAgent):
@@ -612,7 +673,7 @@ class DayAheadOptimizedDARTMPCAgent(DayAheadOptimizedDARBCAgent):
             )
             imbalance_weight = max(self.config.imbalance_penalty_eur_mwh, abs(float(imb_price[t])))
             objective_terms.append(imbalance_weight * imbalance_abs[t] * (self.dt_hours / 1000.0))
-            objective_terms.append(self.config.throughput_penalty_eur_mwh * (p_dis[t] + p_ch[t]) * (self.dt_hours / 1000.0))
+            objective_terms.append(self.throughput_penalty_eur_mwh * (p_dis[t] + p_ch[t]) * (self.dt_hours / 1000.0))
 
         target_energy = self.config.terminal_soc_target * self.battery_cfg.e_max_kwh
         terminal_penalty = self.config.terminal_soc_weight * cp.square((energy[-1] - target_energy) / self.battery_cfg.e_max_kwh)
@@ -657,7 +718,7 @@ class DayAheadOptimizedDARTMPCAgent(DayAheadOptimizedDARBCAgent):
             action["intraday"] = self._last_intraday.copy()
 
         action["real_time"] = self._clip_low_level(self._realtime_dispatch_kw(obs))
-        return action
+        return self._with_curtailment(action)
 
 
 class DayAheadOptimizedDAMPCIntradayRealTimeAgent(DayAheadOptimizedDARTMPCAgent):
@@ -808,7 +869,7 @@ class DayAheadOptimizedDAMPCIntradayRealTimeAgent(DayAheadOptimizedDARTMPCAgent)
             action["intraday"] = self._last_intraday.copy()
 
         action["real_time"] = self._clip_low_level(self._realtime_dispatch_kw(obs))
-        return action
+        return self._with_curtailment(action)
 
 
 class DayAheadOnlyAgent(DayAheadOptimizedDARBCAgent):
@@ -835,7 +896,7 @@ class DayAheadOnlyAgent(DayAheadOptimizedDARBCAgent):
 
         # intraday stays at zero in every block
         action["real_time"] = self._clip_low_level(self._rbc_realtime_dispatch_kw(obs))
-        return action
+        return self._with_curtailment(action)
 
 
 class DayAheadOptimizedDAIDMPCAgent(DayAheadOptimizedDAMPCIntradayRealTimeAgent):
@@ -849,3 +910,244 @@ class DayAheadOptimizedDAIDMPCAgent(DayAheadOptimizedDAMPCIntradayRealTimeAgent)
 
     def _realtime_dispatch_kw(self, obs: dict[str, np.ndarray]) -> float:
         return self._rbc_realtime_dispatch_kw(obs)
+
+
+class DayAheadOptimizedDAIDDeliveryMPCAgent(DayAheadOptimizedDAMPCIntradayRealTimeAgent):
+    """DA-OPT-DAID-MPC (rev2 B1): delivery-aware intraday MPC, real-time tracking of its battery plan.
+
+    Same D-1 plan as every baseline. At each intraday decision (step ``t``, target
+    block ``T(k)``) one QP is solved over the steps ``t .. end of T(k)`` (8 steps at
+    G = 60 min, 12 at G = 120 min) with the D-1 QP's plant accounting: auxiliary
+    load, metering loss, self-discharge, efficiency, PV curtailment when the
+    ``d1_curtailment`` flag is on, the committed aFRR headroom (power: hard; energy
+    band of the planned states: soft, ``hard_slack_eur_mwh`` per MWh outside it,
+    because activations can leave the current state outside the band) and the
+    position bound. The planned metered injection must equal
+    ``x + Y + y`` on every step of ``T(k)`` (``Y = 0``: each block is traded once).
+    Steps between ``t`` and ``T(k)`` must meet the position already committed;
+    a deviation there is allowed but costs max(imbalance penalty, |imbalance price|).
+    A target-step deviation costs ``hard_slack_eur_mwh``; if the solution needs one
+    above ``deliver_tol_kw``, the battery cannot deliver any trade on the PV forecast
+    and the block is not traded (``y = 0``, re-solved).
+
+    Objective: intraday revenue - throughput cost (A5 rule) + value of the stored
+    energy at the end of the window at the mean D-1 DAM price of the day (the A4
+    terminal term) - the A1 opposite-flow cost.
+
+    Real time: the battery power of the latest plan for the step, plus
+    ``tracking_gain`` x (planned - actual net PV), clipped to the headroom left by
+    the committed reserve. The rule's price bias is not applied (it would move the
+    battery off the plan). Curtailment command: the latest plan's.
+    """
+
+    name = "day_ahead_optimized_daid_mpc"
+    hard_slack_eur_mwh = 1.0e4
+    deliver_tol_kw = 1.0e-2
+
+    def reset(self) -> None:
+        super().reset()
+        self._plan_batt_kw: Optional[np.ndarray] = None    # AC battery power, + = discharge
+        self._plan_pv_net_kw: Optional[np.ndarray] = None  # forecast PV minus planned curtailment
+        self._plan_curt_kw: Optional[np.ndarray] = None
+        self._id_committed_kw: Optional[np.ndarray] = None  # own intraday trades per step
+        self._lam_eur_mwh: float = 0.0
+        # band_*: the soft energy-headroom band (D2): solves where a planned state lies
+        # outside it by more than 0.01 kWh, and the planned energy outside it (all window
+        # states, and the first planned state only, which is the one the plant reaches next).
+        self.stats = {"id_solves": 0, "id_no_delivery": 0, "id_failed": 0,
+                      "band_binding_solves": 0, "band_slack_kwh_window": 0.0, "band_slack_kwh_next": 0.0}
+
+    # ---------------------------------------------------------------- D-1
+    def _store_d1(self, plan: dict[str, Any], obs: dict[str, np.ndarray]) -> None:
+        n = int(self.env.episode_len)
+        pv = np.asarray(self._d1_pv_kw, dtype=float)[:n] if self._d1_pv_kw is not None else np.zeros(n)
+        batt = np.zeros(n)
+        curt = np.zeros(n)
+        if "battery_kw" in plan:
+            b = np.asarray(plan["battery_kw"], dtype=float)
+            batt[: len(b)] = b
+            c = np.asarray(plan.get("curtail_kw", np.zeros(len(b))), dtype=float)
+            curt[: len(c)] = c if self.d1_curtailment else 0.0
+        self._plan_batt_kw, self._plan_curt_kw = batt, curt
+        self._plan_pv_net_kw = pv - curt
+        self._id_committed_kw = np.zeros(n)
+        self._lam_eur_mwh = float(np.mean(self._episode_dam_prices(obs)[:n]))
+
+    # ---------------------------------------------------------------- intraday QP
+    def _daid_problem(self, n: int) -> tuple[Any, dict[str, Any]]:
+        key = (n, self.d1_curtailment, self.throughput_penalty_eur_mwh)
+        cache = getattr(self, "_daid_cache", {})
+        if key in cache:
+            return cache[key]
+        cfg, bat, grid = self.config, self.battery_cfg, self.grid_cfg
+        dt, eta, k = self.dt_hours, self.eta, self.dt_hours / 1000.0
+        env_u = getattr(self.env, "unwrapped", self.env)
+        loss = float(grid.loss_frac) if getattr(getattr(env_u, "options", None), "metering_losses", True) else 0.0
+        aux_kw = float(bat.aux_kw)
+        e_min, e_max = bat.soc_min * bat.e_max_kwh, bat.soc_max * bat.e_max_kwh
+        sustain_h = max(dt, cfg.reserve_sustain_hours)
+
+        pv, base, mask = cp.Parameter(n), cp.Parameter(n), cp.Parameter(n, nonneg=True)
+        price_id, w_dev = cp.Parameter(n), cp.Parameter(n, nonneg=True)
+        e0, lam = cp.Parameter(), cp.Parameter()
+        cap_up, cap_down = cp.Parameter(nonneg=True), cp.Parameter(nonneg=True)
+        y_lo, y_hi = cp.Parameter(), cp.Parameter()
+
+        y = cp.Variable()
+        p_dis, p_ch = cp.Variable(n, nonneg=True), cp.Variable(n, nonneg=True)
+        dc_dis, dc_ch = cp.Variable(n, nonneg=True), cp.Variable(n, nonneg=True)
+        aux_unserved = cp.Variable(n, nonneg=True)
+        exp_kw, imp_kw = cp.Variable(n, nonneg=True), cp.Variable(n, nonneg=True)
+        dev_pos, dev_neg = cp.Variable(n, nonneg=True), cp.Variable(n, nonneg=True)
+        energy = cp.Variable(n + 1)
+        band_lo, band_hi = cp.Variable(n, nonneg=True), cp.Variable(n, nonneg=True)
+        curt = cp.Variable(n, nonneg=True) if self.d1_curtailment else None
+        net_pv = pv - curt if curt is not None else pv
+        metered = (1.0 - loss) * exp_kw - (1.0 + loss) * imp_kw
+        cons = [
+            y >= y_lo, y <= y_hi,
+            energy[0] == e0, energy >= e_min, energy <= e_max,
+            # Energy headroom (13)-(14) on the planned states. Soft: after real
+            # activations the current state can lie outside the band, which would
+            # make a hard band infeasible; leaving it costs hard_slack_eur_mwh.
+            energy[1:] + band_lo >= e_min + self.reserve_soc_buffer_kwh + (sustain_h / eta) * cap_up,
+            energy[1:] - band_hi <= e_max - self.reserve_soc_buffer_kwh - (sustain_h * eta) * cap_down,
+            p_dis + cap_up <= bat.p_pcs_kw, p_ch + cap_down <= bat.p_pcs_kw,
+            aux_unserved <= aux_kw,
+            dc_dis - dc_ch == p_dis - p_ch + aux_kw - aux_unserved,
+            energy[1:] == self.self_discharge_factor * (energy[:-1] - (dt / eta) * dc_dis + (dt * eta) * dc_ch),
+            exp_kw - imp_kw == net_pv + p_dis - p_ch,
+            exp_kw <= grid.export_cap_kw, imp_kw <= grid.import_cap_kw,
+            metered - base - cp.multiply(mask, cp.hstack([y] * n)) == dev_pos - dev_neg,
+        ]
+        if curt is not None:
+            cons.append(curt <= pv)
+        revenue = k * cp.sum(cp.multiply(cp.multiply(price_id, mask), cp.hstack([y] * n)))
+        cost = (self.throughput_penalty_eur_mwh * k * cp.sum(p_dis + p_ch)
+                + k * cp.sum(cp.multiply(w_dev, dev_pos + dev_neg))
+                + self.hard_slack_eur_mwh * 1e-3 * cp.sum(band_lo + band_hi)
+                + 1000.0 * k * cp.sum(aux_unserved)
+                + cfg.exclusive_flow_eps_eur_mwh * k * cp.sum(exp_kw + imp_kw + dc_dis + dc_ch))
+        terminal = 1e-3 * lam * energy[-1]
+        problem = cp.Problem(cp.Maximize(revenue - cost + terminal), cons)
+        handles = dict(pv=pv, base=base, mask=mask, price_id=price_id, w_dev=w_dev, e0=e0, lam=lam,
+                       cap_up=cap_up, cap_down=cap_down, y_lo=y_lo, y_hi=y_hi, y=y, p_dis=p_dis, p_ch=p_ch,
+                       dev_pos=dev_pos, dev_neg=dev_neg, curt=curt, band_lo=band_lo, band_hi=band_hi)
+        cache[key] = (problem, handles)
+        self._daid_cache = cache
+        return problem, handles
+
+    def _solve_daid(self, obs: dict[str, np.ndarray]) -> np.ndarray:
+        target = self._target_slice()
+        t0 = int(self.env.t)
+        if target.start >= target.stop:
+            return np.zeros(1, dtype=np.float32)
+        window = slice(t0, target.stop)
+        n = window.stop - window.start
+        schema = self.env.schema
+        pv = np.asarray(self._pv_forecast_for_window(window, obs), dtype=float)
+        x = np.asarray(self._day_ahead_schedule[window], dtype=float)
+        committed = np.asarray(self._id_committed_kw[window], dtype=float)
+        is_target = np.zeros(n)
+        is_target[target.start - t0:] = 1.0
+        base = x + np.where(is_target > 0, 0.0, committed)
+        price_id = np.zeros(n)
+        price_id[target.start - t0:] = self._slice_prices(target, obs, schema.price_id_eur_mwh)[: target.stop - target.start]
+        imb = np.zeros(n)
+        if target.start > t0:
+            pre = self._slice_prices(slice(t0, target.start), obs, schema.price_imb_eur_mwh)
+            imb[: len(pre[: target.start - t0])] = pre[: target.start - t0]
+        w_dev = np.where(is_target > 0, self.hard_slack_eur_mwh,
+                         np.maximum(self.config.imbalance_penalty_eur_mwh, np.abs(imb)))
+        lo = float(self.action_space["intraday"].low[0])
+        hi = float(self.action_space["intraday"].high[0])
+        if self._position_clip:
+            plo, phi = self._position_bounds_kw(target)
+            lo, hi = max(lo, plo), min(hi, phi)
+        soc = float(np.clip(obs["physical"][0], self.battery_cfg.soc_min, self.battery_cfg.soc_max))
+
+        problem, h = self._daid_problem(n)
+        h["pv"].value, h["base"].value, h["mask"].value = pv, base, is_target
+        h["price_id"].value, h["w_dev"].value = price_id, w_dev
+        h["e0"].value, h["lam"].value = soc * self.battery_cfg.e_max_kwh, self._lam_eur_mwh
+        h["cap_up"].value, h["cap_down"].value = self._d1_cap_up_kw, self._d1_cap_down_kw
+        self.stats["id_solves"] += 1
+        y_val = 0.0
+        for attempt in ("trade", "no_trade"):
+            h["y_lo"].value, h["y_hi"].value = (lo, hi) if attempt == "trade" else (0.0, 0.0)
+            try:
+                problem.solve(solver=self.config.solver, warm_start=True, max_iter=self.config.solver_max_iter, verbose=False)
+            except Exception:
+                problem = None
+            if problem is None or problem.status not in {cp.OPTIMAL, cp.OPTIMAL_INACCURATE} or h["y"].value is None:
+                self.stats["id_failed"] += 1
+                return np.zeros(1, dtype=np.float32)     # keep the previous battery plan, no trade
+            dev = (h["dev_pos"].value + h["dev_neg"].value) * is_target
+            if attempt == "trade" and float(np.max(dev)) > self.deliver_tol_kw:
+                self.stats["id_no_delivery"] += 1
+                continue
+            y_val = float(h["y"].value) if attempt == "trade" else 0.0
+            break
+        band = np.clip(np.asarray(h["band_lo"].value + h["band_hi"].value, dtype=float), 0.0, None)
+        if float(np.max(band)) > 1e-2:
+            self.stats["band_binding_solves"] += 1
+        self.stats["band_slack_kwh_window"] += float(np.sum(band))
+        self.stats["band_slack_kwh_next"] += float(band[0])
+        batt = np.asarray(h["p_dis"].value - h["p_ch"].value, dtype=float)
+        curt = np.zeros(n) if h["curt"] is None else np.clip(np.asarray(h["curt"].value, dtype=float), 0.0, pv)
+        self._plan_batt_kw[window] = batt
+        self._plan_curt_kw[window] = curt
+        self._plan_pv_net_kw[window] = pv - curt
+        y_val = float(np.clip(y_val, lo, hi))
+        self._id_committed_kw[target] = y_val
+        return np.array([y_val], dtype=np.float32)
+
+    def _pv_forecast_for_window(self, window: slice, obs: dict[str, np.ndarray]) -> np.ndarray:
+        """Latest PV forecast for each step of ``window`` (step t: the observed short-lead forecast chain)."""
+        pv = np.asarray(self._pv_forecast_for_slice(window, obs), dtype=float)
+        n = window.stop - window.start
+        if pv.size < n:      # pad with the last value (only if the context is shorter than the window)
+            pv = np.concatenate([pv, np.full(n - pv.size, pv[-1] if pv.size else 0.0)])
+        return pv[:n]
+
+    # ---------------------------------------------------------------- real time
+    def _realtime_dispatch_kw(self, obs: dict[str, np.ndarray]) -> float:
+        t = min(int(self.env.t), int(self.env.episode_len) - 1)
+        physical = np.asarray(obs["physical"], dtype=float)
+        pv_now = float(physical[2])
+        actual_net = max(pv_now - float(self._plan_curt_kw[t]), 0.0)
+        p = float(self._plan_batt_kw[t]) + self.config.tracking_gain * (float(self._plan_pv_net_kw[t]) - actual_net)
+        lower, upper = self._soc_limited_dispatch_bounds(self._d1_cap_up_kw, self._d1_cap_down_kw, float(physical[0]))
+        return float(np.clip(p, lower, upper))
+
+    def _with_curtailment(self, action: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
+        if self.d1_curtailment and self._plan_curt_kw is not None:
+            t = min(int(self.env.t), len(self._plan_curt_kw) - 1)
+            action["curtail"] = np.array([self._plan_curt_kw[t]], dtype=np.float32)
+        return action
+
+    def act(self, obs: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
+        action_mask = np.asarray(obs["action_mask"], dtype=float)
+        action = self._blank_action()
+        if action_mask[0] > 0.5:
+            plan = self._build_d1_plan(obs)
+            self._day_ahead_schedule = plan["schedule"]
+            self._d1_cap_up_kw = float(plan["cap_up"])
+            self._d1_cap_down_kw = float(plan["cap_down"])
+            self._store_d1(plan, obs)
+            action["day_ahead"] = self._day_ahead_schedule.astype(np.float32)
+            action["day_ahead_afrr"] = np.array([self._d1_cap_up_kw, self._d1_cap_down_kw], dtype=np.float32)
+        if action_mask[1] > 0.5:
+            self._last_intraday = self._solve_daid(obs).astype(np.float32)
+            action["intraday"] = self._last_intraday.copy()
+        action["real_time"] = self._clip_low_level(self._realtime_dispatch_kw(obs))
+        return self._with_curtailment(action)
+
+
+class DayAheadOptimizedDAIDDeliveryRTMPCAgent(DayAheadOptimizedDAIDDeliveryMPCAgent):
+    """DA-OPT-DAID-MPC/RT-MPC (rev2 B1 variant): the delivery-aware intraday QP, real-time MPC."""
+
+    name = "day_ahead_optimized_daid_mpc_rt_mpc"
+
+    def _realtime_dispatch_kw(self, obs: dict[str, np.ndarray]) -> float:
+        return DayAheadOptimizedDARTMPCAgent._realtime_dispatch_kw(self, obs)

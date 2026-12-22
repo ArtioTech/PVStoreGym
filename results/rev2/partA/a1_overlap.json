@@ -1,0 +1,82 @@
+{
+  "rev1_U9": {
+    "exp_imp": {
+      "max_kw": 365.6137284297808,
+      "steps_gt_1e-3_kw": 320,
+      "steps_gt_1e-2_kw": 309,
+      "energy_kwh": 7332.048886715475
+    },
+    "dc": {
+      "max_kw": 2340.897662202986,
+      "steps_gt_1e-3_kw": 20,
+      "steps_gt_1e-2_kw": 20,
+      "energy_kwh": 9873.500790725184
+    },
+    "ac": {
+      "max_kw": 2.540996642419479e-05,
+      "steps_gt_1e-3_kw": 0,
+      "steps_gt_1e-2_kw": 0,
+      "energy_kwh": 0.002400026863151451
+    }
+  },
+  "rev2_U9": {
+    "exp_imp": {
+      "max_kw": 0.005368122048847688,
+      "steps_gt_1e-3_kw": 124,
+      "steps_gt_1e-2_kw": 0,
+      "energy_kwh": 0.08358485317059168
+    },
+    "dc": {
+      "max_kw": 0.0003068936417020179,
+      "steps_gt_1e-3_kw": 0,
+      "steps_gt_1e-2_kw": 0,
+      "energy_kwh": 0.006975381425739471
+    },
+    "ac": {
+      "max_kw": 2.0739540727842794e-05,
+      "steps_gt_1e-3_kw": 0,
+      "steps_gt_1e-2_kw": 0,
+      "energy_kwh": 0.0021245707668688498
+    }
+  },
+  "rev1_T1": {
+    "exp_imp": {
+      "max_kw": 365.61379739087516,
+      "steps_gt_1e-3_kw": 308,
+      "steps_gt_1e-2_kw": 293,
+      "energy_kwh": 8128.716026007772
+    },
+    "dc": {
+      "max_kw": 0.00043364363585936657,
+      "steps_gt_1e-3_kw": 0,
+      "steps_gt_1e-2_kw": 0,
+      "energy_kwh": 0.007687460257773816
+    },
+    "ac": {
+      "max_kw": 1.6961432978765603e-05,
+      "steps_gt_1e-3_kw": 0,
+      "steps_gt_1e-2_kw": 0,
+      "energy_kwh": 0.002202244023490905
+    }
+  },
+  "rev2_T1": {
+    "exp_imp": {
+      "max_kw": 0.0021331466386255746,
+      "steps_gt_1e-3_kw": 138,
+      "steps_gt_1e-2_kw": 0,
+      "energy_kwh": 0.06931783094633648
+    },
+    "dc": {
+      "max_kw": 0.00012209615328403486,
+      "steps_gt_1e-3_kw": 0,
+      "steps_gt_1e-2_kw": 0,
+      "energy_kwh": 0.005902001541262638
+    },
+    "ac": {
+      "max_kw": 1.6248457297946483e-05,
+      "steps_gt_1e-3_kw": 0,
+      "steps_gt_1e-2_kw": 0,
+      "energy_kwh": 0.002118839269542339
+    }
+  }
+}

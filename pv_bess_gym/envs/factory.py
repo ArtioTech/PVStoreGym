@@ -102,6 +102,14 @@ def make_unified_env(
     radiation_stamp: str = "as_published",
     id_reference: str = "pv_only",
     id_position_limit: str = "off",
+    d1_curtailment: bool = False,
+    id_settlement: str = "delivery",
+    forecast_degradation: str = "residual_scale",
+    forecast_degradation_coef: Optional[dict] = None,
+    terminal_value: str = "none",
+    baselines_price_degradation: bool = False,
+    d1_terminal: str = "target",
+    price_resolution_minutes: int = 15,
     degradation_eur_per_kwh: Optional[float] = None,
     episode_days: Optional[Sequence[int]] = None,
     options: Optional[SimOptions] = None,
@@ -126,7 +134,12 @@ def make_unified_env(
     (``"pv_only"``: PV forecast, v3; ``"d1_plan"``: the D-1 planned metered
     injection updated by the PV forecast change, rev1 A1). ``id_position_limit``
     (``"off"``/``"clip"``) bounds the commercial position ``x + Y`` by the
-    grid limits (rev1 A2). ``episode_days`` restricts
+    grid limits (rev1 A2). rev2: ``d1_curtailment`` (A1: PV curtailment and the
+    exclusive-flow cost in the baselines' D-1 QP, and the plant's ``curtail``
+    action), ``id_settlement`` (A2), ``forecast_degradation`` (A3, see
+    :class:`InformationConfig`), ``terminal_value`` (A4) and
+    ``baselines_price_degradation`` (A5: the baselines use max(rho_thr, c_thr)
+    as throughput penalty). ``episode_days`` restricts
     the days a seeded ``reset()`` samples from (for example the train split).
     """
     from dataclasses import replace
@@ -179,6 +192,9 @@ def make_unified_env(
             energy_limited_power=energy_limited_power,
             calendar_days=calendar_days,
             id_position_limit=id_position_limit,
+            pv_curtailment=bool(d1_curtailment),
+            id_settlement=str(id_settlement),
+            terminal_value=str(terminal_value),
         ),
         information=InformationConfig(
             pv_forecast_error_scale=pv_forecast_error_scale,
@@ -190,6 +206,8 @@ def make_unified_env(
             da_weather=da_weather,
             id_weather=id_weather,
             short_lead_visible_h=short_lead_visible_h,
+            forecast_degradation=str(forecast_degradation),
+            forecast_degradation_coef=forecast_degradation_coef,
         ),
         episode_days=episode_days,
         info_data=info_data,
@@ -201,6 +219,17 @@ def make_unified_env(
     if id_reference not in {"pv_only", "d1_plan"}:
         raise ValueError("id_reference must be 'pv_only' or 'd1_plan'.")
     env.id_reference = str(id_reference)
+    # Read by the baselines (rev2 A1, A5).
+    env.d1_curtailment = bool(d1_curtailment)
+    env.baselines_price_degradation = bool(baselines_price_degradation)
+    # rev2 D1: terminal term of the baselines' D-1 plan ('target': SOC target 0.55, weight 12 EUR;
+    # 'value': + 1e-3 * mean D-1 DAM forecast * (e_N - e_0), the reward's A4 term).
+    if d1_terminal not in {"target", "value"}:
+        raise ValueError("d1_terminal must be 'target' or 'value'.")
+    env.d1_terminal = str(d1_terminal)
+    # Brief 2 C2: 60 = DAM and intraday prices aggregated to hourly means (15 = unchanged).
+    env.price_resolution_minutes = 15
+    env.set_price_resolution(int(price_resolution_minutes))
     env.market_clock, env.radiation_stamp = str(market_clock), str(radiation_stamp)
     return env
 

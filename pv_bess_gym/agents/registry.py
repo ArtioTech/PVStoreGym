@@ -6,6 +6,8 @@ from typing import Any, Callable, Literal, Mapping
 from pv_bess_gym.agents.day_ahead_baselines import (
     DayAheadMPCConfig,
     DayAheadOnlyAgent,
+    DayAheadOptimizedDAIDDeliveryMPCAgent,
+    DayAheadOptimizedDAIDDeliveryRTMPCAgent,
     DayAheadOptimizedDAIDMPCAgent,
     DayAheadOptimizedDAMPCIntradayRealTimeAgent,
     DayAheadOptimizedDARBCAgent,
@@ -53,6 +55,14 @@ def _build_da_only(env: Any, options: Mapping[str, Any]) -> DayAheadOnlyAgent:
 
 def _build_da_opt_id_mpc(env: Any, options: Mapping[str, Any]) -> DayAheadOptimizedDAIDMPCAgent:
     return DayAheadOptimizedDAIDMPCAgent(env, config=options.get("day_ahead_config"))
+
+
+def _build_da_opt_daid_mpc(env: Any, options: Mapping[str, Any]) -> DayAheadOptimizedDAIDDeliveryMPCAgent:
+    return DayAheadOptimizedDAIDDeliveryMPCAgent(env, config=options.get("day_ahead_config"))
+
+
+def _build_da_opt_daid_mpc_rt_mpc(env: Any, options: Mapping[str, Any]) -> DayAheadOptimizedDAIDDeliveryRTMPCAgent:
+    return DayAheadOptimizedDAIDDeliveryRTMPCAgent(env, config=options.get("day_ahead_config"))
 
 
 def _build_rolling_rbc(env: Any, options: Mapping[str, Any]) -> HierarchicalHeuristicAgent:
@@ -115,6 +125,22 @@ ALGORITHM_REGISTRY: dict[str, AlgorithmSpec] = {
         market_mode="unified",
         description="Ablation: D-1 co-optimized DAM schedule and aFRR capacity, MPC SIDC intraday correction, RBC real-time battery dispatch.",
         builder=_build_da_opt_id_mpc,
+        benchmark=True,
+        include_in_all=False,
+    ),
+    "da-opt-daid-mpc": AlgorithmSpec(
+        name="da-opt-daid-mpc",
+        market_mode="unified",
+        description="rev2 B1: D-1 co-optimized DAM schedule and aFRR capacity, delivery-aware intraday MPC (battery, headroom and delivery constraints), real-time tracking of its battery plan.",
+        builder=_build_da_opt_daid_mpc,
+        benchmark=True,
+        include_in_all=False,
+    ),
+    "da-opt-daid-mpc-rt-mpc": AlgorithmSpec(
+        name="da-opt-daid-mpc-rt-mpc",
+        market_mode="unified",
+        description="rev2 B1 variant: delivery-aware intraday MPC as DA-OPT-DAID-MPC, MPC real-time battery dispatch.",
+        builder=_build_da_opt_daid_mpc_rt_mpc,
         benchmark=True,
         include_in_all=False,
     ),

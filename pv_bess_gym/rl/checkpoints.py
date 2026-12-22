@@ -46,14 +46,15 @@ def _load_sb3(meta: dict, checkpoint: Path, env: Any) -> Predict:
     from stable_baselines3 import PPO, SAC
     from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
 
-    from pv_bess_gym.rl.wrappers import DispatchRLWrapper
+    from pv_bess_gym.rl.wrappers import DispatchRLWrapper, ResidualDAIDWrapper
 
     torch.set_num_threads(1)
     steps = re.search(r"_(\d+)_steps", checkpoint.name).group(1)
     stats = checkpoint.with_name(f"rl_model_vecnormalize_{steps}_steps.pkl")
-    vecnorm = VecNormalize.load(str(stats), DummyVecEnv([lambda: DispatchRLWrapper(env)]))
+    shape_env = (lambda: ResidualDAIDWrapper(env)) if meta["algo"] == "resppo" else (lambda: DispatchRLWrapper(env))
+    vecnorm = VecNormalize.load(str(stats), DummyVecEnv([shape_env]))
     vecnorm.training = False
-    model = {"ppo": PPO, "sac": SAC}[meta["algo"]].load(checkpoint, device="cpu")
+    model = {"ppo": PPO, "sac": SAC, "resppo": PPO}[meta["algo"]].load(checkpoint, device="cpu")
 
     def predict(flat_obs: np.ndarray) -> np.ndarray:
         return model.predict(vecnorm.normalize_obs(flat_obs), deterministic=True)[0]

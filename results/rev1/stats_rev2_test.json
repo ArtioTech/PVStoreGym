@@ -1,0 +1,3068 @@
+{
+  "reps": 5000,
+  "seed": 0,
+  "split": "test",
+  "results_root": "results/rev1",
+  "tasks": {
+    "T1-Nominal": {
+      "controllers": {
+        "da-only": {
+          "n_episodes": 910,
+          "n_valid": 910,
+          "iqm_score": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_daily_profit_eur": {
+            "value": 373.72866598681753,
+            "ci95": [
+              351.92282560989617,
+              395.5340549613422
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "cvar5_profit_eur": {
+            "value": 178.52064617660636,
+            "ci95": [
+              157.7516394822819,
+              207.6401611300733
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_final_soc": {
+            "value": 0.11569873328761385,
+            "ci95": [
+              0.10285611693036964,
+              0.13041012874006214
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "penalty_episodes": 536,
+          "penalty_episode_share": {
+            "value": 0.589010989010989,
+            "ci95": [
+              0.5406593406593406,
+              0.6362637362637362
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "iqm_score_D": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          }
+        },
+        "da-opt-rbc": {
+          "n_episodes": 910,
+          "n_valid": 910,
+          "iqm_score": {
+            "value": 0.00047967435847439196,
+            "ci95": [
+              -0.001099578411561187,
+              0.002167352371514234
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_daily_profit_eur": {
+            "value": 374.46470280228806,
+            "ci95": [
+              352.301124059218,
+              396.83103414431895
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "cvar5_profit_eur": {
+            "value": 179.1806098681391,
+            "ci95": [
+              162.8058715593788,
+              205.37958376324133
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_final_soc": {
+            "value": 0.11351198218532406,
+            "ci95": [
+              0.10164174000785318,
+              0.12706678296511786
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "penalty_episodes": 510,
+          "penalty_episode_share": {
+            "value": 0.5604395604395604,
+            "ci95": [
+              0.5131868131868131,
+              0.6076923076923076
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "iqm_score_D": {
+            "value": 0.002091820769531875,
+            "ci95": [
+              -0.0058182414423525175,
+              0.010155331899668331
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": 0.7360368154703779,
+            "ci95": [
+              -3.5782458598447016,
+              6.000604725002343
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 0.695181842715148,
+            "n_nonzero_days": 91,
+            "holm_p": 1.0
+          },
+          "paired_score_vs_da_only": {
+            "value": 0.000395735795796896,
+            "ci95": [
+              -0.002944059640931829,
+              0.004196819392789657
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 0.7216821561076511,
+            "n_nonzero_days": 91,
+            "holm_p": 0.9103607333585163
+          }
+        },
+        "da-opt-rt-mpc": {
+          "n_episodes": 910,
+          "n_valid": 910,
+          "iqm_score": {
+            "value": -0.014932994494096758,
+            "ci95": [
+              -0.018824561629578046,
+              -0.01093130054147082
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_daily_profit_eur": {
+            "value": 365.35581813170137,
+            "ci95": [
+              342.7265449952162,
+              388.6085803137861
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "cvar5_profit_eur": {
+            "value": 162.82899792796383,
+            "ci95": [
+              143.10162570803075,
+              190.34207462327987
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_final_soc": {
+            "value": 0.19388444678341596,
+            "ci95": [
+              0.17903561442588142,
+              0.21085512318251487
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "penalty_episodes": 275,
+          "penalty_episode_share": {
+            "value": 0.3021978021978022,
+            "ci95": [
+              0.26483516483516484,
+              0.34065934065934067
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "iqm_score_D": {
+            "value": -0.07050332926098801,
+            "ci95": [
+              -0.09179996149050408,
+              -0.05054245769881567
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": -8.37284785511629,
+            "ci95": [
+              -13.784587850391368,
+              -1.320303614706092
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 1.1603376537619653e-07,
+            "n_nonzero_days": 91,
+            "holm_p": 4.641350615047861e-07
+          },
+          "paired_score_vs_da_only": {
+            "value": -0.01276446570553489,
+            "ci95": [
+              -0.01764102188581019,
+              -0.007102971901334535
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 1.3192489731363812e-08,
+            "n_nonzero_days": 91,
+            "holm_p": 5.276995892545525e-08
+          }
+        },
+        "da-opt-id-mpc": {
+          "n_episodes": 910,
+          "n_valid": 910,
+          "iqm_score": {
+            "value": 0.002986582547359892,
+            "ci95": [
+              -0.0027685162448087878,
+              0.008774742180493896
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_daily_profit_eur": {
+            "value": 369.9929731634974,
+            "ci95": [
+              347.06418956886455,
+              392.86486700723196
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "cvar5_profit_eur": {
+            "value": 137.30260457438385,
+            "ci95": [
+              62.74915004045772,
+              197.23858053158162
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_final_soc": {
+            "value": 0.09223467391886071,
+            "ci95": [
+              0.08170685647343454,
+              0.10498229921973574
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "penalty_episodes": 630,
+          "penalty_episode_share": {
+            "value": 0.6923076923076923,
+            "ci95": [
+              0.6406593406593407,
+              0.7428571428571429
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "iqm_score_D": {
+            "value": 0.012375354391793231,
+            "ci95": [
+              -0.017890860292149934,
+              0.036949238256906575
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": -3.7356928233202424,
+            "ci95": [
+              -17.256503399618328,
+              8.38819038251004
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 0.5343422418707581,
+            "n_nonzero_days": 91,
+            "holm_p": 1.0
+          },
+          "paired_score_vs_da_only": {
+            "value": 0.002912739191119963,
+            "ci95": [
+              -0.009631134333450551,
+              0.015653318097494477
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 0.3992094512293092,
+            "n_nonzero_days": 91,
+            "holm_p": 0.9103607333585163
+          }
+        },
+        "da-opt-mpc": {
+          "n_episodes": 910,
+          "n_valid": 910,
+          "iqm_score": {
+            "value": -0.005038069166777335,
+            "ci95": [
+              -0.0124907091494662,
+              0.003044192695491744
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_daily_profit_eur": {
+            "value": 370.174207005181,
+            "ci95": [
+              347.0008130863962,
+              394.109721256306
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "cvar5_profit_eur": {
+            "value": 166.35995684174188,
+            "ci95": [
+              148.26894616821838,
+              191.60605845518933
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_final_soc": {
+            "value": 0.1403072427660769,
+            "ci95": [
+              0.12360802280710499,
+              0.15981837962439194
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "penalty_episodes": 462,
+          "penalty_episode_share": {
+            "value": 0.5076923076923077,
+            "ci95": [
+              0.44395604395604393,
+              0.5703296703296703
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "iqm_score_D": {
+            "value": -0.02722557732960935,
+            "ci95": [
+              -0.06357368955764914,
+              0.01288692230600029
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": -3.554458981636551,
+            "ci95": [
+              -14.696349170770594,
+              7.785163016252882
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 0.27466521713366265,
+            "n_nonzero_days": 91,
+            "holm_p": 0.823995651400988
+          },
+          "paired_score_vs_da_only": {
+            "value": 0.00023560547733224218,
+            "ci95": [
+              -0.011545410885056152,
+              0.012090031651473895
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 0.3034535777861721,
+            "n_nonzero_days": 91,
+            "holm_p": 0.9103607333585163
+          }
+        },
+        "da-opt-ppo": {
+          "n_episodes": 4550,
+          "n_valid": 4550,
+          "iqm_score": {
+            "value": -0.1142412599340489,
+            "ci95": [
+              -0.15264467990433375,
+              -0.0752647742097067
+            ],
+            "n_episodes": 4550,
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "mean_daily_profit_eur": {
+            "value": 270.89606206849464,
+            "ci95": [
+              234.90718301840508,
+              308.16859662810293
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "cvar5_profit_eur": {
+            "value": -237.99537447151144,
+            "ci95": [
+              -654.3583042264835,
+              5.872510789742616
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "mean_final_soc": {
+            "value": 0.30827158879152033,
+            "ci95": [
+              0.22960717391818747,
+              0.3859391794775655
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "penalty_episodes": 2632,
+          "penalty_episode_share": {
+            "value": 0.5784615384615385,
+            "ci95": [
+              0.4441758241758242,
+              0.699565934065934
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "iqm_score_D": {
+            "value": -0.5059275324592296,
+            "ci95": [
+              -0.6740291205386443,
+              -0.3256172297825402
+            ],
+            "n_episodes": 4550,
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": -102.83260391832306,
+            "ci95": [
+              -141.17067760129626,
+              -68.61281774783154
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5,
+            "wilcoxon_p": 2.1745116382876106e-10,
+            "n_nonzero_days": 91,
+            "holm_p": 1.0872558191438052e-09
+          },
+          "paired_score_vs_da_only": {
+            "value": -0.12333479816213623,
+            "ci95": [
+              -0.17663395392609282,
+              -0.07575998666626947
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5,
+            "wilcoxon_p": 1.0797296467807073e-10,
+            "n_nonzero_days": 91,
+            "holm_p": 5.398648233903536e-10
+          }
+        },
+        "da-opt-sac": {
+          "n_episodes": 4550,
+          "n_valid": 4550,
+          "iqm_score": {
+            "value": -0.10393552907909621,
+            "ci95": [
+              -0.1465574159251027,
+              -0.06418949502932979
+            ],
+            "n_episodes": 4550,
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "mean_daily_profit_eur": {
+            "value": 229.4641809328928,
+            "ci95": [
+              69.14008737365648,
+              317.3178652309223
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "cvar5_profit_eur": {
+            "value": -1144.538290539272,
+            "ci95": [
+              -4275.627604408307,
+              21.743106225381826
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "mean_final_soc": {
+            "value": 0.35659793591439204,
+            "ci95": [
+              0.25224785968443314,
+              0.45309945223371967
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "penalty_episodes": 2056,
+          "penalty_episode_share": {
+            "value": 0.45186813186813185,
+            "ci95": [
+              0.2454945054945055,
+              0.703521978021978
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "iqm_score_D": {
+            "value": -0.46862177061997257,
+            "ci95": [
+              -0.6649627601804924,
+              -0.28246571127892417
+            ],
+            "n_episodes": 4550,
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": -144.26448505392494,
+            "ci95": [
+              -321.74906951871714,
+              -58.9311878451152
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5,
+            "wilcoxon_p": 2.8343121022509784e-12,
+            "n_nonzero_days": 91,
+            "holm_p": 1.7005872613505872e-11
+          },
+          "paired_score_vs_da_only": {
+            "value": -0.1759177716742901,
+            "ci95": [
+              -0.37277650755187025,
+              -0.0802084887491772
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5,
+            "wilcoxon_p": 2.531721458692125e-12,
+            "n_nonzero_days": 91,
+            "holm_p": 1.519032875215275e-11
+          }
+        },
+        "da-opt-ppol": {
+          "n_episodes": 4550,
+          "n_valid": 4550,
+          "iqm_score": {
+            "value": -0.13251893382780042,
+            "ci95": [
+              -0.16342454559894298,
+              -0.0999329073627463
+            ],
+            "n_episodes": 4550,
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "mean_daily_profit_eur": {
+            "value": 267.76524809056207,
+            "ci95": [
+              240.89296695503214,
+              295.197875051168
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "cvar5_profit_eur": {
+            "value": -60.0221705771569,
+            "ci95": [
+              -193.79523213780598,
+              43.50868535636599
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "mean_final_soc": {
+            "value": 0.5314068615339018,
+            "ci95": [
+              0.4890907551825017,
+              0.5737217771428104
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "penalty_episodes": 41,
+          "penalty_episode_share": {
+            "value": 0.00901098901098901,
+            "ci95": [
+              0.003076923076923077,
+              0.017802197802197803
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "iqm_score_D": {
+            "value": -0.5981826565955551,
+            "ci95": [
+              -0.7312647784562278,
+              -0.4516499262124396
+            ],
+            "n_episodes": 4550,
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": -105.96341789625562,
+            "ci95": [
+              -130.10844248429532,
+              -81.24827326076843
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5,
+            "wilcoxon_p": 2.1363279681477643e-12,
+            "n_nonzero_days": 91,
+            "holm_p": 1.495429577703435e-11
+          },
+          "paired_score_vs_da_only": {
+            "value": -0.12916551686439845,
+            "ci95": [
+              -0.15784610311304084,
+              -0.098937781960211
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5,
+            "wilcoxon_p": 8.556246984284636e-13,
+            "n_nonzero_days": 91,
+            "holm_p": 5.989372888999245e-12
+          }
+        }
+      }
+    },
+    "T2-Forecast": {
+      "controllers": {
+        "da-only": {
+          "n_episodes": 910,
+          "n_valid": 910,
+          "iqm_score": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_daily_profit_eur": {
+            "value": 369.4283724834697,
+            "ci95": [
+              346.30644003207254,
+              391.61520041921426
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "cvar5_profit_eur": {
+            "value": 160.56354737694124,
+            "ci95": [
+              119.97220057799021,
+              198.46429624219127
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_final_soc": {
+            "value": 0.13384059561651176,
+            "ci95": [
+              0.11485390688507706,
+              0.15564603174138528
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "penalty_episodes": 545,
+          "penalty_episode_share": {
+            "value": 0.5989010989010989,
+            "ci95": [
+              0.5505494505494506,
+              0.6461538461538462
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "iqm_score_D": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          }
+        },
+        "da-opt-rbc": {
+          "n_episodes": 910,
+          "n_valid": 910,
+          "iqm_score": {
+            "value": 0.0014241974254812315,
+            "ci95": [
+              -0.0013638858190110827,
+              0.004457092924763046
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_daily_profit_eur": {
+            "value": 370.73707275630966,
+            "ci95": [
+              348.00671081383155,
+              393.4108410330241
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "cvar5_profit_eur": {
+            "value": 173.19812319763784,
+            "ci95": [
+              158.42961886355874,
+              197.6829270470955
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_final_soc": {
+            "value": 0.12631050328976648,
+            "ci95": [
+              0.11035534618068601,
+              0.14531295914551423
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "penalty_episodes": 562,
+          "penalty_episode_share": {
+            "value": 0.6175824175824176,
+            "ci95": [
+              0.5659340659340659,
+              0.6692307692307692
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "iqm_score_D": {
+            "value": 0.0061483469134689045,
+            "ci95": [
+              -0.00860998692166426,
+              0.019649134966867172
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": 1.3087002728398418,
+            "ci95": [
+              -5.9565950025513335,
+              9.439810119277286
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 0.6096522830763134,
+            "n_nonzero_days": 91,
+            "holm_p": 1.0
+          },
+          "paired_score_vs_da_only": {
+            "value": 0.000748989516430137,
+            "ci95": [
+              -0.00510628647169743,
+              0.006831300989817679
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 0.5822172339019804,
+            "n_nonzero_days": 91,
+            "holm_p": 1.0
+          }
+        },
+        "da-opt-rt-mpc": {
+          "n_episodes": 910,
+          "n_valid": 910,
+          "iqm_score": {
+            "value": -0.01442668326262292,
+            "ci95": [
+              -0.019564969585030356,
+              -0.009013399374178636
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_daily_profit_eur": {
+            "value": 361.78202387322835,
+            "ci95": [
+              338.7659398988118,
+              385.0391695382027
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "cvar5_profit_eur": {
+            "value": 161.53622964475687,
+            "ci95": [
+              142.06552909907228,
+              186.07342435553068
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_final_soc": {
+            "value": 0.20375823595524561,
+            "ci95": [
+              0.18343245194734678,
+              0.227222301484626
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "penalty_episodes": 359,
+          "penalty_episode_share": {
+            "value": 0.3945054945054945,
+            "ci95": [
+              0.34505494505494505,
+              0.4472527472527473
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "iqm_score_D": {
+            "value": -0.0695704305453605,
+            "ci95": [
+              -0.09762416032314439,
+              -0.043317214566322544
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": -7.646348610241409,
+            "ci95": [
+              -15.088882620904801,
+              1.4739128530413124
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 1.9153370456002498e-05,
+            "n_nonzero_days": 91,
+            "holm_p": 7.661348182400999e-05
+          },
+          "paired_score_vs_da_only": {
+            "value": -0.012042100643136024,
+            "ci95": [
+              -0.018690092212905046,
+              -0.004670176685653603
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 1.5739569865353754e-05,
+            "n_nonzero_days": 91,
+            "holm_p": 6.295827946141502e-05
+          }
+        },
+        "da-opt-id-mpc": {
+          "n_episodes": 910,
+          "n_valid": 910,
+          "iqm_score": {
+            "value": 0.004779904078489685,
+            "ci95": [
+              -0.003482164350222719,
+              0.013400043157899506
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_daily_profit_eur": {
+            "value": 366.53090498151784,
+            "ci95": [
+              342.8884463945405,
+              389.44236290130203
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "cvar5_profit_eur": {
+            "value": 123.36149705414125,
+            "ci95": [
+              38.61645024202961,
+              188.63514068758866
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_final_soc": {
+            "value": 0.09973352256872463,
+            "ci95": [
+              0.08586044979489169,
+              0.11753934848027754
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "penalty_episodes": 634,
+          "penalty_episode_share": {
+            "value": 0.6967032967032967,
+            "ci95": [
+              0.643956043956044,
+              0.7494505494505495
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "iqm_score_D": {
+            "value": 0.01739216449085309,
+            "ci95": [
+              -0.022568178322972598,
+              0.052844297522470385
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": -2.897467501952045,
+            "ci95": [
+              -18.2387660094945,
+              10.587117154116003
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 0.4860585137630852,
+            "n_nonzero_days": 91,
+            "holm_p": 1.0
+          },
+          "paired_score_vs_da_only": {
+            "value": 0.003485374125986845,
+            "ci95": [
+              -0.010001421653611689,
+              0.016821443328362544
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 0.39260225993394005,
+            "n_nonzero_days": 91,
+            "holm_p": 1.0
+          }
+        },
+        "da-opt-mpc": {
+          "n_episodes": 910,
+          "n_valid": 910,
+          "iqm_score": {
+            "value": -0.0014506150437738872,
+            "ci95": [
+              -0.010942378084636599,
+              0.008724774874654104
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_daily_profit_eur": {
+            "value": 365.94816740994094,
+            "ci95": [
+              341.69272325813864,
+              390.4594000980967
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "cvar5_profit_eur": {
+            "value": 134.2475792778414,
+            "ci95": [
+              73.37105990978134,
+              182.5872949633724
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_final_soc": {
+            "value": 0.14274652725620332,
+            "ci95": [
+              0.12296752241659517,
+              0.16697138846236775
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "penalty_episodes": 499,
+          "penalty_episode_share": {
+            "value": 0.5483516483516484,
+            "ci95": [
+              0.4857142857142857,
+              0.6099175824175821
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "iqm_score_D": {
+            "value": -0.013618966727746895,
+            "ci95": [
+              -0.05706826021085618,
+              0.031108523541074774
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": -3.480205073528798,
+            "ci95": [
+              -18.09674443166473,
+              10.61198120222496
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 0.8061543421330701,
+            "n_nonzero_days": 91,
+            "holm_p": 1.0
+          },
+          "paired_score_vs_da_only": {
+            "value": 0.0005584020992422671,
+            "ci95": [
+              -0.012346051063518198,
+              0.013359484974314094
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 0.8929528103050234,
+            "n_nonzero_days": 91,
+            "holm_p": 1.0
+          }
+        },
+        "da-opt-ppo": {
+          "n_episodes": 4550,
+          "n_valid": 4550,
+          "iqm_score": {
+            "value": -0.11255141555913782,
+            "ci95": [
+              -0.15036174317739107,
+              -0.0768280976010674
+            ],
+            "n_episodes": 4550,
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "mean_daily_profit_eur": {
+            "value": 277.3927572166319,
+            "ci95": [
+              250.61499651775142,
+              305.1346953322898
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "cvar5_profit_eur": {
+            "value": -96.5037176958969,
+            "ci95": [
+              -163.5522864042437,
+              -20.19270169539596
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "mean_final_soc": {
+            "value": 0.3842284922755909,
+            "ci95": [
+              0.31194381565317136,
+              0.4598487306967595
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "penalty_episodes": 1754,
+          "penalty_episode_share": {
+            "value": 0.3854945054945055,
+            "ci95": [
+              0.24592857142857144,
+              0.5496758241758242
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "iqm_score_D": {
+            "value": -0.4985832872926079,
+            "ci95": [
+              -0.6553463903550699,
+              -0.3396407287125093
+            ],
+            "n_episodes": 4550,
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": -92.03561526683792,
+            "ci95": [
+              -115.70213778744014,
+              -67.97288770602847
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5,
+            "wilcoxon_p": 9.137578991150835e-12,
+            "n_nonzero_days": 91,
+            "holm_p": 5.482547394690501e-11
+          },
+          "paired_score_vs_da_only": {
+            "value": -0.11415384647123267,
+            "ci95": [
+              -0.1475700133569171,
+              -0.08261658024637207
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5,
+            "wilcoxon_p": 5.250642468156903e-12,
+            "n_nonzero_days": 91,
+            "holm_p": 3.150385480894142e-11
+          }
+        },
+        "da-opt-sac": {
+          "n_episodes": 4550,
+          "n_valid": 4550,
+          "iqm_score": {
+            "value": -0.1469849543988034,
+            "ci95": [
+              -0.20303566966751493,
+              -0.09365327653000213
+            ],
+            "n_episodes": 4550,
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "mean_daily_profit_eur": {
+            "value": -197.48676450574212,
+            "ci95": [
+              -1101.362739867973,
+              255.99205180341713
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "cvar5_profit_eur": {
+            "value": -8763.168357263177,
+            "ci95": [
+              -23603.038332952456,
+              -172.84021904714447
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "mean_final_soc": {
+            "value": 0.5418792108314247,
+            "ci95": [
+              0.321541907606759,
+              0.7125626708761194
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "penalty_episodes": 2317,
+          "penalty_episode_share": {
+            "value": 0.5092307692307693,
+            "ci95": [
+              0.39581318681318683,
+              0.619362637362637
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "iqm_score_D": {
+            "value": -0.6635474098370018,
+            "ci95": [
+              -0.919670570216389,
+              -0.4181377139218494
+            ],
+            "n_episodes": 4550,
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": -566.915136989212,
+            "ci95": [
+              -1460.1833751469399,
+              -108.35881497691993
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5,
+            "wilcoxon_p": 7.405831463443783e-13,
+            "n_nonzero_days": 91,
+            "holm_p": 5.1840820244106486e-12
+          },
+          "paired_score_vs_da_only": {
+            "value": -0.6245294637897858,
+            "ci95": [
+              -1.574057748212114,
+              -0.1386113926082574
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5,
+            "wilcoxon_p": 5.38300411731104e-13,
+            "n_nonzero_days": 91,
+            "holm_p": 3.768102882117728e-12
+          }
+        },
+        "da-opt-ppol": {
+          "n_episodes": 4550,
+          "n_valid": 4550,
+          "iqm_score": {
+            "value": -0.09854547931114958,
+            "ci95": [
+              -0.1271740898476248,
+              -0.06855942857760045
+            ],
+            "n_episodes": 4550,
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "mean_daily_profit_eur": {
+            "value": 284.10392302641696,
+            "ci95": [
+              254.86896904978067,
+              312.32494636799726
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "cvar5_profit_eur": {
+            "value": -82.00196577088566,
+            "ci95": [
+              -204.5845584409277,
+              39.18070020312991
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "mean_final_soc": {
+            "value": 0.4963033637060943,
+            "ci95": [
+              0.45474269096109643,
+              0.5465059878440244
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "penalty_episodes": 213,
+          "penalty_episode_share": {
+            "value": 0.046813186813186816,
+            "ci95": [
+              0.007252747252747253,
+              0.11362637362637362
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "iqm_score_D": {
+            "value": -0.4389562056563114,
+            "ci95": [
+              -0.5729415244996544,
+              -0.3046176448649106
+            ],
+            "n_episodes": 4550,
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": -85.32444945705281,
+            "ci95": [
+              -110.10966746673756,
+              -60.68885077743603
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5,
+            "wilcoxon_p": 3.3570488838936753e-09,
+            "n_nonzero_days": 91,
+            "holm_p": 1.6785244419468377e-08
+          },
+          "paired_score_vs_da_only": {
+            "value": -0.09422646796073213,
+            "ci95": [
+              -0.12088073204703753,
+              -0.06739322079685604
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5,
+            "wilcoxon_p": 2.2259603072084755e-09,
+            "n_nonzero_days": 91,
+            "holm_p": 1.1129801536042378e-08
+          }
+        }
+      }
+    },
+    "T3-Gate": {
+      "controllers": {
+        "da-only": {
+          "n_episodes": 910,
+          "n_valid": 910,
+          "iqm_score": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_daily_profit_eur": {
+            "value": 373.72866598681753,
+            "ci95": [
+              351.92282560989617,
+              395.5340549613422
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "cvar5_profit_eur": {
+            "value": 178.52064617660636,
+            "ci95": [
+              157.7516394822819,
+              207.6401611300733
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_final_soc": {
+            "value": 0.11569873328761385,
+            "ci95": [
+              0.10285611693036964,
+              0.13041012874006214
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "penalty_episodes": 536,
+          "penalty_episode_share": {
+            "value": 0.589010989010989,
+            "ci95": [
+              0.5406593406593406,
+              0.6362637362637362
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          }
+        },
+        "da-opt-rbc": {
+          "n_episodes": 910,
+          "n_valid": 910,
+          "iqm_score": {
+            "value": 0.00047938367760397526,
+            "ci95": [
+              -0.0011014885928341558,
+              0.0021681564798244797
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_daily_profit_eur": {
+            "value": 374.46470280228806,
+            "ci95": [
+              352.301124059218,
+              396.83103414431895
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "cvar5_profit_eur": {
+            "value": 179.1806098681391,
+            "ci95": [
+              162.8058715593788,
+              205.37958376324133
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_final_soc": {
+            "value": 0.11351198218532406,
+            "ci95": [
+              0.10164174000785318,
+              0.12706678296511786
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "penalty_episodes": 510,
+          "penalty_episode_share": {
+            "value": 0.5604395604395604,
+            "ci95": [
+              0.5131868131868131,
+              0.6076923076923076
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": 0.7360368154703779,
+            "ci95": [
+              -3.605917695987943,
+              5.916577739916467
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 0.695181842715148,
+            "n_nonzero_days": 91,
+            "holm_p": 1.0
+          },
+          "paired_score_vs_da_only": {
+            "value": 0.0003961179385746001,
+            "ci95": [
+              -0.003009537387669502,
+              0.004176019469671498
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 0.7216821561076511,
+            "n_nonzero_days": 91,
+            "holm_p": 0.9215647321303974
+          }
+        },
+        "da-opt-rt-mpc": {
+          "n_episodes": 910,
+          "n_valid": 910,
+          "iqm_score": {
+            "value": -0.014937343872821012,
+            "ci95": [
+              -0.0188261460449786,
+              -0.010942902533757393
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_daily_profit_eur": {
+            "value": 365.3953849453166,
+            "ci95": [
+              342.72444204791924,
+              388.61971924667426
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "cvar5_profit_eur": {
+            "value": 162.86451306176488,
+            "ci95": [
+              143.2053248151822,
+              190.3420824200279
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_final_soc": {
+            "value": 0.1938694491281745,
+            "ci95": [
+              0.17900218681652955,
+              0.21084299803977152
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "penalty_episodes": 275,
+          "penalty_episode_share": {
+            "value": 0.3021978021978022,
+            "ci95": [
+              0.26483516483516484,
+              0.34065934065934067
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": -8.333281041501035,
+            "ci95": [
+              -13.732389958946372,
+              -1.4741841105077693
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 1.1603376537619653e-07,
+            "n_nonzero_days": 91,
+            "holm_p": 5.801688268809826e-07
+          },
+          "paired_score_vs_da_only": {
+            "value": -0.012746134876676272,
+            "ci95": [
+              -0.017553579725871897,
+              -0.007167630573778894
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 1.2306381321827244e-08,
+            "n_nonzero_days": 91,
+            "holm_p": 6.153190660913621e-08
+          }
+        },
+        "da-opt-id-mpc": {
+          "n_episodes": 910,
+          "n_valid": 910,
+          "iqm_score": {
+            "value": 0.0031702043245431283,
+            "ci95": [
+              -0.0026776074813323236,
+              0.00899081816547332
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_daily_profit_eur": {
+            "value": 370.073678835341,
+            "ci95": [
+              347.0901973788559,
+              393.05422831665567
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "cvar5_profit_eur": {
+            "value": 136.74930636955014,
+            "ci95": [
+              62.50358271144757,
+              196.57937440804784
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_final_soc": {
+            "value": 0.09224648404783346,
+            "ci95": [
+              0.08166779822709418,
+              0.10504675038619042
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "penalty_episodes": 629,
+          "penalty_episode_share": {
+            "value": 0.6912087912087912,
+            "ci95": [
+              0.6384615384615384,
+              0.7406593406593407
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": -3.654987151476555,
+            "ci95": [
+              -17.398024997372847,
+              8.574525549435117
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 0.5239796944009214,
+            "n_nonzero_days": 91,
+            "holm_p": 1.0
+          },
+          "paired_score_vs_da_only": {
+            "value": 0.0030248314633480626,
+            "ci95": [
+              -0.009602157556762286,
+              0.01573579785356702
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 0.3860617977528267,
+            "n_nonzero_days": 91,
+            "holm_p": 0.9215647321303974
+          }
+        },
+        "da-opt-mpc": {
+          "n_episodes": 910,
+          "n_valid": 910,
+          "iqm_score": {
+            "value": -0.005083161198015667,
+            "ci95": [
+              -0.012453777328020735,
+              0.002947723617957896
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_daily_profit_eur": {
+            "value": 370.1228447757985,
+            "ci95": [
+              346.95373303415363,
+              394.03232738329785
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "cvar5_profit_eur": {
+            "value": 166.88582106906497,
+            "ci95": [
+              148.47545650151193,
+              191.60071077200968
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_final_soc": {
+            "value": 0.14053797206414323,
+            "ci95": [
+              0.12383975869330911,
+              0.1601071604951327
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "penalty_episodes": 459,
+          "penalty_episode_share": {
+            "value": 0.5043956043956044,
+            "ci95": [
+              0.44175824175824174,
+              0.5648351648351648
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": -3.6058212110191734,
+            "ci95": [
+              -15.304496074038589,
+              7.804691827562031
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 0.26948221199650246,
+            "n_nonzero_days": 91,
+            "holm_p": 0.8084466359895074
+          },
+          "paired_score_vs_da_only": {
+            "value": 0.00014341468687426566,
+            "ci95": [
+              -0.011488543069824697,
+              0.01205420944005326
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 0.3071882440434658,
+            "n_nonzero_days": 91,
+            "holm_p": 0.9215647321303974
+          }
+        },
+        "da-opt-ppo": {
+          "n_episodes": 4550,
+          "n_valid": 4550,
+          "iqm_score": {
+            "value": -0.1259539886409321,
+            "ci95": [
+              -0.15671876368946544,
+              -0.09390765417753777
+            ],
+            "n_episodes": 4550,
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "mean_daily_profit_eur": {
+            "value": 277.6855909299517,
+            "ci95": [
+              251.6493807681545,
+              304.3370196167439
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "cvar5_profit_eur": {
+            "value": -55.4207743546245,
+            "ci95": [
+              -172.0805017592851,
+              37.689777298668595
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "mean_final_soc": {
+            "value": 0.3655774930993326,
+            "ci95": [
+              0.3231887462509494,
+              0.41221047533546906
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "penalty_episodes": 2355,
+          "penalty_episode_share": {
+            "value": 0.5175824175824176,
+            "ci95": [
+              0.4186813186813187,
+              0.6134065934065934
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": -96.043075056866,
+            "ci95": [
+              -118.9840569716533,
+              -72.59880512040164
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5,
+            "wilcoxon_p": 5.38300411731104e-13,
+            "n_nonzero_days": 91,
+            "holm_p": 3.768102882117728e-12
+          },
+          "paired_score_vs_da_only": {
+            "value": -0.12182125372337621,
+            "ci95": [
+              -0.1523296209042619,
+              -0.09039196877716184
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5,
+            "wilcoxon_p": 6.974058975094845e-14,
+            "n_nonzero_days": 91,
+            "holm_p": 4.881841282566392e-13
+          }
+        },
+        "da-opt-sac": {
+          "n_episodes": 4550,
+          "n_valid": 4550,
+          "iqm_score": {
+            "value": -0.12776181820282503,
+            "ci95": [
+              -0.1661090702927015,
+              -0.0849193133023671
+            ],
+            "n_episodes": 4550,
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "mean_daily_profit_eur": {
+            "value": 237.19497450076074,
+            "ci95": [
+              174.94816372394843,
+              281.66346174428037
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "cvar5_profit_eur": {
+            "value": -697.2303413552031,
+            "ci95": [
+              -1711.4332495933504,
+              -52.43906669232847
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "mean_final_soc": {
+            "value": 0.4195995911421737,
+            "ci95": [
+              0.29520330164324815,
+              0.5562332445056947
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "penalty_episodes": 1983,
+          "penalty_episode_share": {
+            "value": 0.4358241758241758,
+            "ci95": [
+              0.2843846153846154,
+              0.5912142857142857
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": -136.5336914860569,
+            "ci95": [
+              -201.02081823942248,
+              -91.57331505475452
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5,
+            "wilcoxon_p": 7.960250791465721e-12,
+            "n_nonzero_days": 91,
+            "holm_p": 4.776150474879433e-11
+          },
+          "paired_score_vs_da_only": {
+            "value": -0.15283214877592605,
+            "ci95": [
+              -0.21721635748753615,
+              -0.10455008192617112
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5,
+            "wilcoxon_p": 9.654864644492639e-12,
+            "n_nonzero_days": 91,
+            "holm_p": 5.792918786695583e-11
+          }
+        },
+        "da-opt-ppol": {
+          "n_episodes": 4550,
+          "n_valid": 4550,
+          "iqm_score": {
+            "value": -0.10399212329339186,
+            "ci95": [
+              -0.1393454186485416,
+              -0.06549537307485477
+            ],
+            "n_episodes": 4550,
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "mean_daily_profit_eur": {
+            "value": 293.87474501480534,
+            "ci95": [
+              258.9857953933836,
+              327.7656322250198
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "cvar5_profit_eur": {
+            "value": -109.91442002749245,
+            "ci95": [
+              -280.05750050530156,
+              25.266800437522544
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "mean_final_soc": {
+            "value": 0.37352798943343907,
+            "ci95": [
+              0.3267602020441744,
+              0.4186737446837444
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "penalty_episodes": 433,
+          "penalty_episode_share": {
+            "value": 0.09516483516483516,
+            "ci95": [
+              0.023076923076923078,
+              0.18791758241758233
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": -79.85392097201235,
+            "ci95": [
+              -111.0849992751154,
+              -46.30092714314956
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5,
+            "wilcoxon_p": 2.0393320683222664e-06,
+            "n_nonzero_days": 91,
+            "holm_p": 8.157328273289065e-06
+          },
+          "paired_score_vs_da_only": {
+            "value": -0.09282515584647937,
+            "ci95": [
+              -0.12617160602709487,
+              -0.05785449934160806
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5,
+            "wilcoxon_p": 9.983079637608156e-07,
+            "n_nonzero_days": 91,
+            "holm_p": 3.993231855043262e-06
+          }
+        }
+      }
+    },
+    "T4-Ageing": {
+      "controllers": {
+        "da-only": {
+          "n_episodes": 910,
+          "n_valid": 910,
+          "iqm_score": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_daily_profit_eur": {
+            "value": 364.0963726302961,
+            "ci95": [
+              342.52666699308566,
+              385.7082675963879
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "cvar5_profit_eur": {
+            "value": 172.1866830538623,
+            "ci95": [
+              151.56049968552486,
+              200.59286716109568
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_final_soc": {
+            "value": 0.11569873328761385,
+            "ci95": [
+              0.10285611693036964,
+              0.13041012874006214
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "penalty_episodes": 536,
+          "penalty_episode_share": {
+            "value": 0.589010989010989,
+            "ci95": [
+              0.5406593406593406,
+              0.6362637362637362
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          }
+        },
+        "da-opt-rbc": {
+          "n_episodes": 910,
+          "n_valid": 910,
+          "iqm_score": {
+            "value": 0.000449056512135725,
+            "ci95": [
+              -0.0011977059241140232,
+              0.0022524674483489684
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_daily_profit_eur": {
+            "value": 364.86429735445125,
+            "ci95": [
+              342.8886629145214,
+              387.0666583094713
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "cvar5_profit_eur": {
+            "value": 172.6697526895119,
+            "ci95": [
+              156.34421558333725,
+              198.61115960357355
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_final_soc": {
+            "value": 0.11351198218532406,
+            "ci95": [
+              0.10164174000785318,
+              0.12706678296511786
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "penalty_episodes": 510,
+          "penalty_episode_share": {
+            "value": 0.5604395604395604,
+            "ci95": [
+              0.5131868131868131,
+              0.6076923076923076
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": 0.7679247241551197,
+            "ci95": [
+              -3.5452731401421094,
+              5.899426305449928
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 0.7485208294634313,
+            "n_nonzero_days": 91,
+            "holm_p": 1.0
+          },
+          "paired_score_vs_da_only": {
+            "value": 0.00049178750713783,
+            "ci95": [
+              -0.0029409313834471993,
+              0.004334411364963179
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 0.7726371406067308,
+            "n_nonzero_days": 91,
+            "holm_p": 1.0
+          }
+        },
+        "da-opt-rt-mpc": {
+          "n_episodes": 910,
+          "n_valid": 910,
+          "iqm_score": {
+            "value": -0.014730770783309238,
+            "ci95": [
+              -0.01881602944453859,
+              -0.010582662355412288
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_daily_profit_eur": {
+            "value": 355.86430293545646,
+            "ci95": [
+              333.3348598728915,
+              378.925411995574
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "cvar5_profit_eur": {
+            "value": 155.93951527884838,
+            "ci95": [
+              135.6722243063295,
+              183.16256956452068
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_final_soc": {
+            "value": 0.19388444678341596,
+            "ci95": [
+              0.17903561442588142,
+              0.21085512318251487
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "penalty_episodes": 275,
+          "penalty_episode_share": {
+            "value": 0.3021978021978022,
+            "ci95": [
+              0.26483516483516484,
+              0.34065934065934067
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": -8.232069694839662,
+            "ci95": [
+              -13.56614457420492,
+              -1.430572966545539
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 1.7846200236467363e-07,
+            "n_nonzero_days": 91,
+            "holm_p": 7.138480094586945e-07
+          },
+          "paired_score_vs_da_only": {
+            "value": -0.012817054296215798,
+            "ci95": [
+              -0.017758086846971152,
+              -0.007158736084465471
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 2.6845185417795483e-08,
+            "n_nonzero_days": 91,
+            "holm_p": 1.0738074167118193e-07
+          }
+        },
+        "da-opt-id-mpc": {
+          "n_episodes": 910,
+          "n_valid": 910,
+          "iqm_score": {
+            "value": 0.0030632722477538007,
+            "ci95": [
+              -0.002772659070524986,
+              0.008996392330713504
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_daily_profit_eur": {
+            "value": 360.53956078121325,
+            "ci95": [
+              337.82080280853216,
+              383.24475591027385
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "cvar5_profit_eur": {
+            "value": 130.57431295832538,
+            "ci95": [
+              55.830801677794426,
+              190.54357556911594
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_final_soc": {
+            "value": 0.09223467391886071,
+            "ci95": [
+              0.08170685647343454,
+              0.10498229921973574
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "penalty_episodes": 630,
+          "penalty_episode_share": {
+            "value": 0.6923076923076923,
+            "ci95": [
+              0.6406593406593407,
+              0.7428571428571429
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": -3.5568118490828655,
+            "ci95": [
+              -17.281943810504018,
+              8.573668503996934
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 0.5035681379548332,
+            "n_nonzero_days": 91,
+            "holm_p": 1.0
+          },
+          "paired_score_vs_da_only": {
+            "value": 0.003388221767422333,
+            "ci95": [
+              -0.009344153933654476,
+              0.016202709934954332
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 0.40588311150079925,
+            "n_nonzero_days": 91,
+            "holm_p": 1.0
+          }
+        },
+        "da-opt-mpc": {
+          "n_episodes": 910,
+          "n_valid": 910,
+          "iqm_score": {
+            "value": -0.004929454302489318,
+            "ci95": [
+              -0.012473797465308622,
+              0.0033167385683014737
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_daily_profit_eur": {
+            "value": 360.4950115441661,
+            "ci95": [
+              337.4846304868957,
+              384.2563587809342
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "cvar5_profit_eur": {
+            "value": 159.0161826346756,
+            "ci95": [
+              140.70539674107314,
+              184.17181687202884
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_final_soc": {
+            "value": 0.1403072427660769,
+            "ci95": [
+              0.12360802280710499,
+              0.15981837962439194
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "penalty_episodes": 462,
+          "penalty_episode_share": {
+            "value": 0.5076923076923077,
+            "ci95": [
+              0.44395604395604393,
+              0.5703296703296703
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": -3.6013610861299594,
+            "ci95": [
+              -15.31522489739394,
+              7.729494929020755
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 0.27466521713366265,
+            "n_nonzero_days": 91,
+            "holm_p": 0.823995651400988
+          },
+          "paired_score_vs_da_only": {
+            "value": 0.0003583429691906054,
+            "ci95": [
+              -0.011342424615286383,
+              0.01233950892488212
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 0.3441794381162986,
+            "n_nonzero_days": 91,
+            "holm_p": 1.0
+          }
+        },
+        "da-opt-ppo": {
+          "n_episodes": 4550,
+          "n_valid": 4550,
+          "iqm_score": {
+            "value": -0.11151453900289382,
+            "ci95": [
+              -0.14574414720436316,
+              -0.07782615569441212
+            ],
+            "n_episodes": 4550,
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "mean_daily_profit_eur": {
+            "value": 252.047095479721,
+            "ci95": [
+              185.4885275776646,
+              299.5761478707799
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "cvar5_profit_eur": {
+            "value": -471.6796355645091,
+            "ci95": [
+              -1417.7384138901878,
+              15.073545474972214
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "mean_final_soc": {
+            "value": 0.2936858844935368,
+            "ci95": [
+              0.2425322843767675,
+              0.35330726959156433
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "penalty_episodes": 2856,
+          "penalty_episode_share": {
+            "value": 0.6276923076923077,
+            "ci95": [
+              0.48725274725274725,
+              0.7441758241758242
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": -112.0492771505751,
+            "ci95": [
+              -183.64521648489801,
+              -66.44785582990592
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5,
+            "wilcoxon_p": 3.9552327314092066e-11,
+            "n_nonzero_days": 91,
+            "holm_p": 2.768662911986445e-10
+          },
+          "paired_score_vs_da_only": {
+            "value": -0.1401576828532445,
+            "ci95": [
+              -0.24409909905511462,
+              -0.07767662075387094
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5,
+            "wilcoxon_p": 1.3055751204577397e-11,
+            "n_nonzero_days": 91,
+            "holm_p": 9.139025843204179e-11
+          }
+        },
+        "da-opt-sac": {
+          "n_episodes": 4550,
+          "n_valid": 4550,
+          "iqm_score": {
+            "value": -0.12484615442449748,
+            "ci95": [
+              -0.17191087305044053,
+              -0.08216846479576138
+            ],
+            "n_episodes": 4550,
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "mean_daily_profit_eur": {
+            "value": 249.19389751107798,
+            "ci95": [
+              200.6976373536897,
+              288.0174301443426
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "cvar5_profit_eur": {
+            "value": -337.0561000156397,
+            "ci95": [
+              -857.930064046263,
+              -12.57443068559437
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "mean_final_soc": {
+            "value": 0.503222436773344,
+            "ci95": [
+              0.37076695476160687,
+              0.6185112978839539
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "penalty_episodes": 1435,
+          "penalty_episode_share": {
+            "value": 0.3153846153846154,
+            "ci95": [
+              0.17603846153846153,
+              0.4518791208791207
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": -114.90247511921808,
+            "ci95": [
+              -162.9064092303523,
+              -74.81261660733223
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5,
+            "wilcoxon_p": 7.093302243657432e-11,
+            "n_nonzero_days": 91,
+            "holm_p": 4.2559813461944586e-10
+          },
+          "paired_score_vs_da_only": {
+            "value": -0.14107946318671535,
+            "ci95": [
+              -0.1973638943616805,
+              -0.09456613534373905
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5,
+            "wilcoxon_p": 7.477390170528808e-11,
+            "n_nonzero_days": 91,
+            "holm_p": 4.4864341023172845e-10
+          }
+        },
+        "da-opt-ppol": {
+          "n_episodes": 4550,
+          "n_valid": 4550,
+          "iqm_score": {
+            "value": -0.11716256801610553,
+            "ci95": [
+              -0.15252191261978298,
+              -0.08382085021916615
+            ],
+            "n_episodes": 4550,
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "mean_daily_profit_eur": {
+            "value": 277.3149918564461,
+            "ci95": [
+              248.89523913992937,
+              306.0392004349708
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "cvar5_profit_eur": {
+            "value": -65.09639087699867,
+            "ci95": [
+              -155.2507727960117,
+              26.97810960823154
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "mean_final_soc": {
+            "value": 0.4475351889936761,
+            "ci95": [
+              0.3757602725775633,
+              0.5161629030552747
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "penalty_episodes": 119,
+          "penalty_episode_share": {
+            "value": 0.026153846153846153,
+            "ci95": [
+              0.007032967032967033,
+              0.05714285714285714
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": -86.7813807738499,
+            "ci95": [
+              -114.22472262977395,
+              -60.394459810336386
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5,
+            "wilcoxon_p": 4.2224242060532494e-10,
+            "n_nonzero_days": 91,
+            "holm_p": 2.1112121030266245e-09
+          },
+          "paired_score_vs_da_only": {
+            "value": -0.11376519278370689,
+            "ci95": [
+              -0.1453313324486575,
+              -0.08439147747683519
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5,
+            "wilcoxon_p": 8.75578109972916e-11,
+            "n_nonzero_days": 91,
+            "holm_p": 4.4864341023172845e-10
+          }
+        }
+      }
+    },
+    "T5-Combined": {
+      "controllers": {
+        "da-only": {
+          "n_episodes": 910,
+          "n_valid": 910,
+          "iqm_score": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_daily_profit_eur": {
+            "value": 359.9879371243234,
+            "ci95": [
+              337.27987672156377,
+              382.04235711493624
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "cvar5_profit_eur": {
+            "value": 154.69632022067364,
+            "ci95": [
+              114.56639652648374,
+              192.14083481599687
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_final_soc": {
+            "value": 0.13384059561651176,
+            "ci95": [
+              0.11485390688507706,
+              0.15564603174138528
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "penalty_episodes": 545,
+          "penalty_episode_share": {
+            "value": 0.5989010989010989,
+            "ci95": [
+              0.5505494505494506,
+              0.6461538461538462
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          }
+        },
+        "da-opt-rbc": {
+          "n_episodes": 910,
+          "n_valid": 910,
+          "iqm_score": {
+            "value": 0.0013055612994358281,
+            "ci95": [
+              -0.0015850540666797702,
+              0.004510916467641352
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_daily_profit_eur": {
+            "value": 361.2885870467423,
+            "ci95": [
+              338.7363076671697,
+              383.7586519055731
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "cvar5_profit_eur": {
+            "value": 167.11035610080367,
+            "ci95": [
+              151.8421271192154,
+              190.80144493717657
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_final_soc": {
+            "value": 0.12631050328976648,
+            "ci95": [
+              0.11035534618068601,
+              0.14531295914551423
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "penalty_episodes": 562,
+          "penalty_episode_share": {
+            "value": 0.6175824175824176,
+            "ci95": [
+              0.5659340659340659,
+              0.6692307692307692
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": 1.3006499224189154,
+            "ci95": [
+              -5.920967627944745,
+              9.275404351452083
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 0.6404763412522188,
+            "n_nonzero_days": 91,
+            "holm_p": 1.0
+          },
+          "paired_score_vs_da_only": {
+            "value": 0.0007958558462248945,
+            "ci95": [
+              -0.005032997636176571,
+              0.006964366673934354
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 0.6207849052444203,
+            "n_nonzero_days": 91,
+            "holm_p": 1.0
+          }
+        },
+        "da-opt-rt-mpc": {
+          "n_episodes": 910,
+          "n_valid": 910,
+          "iqm_score": {
+            "value": -0.014377853224870092,
+            "ci95": [
+              -0.019663034389781304,
+              -0.008803369585273734
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_daily_profit_eur": {
+            "value": 352.44561912731893,
+            "ci95": [
+              329.59867124314303,
+              375.5308610965068
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "cvar5_profit_eur": {
+            "value": 154.8563081132743,
+            "ci95": [
+              135.11888285149618,
+              179.55637268647038
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_final_soc": {
+            "value": 0.20398368562800084,
+            "ci95": [
+              0.18366139725864747,
+              0.22758353558753547
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "penalty_episodes": 359,
+          "penalty_episode_share": {
+            "value": 0.3945054945054945,
+            "ci95": [
+              0.34505494505494505,
+              0.4472527472527473
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": -7.542317997004496,
+            "ci95": [
+              -15.063773044465623,
+              1.3885717239010102
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 3.2980805688131445e-05,
+            "n_nonzero_days": 91,
+            "holm_p": 0.00013192322275252578
+          },
+          "paired_score_vs_da_only": {
+            "value": -0.012114927842723099,
+            "ci95": [
+              -0.01880761853516057,
+              -0.004871951698989233
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 2.8208817883945566e-05,
+            "n_nonzero_days": 91,
+            "holm_p": 0.00011283527153578226
+          }
+        },
+        "da-opt-id-mpc": {
+          "n_episodes": 910,
+          "n_valid": 910,
+          "iqm_score": {
+            "value": 0.005085753273489738,
+            "ci95": [
+              -0.0033285234927304314,
+              0.013952951503388974
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_daily_profit_eur": {
+            "value": 357.3770388690743,
+            "ci95": [
+              334.12586163377483,
+              380.0655585491881
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "cvar5_profit_eur": {
+            "value": 117.1800232665111,
+            "ci95": [
+              33.23397668688825,
+              182.63553320146465
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_final_soc": {
+            "value": 0.09992620850838824,
+            "ci95": [
+              0.08602858416538989,
+              0.11774868549967822
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "penalty_episodes": 624,
+          "penalty_episode_share": {
+            "value": 0.6857142857142857,
+            "ci95": [
+              0.6329395604395605,
+              0.7373626373626374
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": -2.610898255249119,
+            "ci95": [
+              -17.74778558201193,
+              10.676172736536618
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 0.47131637392565695,
+            "n_nonzero_days": 91,
+            "holm_p": 1.0
+          },
+          "paired_score_vs_da_only": {
+            "value": 0.004125254979636395,
+            "ci95": [
+              -0.009333225459374364,
+              0.017677668373412912
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 0.3647450968605499,
+            "n_nonzero_days": 91,
+            "holm_p": 1.0
+          }
+        },
+        "da-opt-mpc": {
+          "n_episodes": 910,
+          "n_valid": 910,
+          "iqm_score": {
+            "value": -0.0011270515127700309,
+            "ci95": [
+              -0.01077046452379498,
+              0.009091653825982222
+            ],
+            "n_episodes": 910,
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_daily_profit_eur": {
+            "value": 356.53531766090987,
+            "ci95": [
+              332.5427658422018,
+              380.77927556821277
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "cvar5_profit_eur": {
+            "value": 128.6191365575546,
+            "ci95": [
+              67.85796637134717,
+              176.0779500328156
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "mean_final_soc": {
+            "value": 0.14321973833075158,
+            "ci95": [
+              0.12339549638558081,
+              0.16732387429714837
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "penalty_episodes": 499,
+          "penalty_episode_share": {
+            "value": 0.5483516483516484,
+            "ci95": [
+              0.4868131868131868,
+              0.610989010989011
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": -3.452619463413481,
+            "ci95": [
+              -18.19963738643779,
+              10.645236577867662
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 0.8061543421330701,
+            "n_nonzero_days": 91,
+            "holm_p": 1.0
+          },
+          "paired_score_vs_da_only": {
+            "value": 0.0007917966280989274,
+            "ci95": [
+              -0.01228181937276625,
+              0.013933332693228146
+            ],
+            "n_days": 91,
+            "n_training_seeds": 1,
+            "wilcoxon_p": 0.9400554153819225,
+            "n_nonzero_days": 91,
+            "holm_p": 1.0
+          }
+        },
+        "da-opt-ppo": {
+          "n_episodes": 4550,
+          "n_valid": 4550,
+          "iqm_score": {
+            "value": -0.12054186675318235,
+            "ci95": [
+              -0.15504060273411144,
+              -0.08677158843874194
+            ],
+            "n_episodes": 4550,
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "mean_daily_profit_eur": {
+            "value": 238.8554877233657,
+            "ci95": [
+              156.68605811574255,
+              286.0176325320922
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "cvar5_profit_eur": {
+            "value": -561.8303895814965,
+            "ci95": [
+              -2023.2170743700688,
+              -28.320320137727986
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "mean_final_soc": {
+            "value": 0.4748490776921996,
+            "ci95": [
+              0.3909667310757199,
+              0.5599912261100269
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "penalty_episodes": 1893,
+          "penalty_episode_share": {
+            "value": 0.41604395604395605,
+            "ci95": [
+              0.2507637362637362,
+              0.5819999999999996
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": -121.13244940095771,
+            "ci95": [
+              -201.7274741795117,
+              -76.41862372143746
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5,
+            "wilcoxon_p": 2.531721458692125e-12,
+            "n_nonzero_days": 91,
+            "holm_p": 1.7722050210844876e-11
+          },
+          "paired_score_vs_da_only": {
+            "value": -0.16356337123152342,
+            "ci95": [
+              -0.3081621009066,
+              -0.09422591567270391
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5,
+            "wilcoxon_p": 2.1977382037517496e-12,
+            "n_nonzero_days": 91,
+            "holm_p": 1.5384167426262246e-11
+          }
+        },
+        "da-opt-sac": {
+          "n_episodes": 4550,
+          "n_valid": 4550,
+          "iqm_score": {
+            "value": -0.09723106887644842,
+            "ci95": [
+              -0.13567529835351672,
+              -0.05987233717469412
+            ],
+            "n_episodes": 4550,
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "mean_daily_profit_eur": {
+            "value": 258.44596223759953,
+            "ci95": [
+              185.18930587476024,
+              306.72229128836767
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "cvar5_profit_eur": {
+            "value": -521.9244151760286,
+            "ci95": [
+              -1633.6069842295294,
+              -4.201579256702707
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "mean_final_soc": {
+            "value": 0.3014025850680618,
+            "ci95": [
+              0.20057148052678103,
+              0.41083384263859946
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "penalty_episodes": 1887,
+          "penalty_episode_share": {
+            "value": 0.4147252747252747,
+            "ci95": [
+              0.25823626373626374,
+              0.5879175824175824
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": -101.54197488672389,
+            "ci95": [
+              -177.83099693608816,
+              -51.95978089304317
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5,
+            "wilcoxon_p": 1.739867792264461e-08,
+            "n_nonzero_days": 91,
+            "holm_p": 8.699338961322305e-08
+          },
+          "paired_score_vs_da_only": {
+            "value": -0.11688994493725025,
+            "ci95": [
+              -0.20099399558938738,
+              -0.05988026128852973
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5,
+            "wilcoxon_p": 1.5507907202513192e-08,
+            "n_nonzero_days": 91,
+            "holm_p": 7.753953601256596e-08
+          }
+        },
+        "da-opt-ppol": {
+          "n_episodes": 4550,
+          "n_valid": 4550,
+          "iqm_score": {
+            "value": -0.11095135122295516,
+            "ci95": [
+              -0.1458772079639225,
+              -0.07950239448081181
+            ],
+            "n_episodes": 4550,
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "mean_daily_profit_eur": {
+            "value": 264.5188073748495,
+            "ci95": [
+              233.47839047101536,
+              293.1631925887449
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "cvar5_profit_eur": {
+            "value": -121.79699672544527,
+            "ci95": [
+              -289.15412978747236,
+              46.06026996220644
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "mean_final_soc": {
+            "value": 0.5427762694973891,
+            "ci95": [
+              0.475400365853039,
+              0.6181375066966822
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "penalty_episodes": 134,
+          "penalty_episode_share": {
+            "value": 0.02945054945054945,
+            "ci95": [
+              0.012967032967032967,
+              0.048796703296703214
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5
+          },
+          "paired_profit_eur_vs_da_only": {
+            "value": -95.46912974947392,
+            "ci95": [
+              -124.06803177463208,
+              -68.21051399644008
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5,
+            "wilcoxon_p": 6.644327381214419e-10,
+            "n_nonzero_days": 91,
+            "holm_p": 3.986596428728651e-09
+          },
+          "paired_score_vs_da_only": {
+            "value": -0.11412665474364174,
+            "ci95": [
+              -0.14637788997847376,
+              -0.08176743306039468
+            ],
+            "n_days": 91,
+            "n_training_seeds": 5,
+            "wilcoxon_p": 2.2311539136797174e-10,
+            "n_nonzero_days": 91,
+            "holm_p": 1.3386923482078305e-09
+          }
+        }
+      }
+    }
+  }
+}

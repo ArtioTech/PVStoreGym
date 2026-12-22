@@ -4,7 +4,8 @@ OmniSafe needs its own environment class. This one exposes the same task the
 Stable-Baselines3 baselines train on (:func:`pv_bess_gym.rl.DispatchRLWrapper`)
 in constrained form:
 
-- reward: step profit **without** the penalty term, divided by ``reward_scale``;
+- reward: (step profit + (1 - w) x penalties) / ``reward_scale``; w = ``penalty_weight``
+  (rev1: 0, i.e. without the penalty term; brief 2: the tuned weight);
 - cost: limit-violation plus shortfall magnitude of the step, in kW.
 
 Importing this module registers the IDs ``PVBESS-<task>-Dispatch-v2`` with
@@ -31,6 +32,7 @@ CONFIG: dict[str, Any] = {
     "split": "train",            # days sampled at reset
     "c_thr_eur_mwh": None,       # needed for T4/T5
     "reward_scale": 10.0,
+    "penalty_weight": 0.0,       # brief 2: weight of the penalty term in the reward (rev1: 0)
     "random_soc": True,
     "activation_seeds": None,    # None -> the protocol's seeds
 }
@@ -61,6 +63,7 @@ class PVBESSDispatchCMDP(CMDP):
         self._env = DispatchRLWrapper(
             base, cost_mode=True, random_soc=bool(CONFIG["random_soc"]),
             reward_scale=float(CONFIG["reward_scale"]), activation_seeds=seeds,
+            penalty_weight=float(CONFIG["penalty_weight"]),
         )
         self._action_space = spaces.Box(low=-1.0, high=1.0, shape=(2,), dtype=np.float32)
         self._observation_space = self._env.observation_space

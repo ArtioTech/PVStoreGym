@@ -1,5 +1,8 @@
 """fig_learning - RL checkpoints on T1-Nominal: validation score vs steps; PPO-Lagrangian cost with budget.
 
+rev1: score S, runs of tag ``main``. rev2: score S_D (the selection score), runs of the benchmark
+tags (R1, and R4 for the residual policy).
+
 Mean over training seeds with 95% CI (t-free normal approximation, 1.96 s / sqrt(n)).
 Linear axes; points of a mean curve below the lower axis limit are drawn on the
 limit as downward triangles, and a note under the figure gives their count and the lowest mean.
@@ -8,17 +11,24 @@ limit as downward triangles, and a note under the figure gives their count and t
 import numpy as np
 import pandas as pd
 
-from common import COLORS, INK, LABELS, MARKERS, MUTED, RESULTS, WIDTH_IN, plt, save, style
+from common import COLORS, INK, LABELS, MARKERS, MUTED, RESULTS, figure, note, plt, save, style
+from pv_bess_gym.benchmark.tasks import load_protocol
 
 curves = pd.read_csv(RESULTS / "rl_training" / "curves.csv")
 curves = curves[curves.task == "T1-Nominal"]
+RL = load_protocol().get("rl", {})
+SCORE, YLABEL = "validation_score", "validation score S"
+if "tag" in curves:                                             # rev2
+    curves = curves[curves.tag.isin(RL["benchmark_tags"])]
+    if RL.get("selection_score") == "S_D":
+        SCORE, YLABEL = "validation_score_D", "validation score S$_D$"
 hyper = pd.read_json(RESULTS / "rl_training" / "hyperparameters.json", typ="series")
-fig, (a, b) = plt.subplots(1, 2, figsize=(WIDTH_IN, 2.4))
+fig, (a, b) = figure("full", 7.5, ncols=2)
 
 stats = {}
 notes = []
 for name, group in curves.groupby("controller"):
-    wide = group.pivot(index="steps", columns="rl_seed", values="validation_score")
+    wide = group.pivot(index="steps", columns="rl_seed", values=SCORE)
     stats[name] = (wide.index / 1000, wide.mean(axis=1), 1.96 * wide.std(axis=1, ddof=1) / np.sqrt(wide.shape[1]))
 values = np.concatenate([m.to_numpy() for _, m, _ in stats.values()])
 q1, q3 = np.percentile(values, [25, 75])
@@ -35,7 +45,7 @@ for name, (x, m, h) in stats.items():
 a.axhline(0.0, color=INK, linewidth=0.6)
 a.set_ylim(floor, top)
 a.set_xlabel("environment steps [thousand]")
-a.set_ylabel("validation score S")
+a.set_ylabel(YLABEL)
 handles, labels = a.get_legend_handles_labels()
 style(a, "y")
 
@@ -46,13 +56,12 @@ if not ppol.empty:
     b.fill_between(ppol.index / 1000, m - h, m + h, color=COLORS["da-opt-ppol"], alpha=0.18, linewidth=0)
     budget = hyper["controllers"]["da-opt-ppol"]["cost_budget_kw_per_episode"]["T1-Nominal"]
     b.axhline(budget, color=INK, linewidth=0.8, linestyle="--")
-    b.annotate(f"budget {budget:.0f}", (ppol.index.max() / 1000, budget), ha="right", va="bottom", fontsize=7, color=MUTED)
+    b.annotate(f"budget {budget:.0f}", (ppol.index.max() / 1000, budget), ha="right", va="bottom", fontsize=8, color=MUTED)
     b.set_ylim(0, max(float((m + h).max()), budget) * 1.12)
 b.set_xlabel("environment steps [thousand]")
 b.set_ylabel("PPOL validation cost\n[kW per episode]")
 style(b, "y")
-fig.tight_layout(rect=(0, 0.16, 1, 1))
-fig.legend(handles, labels, frameon=False, loc="lower center", bbox_to_anchor=(0.5, 0.04), ncol=3)
+fig.legend(handles, labels, frameon=False, loc="outside upper center", ncol=3)
 if notes:
-    fig.text(0.01, 0.0, "Triangles on the lower edge: " + "; ".join(notes) + ".", fontsize=7, color=MUTED, ha="left", va="top")
+    note(fig, "Triangles on the lower edge: " + "; ".join(notes) + ".")
 save(fig, "fig_learning")

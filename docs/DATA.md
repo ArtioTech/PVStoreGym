@@ -75,11 +75,12 @@ below.
 | Source | Terms | Consequence |
 |---|---|---|
 | Open-Meteo | CC BY 4.0; the free API is for non-commercial use | Attribution required: "Weather data by Open-Meteo.com" |
-| HEnEx (enexgroup.gr) | Redistribution terms not confirmed | Not redistributed; downloaded by the user |
-| IPTO / ADMIE (admie.gr) | Redistribution terms not confirmed | Not redistributed; downloaded by the user |
+| HEnEx (enexgroup.gr) | Terms of use, section II (read 2026-12-15): redistribution needs prior written consent | Not redistributed; downloaded by the user (`make data`) |
+| IPTO / ADMIE (admie.gr) | No clause on reuse of published data (read 2026-12-15) | Only inside the monthly files, which also hold HEnEx prices: not redistributed |
 
-Until HEnEx and IPTO confirm in writing that derived 15-minute series may be
-republished, only the download-and-build scripts are shipped.
+Release 2.2.0 includes the Open-Meteo Previous Runs file and the column-provenance
+metadata, and checksums of every processed file (`data/processed/SHA256SUMS`);
+see `DATA_ATTRIBUTION.md` and `data/RELEASE.md`.
 
 ## The `example_data/` folder (v0.4 legacy sample)
 
@@ -95,4 +96,6 @@ it is **not** suitable for new work:
 - aFRR activations are synthetic.
 
 Only the imbalance price and the weather actuals in that folder are published
-data. `scripts/data/verify_dataset.py example_data` reports each of these.
+data. Because the imbalance price is IPTO data, the monthly files are **not** in
+the public release (`DATA_ATTRIBUTION.md`); `configs/conf_v1.yaml` runs only where
+they are available locally. `scripts/data/verify_dataset.py example_data` reports each of these.

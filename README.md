@@ -4,7 +4,7 @@
 
 PV-BESS-Gym models the three-layer decision sequence of a grid-connected PV+BESS plant in Greece: a D-1 day-ahead and aFRR commitment, gate-closure-delayed intraday corrections, and 15-minute real-time battery dispatch. All three layers live in one Gymnasium environment with a dictionary action interface and transparent settlement accounting.
 
-Version 2.1.0 ships benchmark protocol **rev1** (`configs/journal.yaml`): five tasks on 2025 Greek market data, a perfect-foresight upper bound (ORACLE), a delivery-constrained bound (ORACLE-DELIVER), optimisation and RL baselines, and one command per result.
+Version 2.2.0 ships benchmark protocol **rev2** (`configs/journal.yaml`): five tasks on 2025 Greek market data, a perfect-foresight upper bound (ORACLE), a delivery-constrained bound (ORACLE-DELIVER), optimisation and RL baselines, and one command per result.
 
 <p align="center">
   <img src="image.png" alt="PV-BESS-Gym overview: PV-BESS plant and Greek markets, day-ahead, intraday and real-time decision layers, the Gymnasium environment, and the benchmark controllers and metrics" width="800">
@@ -14,45 +14,60 @@ Version 2.1.0 ships benchmark protocol **rev1** (`configs/journal.yaml`): five t
 
 ---
 
-## Results (protocol rev1, test split, 91 days × 10 activation seeds)
+## Results (protocol rev2, test split, 91 days × 10 activation seeds)
 
-IQM of the normalised score S = (J − J_L)/(U − J_L) with 95% bootstrap CI, where U is the ORACLE bound and J_L the DA-ONLY profit of the same episode (0 = DA-ONLY, 1 = ORACLE). RL: 5 training seeds.
+Protocol rev2 (`configs/journal.yaml` = `configs/journal_rev2.yaml`) is the protocol of the journal paper. Each episode is one delivery day starting at SOC 0.5. J is the controller's profit, J_L the DA-ONLY profit and U_D the ORACLE-DELIVER bound of the same episode. RL: 5 training seeds.
 
-| Controller | T1-Nominal | T2-Forecast | T3-Gate | T4-Ageing | T5-Combined |
-|---|---|---|---|---|---|
-| DA-OPT-RBC | +0.0005 [−0.0002, +0.0011] | +0.0014 [+0.0004, +0.0025] | +0.0005 [−0.0002, +0.0011] | +0.0004 [−0.0002, +0.0011] | +0.0013 [+0.0002, +0.0024] |
-| DA-OPT-RT-MPC | −0.0149 [−0.0166, −0.0133] | −0.0144 [−0.0165, −0.0123] | −0.0149 [−0.0166, −0.0133] | −0.0147 [−0.0164, −0.0130] | −0.0144 [−0.0165, −0.0123] |
-| DA-OPT-ID-MPC | +0.0030 [+0.0011, +0.0049] | +0.0048 [+0.0020, +0.0075] | +0.0032 [+0.0012, +0.0051] | +0.0031 [+0.0011, +0.0050] | +0.0051 [+0.0022, +0.0079] |
-| DA-OPT-MPC | −0.0050 [−0.0077, −0.0023] | −0.0015 [−0.0047, +0.0019] | −0.0051 [−0.0077, −0.0024] | −0.0049 [−0.0077, −0.0021] | −0.0011 [−0.0045, +0.0022] |
-| DA-OPT-PPO | −0.1142 [−0.1200, −0.1082] | −0.1126 [−0.1188, −0.1063] | −0.1260 [−0.1310, −0.1208] | −0.1115 [−0.1170, −0.1060] | −0.1205 [−0.1263, −0.1147] |
-| DA-OPT-SAC | −0.1039 [−0.1094, −0.0987] | −0.1470 [−0.1535, −0.1407] | −0.1278 [−0.1346, −0.1213] | −0.1248 [−0.1308, −0.1193] | −0.0972 [−0.1031, −0.0916] |
-| DA-OPT-PPOL | −0.1325 [−0.1380, −0.1273] | −0.0985 [−0.1033, −0.0936] | −0.1040 [−0.1099, −0.0980] | −0.1172 [−0.1230, −0.1115] | −0.1110 [−0.1159, −0.1059] |
+<!-- results:start (scripts/release/leaderboard.py --readme) -->
 
-Mean daily profit [EUR/day], with 95% day-bootstrap CI:
+IQM of S_D = (J − J_L)/(U_D − J_L), test split, 95% CI from a two-level bootstrap (training seeds, then days; 5000 replicates). 0 = DA-ONLY, 1 = ORACLE-DELIVER.
 
 | Controller | T1-Nominal | T2-Forecast | T3-Gate | T4-Ageing | T5-Combined |
 |---|---|---|---|---|---|
-| DA-ONLY | 373.7 [352.1, 396.2] | 369.4 [347.0, 392.7] | 373.7 [352.1, 396.2] | 364.1 [342.7, 386.3] | 360.0 [337.7, 383.2] |
-| DA-OPT-RBC | 374.5 [353.0, 396.8] | 370.7 [348.8, 393.7] | 374.5 [353.0, 396.8] | 364.9 [343.5, 387.1] | 361.3 [339.6, 384.1] |
-| DA-OPT-RT-MPC | 365.4 [343.3, 388.4] | 361.8 [339.7, 384.8] | 365.4 [343.3, 388.5] | 355.9 [333.8, 378.8] | 352.4 [330.6, 375.3] |
-| DA-OPT-ID-MPC | 370.0 [347.5, 392.6] | 366.5 [343.7, 389.5] | 370.1 [347.5, 392.8] | 360.5 [338.2, 383.1] | 357.4 [334.7, 380.1] |
-| DA-OPT-MPC | 370.2 [348.0, 393.9] | 365.9 [342.3, 389.9] | 370.1 [347.8, 393.7] | 360.5 [338.4, 384.0] | 356.5 [333.1, 380.3] |
-| DA-OPT-PPO | 270.9 [246.7, 295.8] | 277.4 [254.2, 300.8] | 277.7 [256.0, 299.7] | 252.0 [227.1, 277.5] | 238.9 [199.3, 271.6] |
-| DA-OPT-SAC | 229.5 [165.0, 279.1] | −197.5 [−618.7, 122.2] | 237.2 [203.5, 268.6] | 249.2 [219.9, 276.7] | 258.4 [228.0, 289.7] |
-| DA-OPT-PPOL | 267.8 [243.5, 292.5] | 284.1 [257.3, 311.2] | 293.9 [261.6, 326.4] | 277.3 [252.2, 301.7] | 264.5 [238.3, 289.5] |
-| ORACLE bound U | 1231.7 [1159.2, 1311.3] | 1231.7 [1159.2, 1311.3] | 1230.8 [1158.1, 1310.5] | 1208.5 [1136.4, 1287.6] | 1207.9 [1135.8, 1287.0] |
+| DA-ONLY | +0.0000 [+0.0000, +0.0000] | +0.0000 [+0.0000, +0.0000] | +0.0000 [+0.0000, +0.0000] | +0.0000 [+0.0000, +0.0000] | +0.0000 [+0.0000, +0.0000] |
+| DA-OPT-RBC | +0.0002 [-0.0067, +0.0063] | -0.0088 [-0.0256, +0.0086] | +0.0005 [-0.0067, +0.0068] | +0.0001 [-0.0070, +0.0063] | -0.0088 [-0.0252, +0.0084] |
+| DA-OPT-RT-MPC | -0.0088 [-0.0275, +0.0082] | -0.0163 [-0.0414, +0.0092] | -0.0085 [-0.0272, +0.0086] | -0.0152 [-0.0346, +0.0019] | -0.0203 [-0.0462, +0.0048] |
+| DA-OPT-ID-MPC | +0.0046 [-0.0258, +0.0276] | -0.0107 [-0.0511, +0.0238] | +0.0056 [-0.0255, +0.0290] | +0.0036 [-0.0253, +0.0264] | -0.0085 [-0.0483, +0.0256] |
+| DA-OPT-MPC | +0.0070 [-0.0260, +0.0394] | +0.0028 [-0.0399, +0.0433] | +0.0073 [-0.0257, +0.0392] | -0.0006 [-0.0330, +0.0327] | -0.0063 [-0.0461, +0.0347] |
+| DA-OPT-DAID-MPC | -0.0696 [-0.1111, -0.0279] | -0.0532 [-0.0959, -0.0112] | -0.0601 [-0.1007, -0.0193] | -0.0702 [-0.1104, -0.0320] | -0.0504 [-0.0901, -0.0117] |
+| DA-OPT-DAID-MPC/RT-MPC | -0.0540 [-0.0890, -0.0181] | -0.0366 [-0.0731, -0.0018] | -0.0512 [-0.0876, -0.0134] | -0.0653 [-0.1030, -0.0305] | -0.0535 [-0.0899, -0.0196] |
+| DA-OPT-PPO | -0.3247 [-0.4573, -0.1707] | -0.3143 [-0.4258, -0.1911] | -0.3110 [-0.4376, -0.1952] | -0.2855 [-0.4048, -0.1667] | -0.2503 [-0.3546, -0.1439] |
+| DA-OPT-SAC | -0.4599 [-0.7156, -0.2939] | -0.4967 [-0.7265, -0.3382] | -0.5649 [-0.9083, -0.3264] | -0.3427 [-0.5242, -0.1830] | -0.4300 [-0.5896, -0.2616] |
+| DA-OPT-PPOL | -0.2691 [-0.5119, -0.0352] | -0.2921 [-0.4180, -0.1573] | -0.2988 [-0.4342, -0.1701] | -0.3412 [-0.5043, -0.1838] | -0.2264 [-0.3997, -0.0426] |
+| DA-OPT-DAID-RESPPO | -0.0768 [-0.1300, -0.0232] | -0.0808 [-0.1295, -0.0339] | -0.0809 [-0.1340, -0.0278] | -0.0977 [-0.1565, -0.0387] | -0.0894 [-0.1425, -0.0439] |
+
+Mean daily profit [EUR/day], same CIs:
+
+| Controller | T1-Nominal | T2-Forecast | T3-Gate | T4-Ageing | T5-Combined |
+|---|---|---|---|---|---|
+| DA-ONLY | +326.97 [+306.49, +347.41] | +324.40 [+303.44, +345.05] | +326.97 [+306.49, +347.41] | +317.72 [+297.57, +337.84] | +315.18 [+294.46, +335.75] |
+| DA-OPT-RBC | +327.01 [+306.63, +347.78] | +323.78 [+302.88, +344.24] | +327.03 [+306.61, +347.81] | +317.62 [+297.31, +338.26] | +314.50 [+293.97, +334.68] |
+| DA-OPT-RT-MPC | +327.56 [+306.22, +349.15] | +323.95 [+302.77, +345.04] | +327.66 [+306.23, +349.28] | +317.48 [+296.60, +338.84] | +313.16 [+292.51, +333.82] |
+| DA-OPT-ID-MPC | +320.29 [+298.83, +341.62] | +317.30 [+294.94, +339.15] | +320.44 [+299.01, +341.80] | +310.98 [+289.78, +332.05] | +308.42 [+286.48, +330.01] |
+| DA-OPT-MPC | +325.56 [+304.18, +347.48] | +322.72 [+300.78, +344.96] | +325.60 [+304.18, +347.45] | +315.82 [+295.12, +337.19] | +312.59 [+291.30, +334.09] |
+| DA-OPT-DAID-MPC | +315.00 [+295.08, +335.65] | +314.44 [+293.75, +336.10] | +317.97 [+297.46, +339.27] | +303.90 [+284.58, +323.91] | +305.02 [+284.69, +325.85] |
+| DA-OPT-DAID-MPC/RT-MPC | +317.59 [+297.28, +338.17] | +317.45 [+296.71, +338.69] | +318.75 [+298.39, +339.62] | +305.08 [+285.33, +324.91] | +304.06 [+284.01, +324.45] |
+| DA-OPT-PPO | +262.55 [+236.27, +290.10] | +263.42 [+237.76, +288.63] | +265.85 [+238.25, +292.19] | +265.29 [+237.38, +291.69] | +262.17 [+235.15, +288.51] |
+| DA-OPT-SAC | -464.80 [-1733.75, +180.83] | -1175.16 [-3632.22, +212.32] | -296.88 [-1045.93, +221.72] | +122.83 [-60.62, +241.12] | +163.16 [+26.85, +243.85] |
+| DA-OPT-PPOL | +272.90 [+224.41, +317.59] | +271.25 [+243.69, +299.92] | +272.74 [+247.04, +299.84] | +251.59 [+220.96, +279.54] | +266.51 [+226.66, +300.84] |
+| DA-OPT-DAID-RESPPO | +312.97 [+291.68, +334.75] | +305.91 [+285.76, +326.21] | +313.65 [+291.44, +335.98] | +298.98 [+277.92, +321.02] | +294.16 [+273.72, +315.24] |
+| Mean ORACLE bound U | 1210.1 | 1210.1 | 1209.2 | 1188.0 | 1187.1 |
+| Mean ORACLE-DELIVER bound U_D | 527.1 | 527.1 | 524.0 | 521.1 | 518.1 |
+
+<!-- results:end -->
 
 Reading the numbers:
 
-- The optimisation baselines score close to zero: the intraday and real-time layers add little to a balanced D-1 plan. DA-OPT-ID-MPC has the highest IQM on every task (CI above zero) but a slightly lower mean profit than DA-ONLY.
-- Most of the ORACLE bound comes from imbalance positions the plant does not deliver. ORACLE-DELIVER, which must meter its own schedule, has a bound of 557.5 EUR/day on T1 against 1231.7 for ORACLE; the second score S_D uses it (T1/T2).
-- The RL baselines score below DA-ONLY on every task.
+- No controller scores significantly above DA-ONLY on any task, by IQM of S, IQM of S_D or mean profit.
+- The delivery-aware DA-OPT-DAID-MPC earns significantly less than DA-ONLY per day (T1: −11.98 EUR/day, Holm-adjusted p = 0.0147). Run as one continuous quarter with the battery's state of charge carried from day to day, it comes first: +79.69 EUR/day [+60.98, +98.55] over DA-ONLY on T1. The per-day reset favours controllers that empty the battery at the end of the day (`results/rev2/part_c/`).
+- Most of the ORACLE bound U is imbalance revenue the plant does not deliver; S_D uses the ORACLE-DELIVER bound U_D instead.
+- The RL baselines (PPO, SAC, PPO-Lagrangian, residual PPO) score below DA-ONLY. SAC (library defaults apart from a tuned learning rate and penalty weight) diverged numerically in all 25 runs (`results/rev2/sac_diag/`).
 
 <p align="center">
-  <img src="figures/rev1/fig_tasks.png" alt="IQM of S (filled) and S_D (open) with 95% CI per controller and task" width="700">
+  <img src="figures/rev2/fig_tasks.png" alt="IQM of S and S_D with 95% CI per controller and task, protocol rev2" width="700">
 </p>
 
-Full tables: [results/rev1/tables_rev1.md](results/rev1/tables_rev1.md). Figures: [figures/rev1/](figures/rev1/). Protocol: [docs/BENCHMARK.md](docs/BENCHMARK.md).
+Ranked leaderboard with CVaR and penalty episodes: [results/rev2/LEADERBOARD.md](results/rev2/LEADERBOARD.md). Full tables: [results/rev2/tables_rev2.md](results/rev2/tables_rev2.md), statistics: [results/rev2/stats_rev2_test.md](results/rev2/stats_rev2_test.md). Figures: [figures/rev2/](figures/rev2/). Protocol: [docs/BENCHMARK.md](docs/BENCHMARK.md). The rev1 results stay in [results/rev1/](results/rev1/) (`configs/journal_rev1.yaml`).
 
 ---
 
@@ -81,35 +96,47 @@ make data
 
 Sources, assumptions, gap-filling and licence status: [docs/DATA.md](docs/DATA.md).
 
-> **`example_data/` is a legacy sample.** It is the dataset behind the SyNERGY MED 2026 conference results and is kept unchanged for reproducibility, but its DAM, intraday and aFRR capacity prices are proxies derived from the imbalance price. Do not use it for new results.
+> **`example_data/` is a legacy sample.** It is the dataset behind the SyNERGY MED 2026 conference results, but its DAM, intraday and aFRR capacity prices are proxies derived from the imbalance price. Do not use it for new results. Its monthly files `greek_2025_*.csv` contain IPTO imbalance prices and are **not** in the public release (`DATA_ATTRIBUTION.md`); the public `example_data/` holds only the plant configuration `station_athens.json`.
 
 ## Quick start
 
-```python
-from pv_bess_gym.benchmark import make_task_env, split_days
-from pv_bess_gym.benchmark.episodes import run_episode
-from pv_bess_gym import build_registered_algorithm
-
-env = make_task_env("T1-Nominal")                       # protocol rev1 settings
-agent = build_registered_algorithm("da-opt-mpc", env)
-row = run_episode(env, agent, split_days(env, "test")[0], 0, soc_init=0.5)
-print(row["profit_eur"])
+```bash
+pip install -e .          # Python 3.10+; exact versions: requirements.lock
+make data                 # build data/processed from the HEnEx, IPTO and Open-Meteo publications (see DATA_ATTRIBUTION.md)
+python examples/quickstart.py
 ```
 
-The tasks are registered as `PVBESS-<task>-v2` (e.g. `gymnasium.make("PVBESS-T1-Nominal-v2")`); the bare environment as `PVBESSGreece-v1`. API reference: [docs/API.md](docs/API.md).
+```python
+# Quick start (needs data/processed: `make data`). One T1 test day: profit and S_D.
+import gymnasium as gym
+import pv_bess_gym                                    # registers PVBESS-<task>-v2
+from pv_bess_gym import build_registered_algorithm
+from pv_bess_gym.benchmark import split_days
+from pv_bess_gym.benchmark.episodes import run_episode
+from pv_bess_gym.oracle import solve_oracle
+
+env = gym.make("PVBESS-T1-Nominal-v2").unwrapped
+day, seed, soc = split_days(env, "test")[0], 0, 0.5
+J_L = run_episode(env, build_registered_algorithm("da-only", env), day, seed, soc)["profit_eur"]
+U_D = solve_oracle(env, day, soc_init=soc, activation_seed=seed, allow_imbalance=False).upper_bound_eur
+for name in ["da-only", "da-opt-daid-mpc"]:
+    J = run_episode(env, build_registered_algorithm(name, env), day, seed, soc)["profit_eur"]
+    print(f"{name}: profit {J:.2f} EUR, S_D = {(J - J_L) / (U_D - J_L):.3f}")   # DA-ONLY is J_L: S_D = 0
+```
+
+The tasks are registered as `PVBESS-<task>-v2` (`T1-Nominal` … `T5-Combined`); the bare environment as `PVBESSGreece-v1`. API reference: [docs/API.md](docs/API.md).
 
 ## Running the benchmark
 
 ```bash
-make benchmark      # ORACLE, ORACLE-DELIVER, baselines, RL training and evaluation, summaries -> results/rev1/
-make compute        # timing measurements -> results/rev1/compute.json
-make figures        # figures/rev1/*.pdf (sources in figures/src/)
-make conformance    # settlement vs the raw HEnEx/IPTO files
+make benchmark-baselines  # ORACLE, ORACLE-DELIVER, the non-RL baselines -> results/rev2/benchmark_<task>.csv
+make rl-rev2              # RL programme: R0 grid, R1 main, R4 residual PPO, R2 convergence, R3 ablation
+make partc                # C2 hourly prices, C3 continuous quarter, C4 oracle relaxation
+make paper                # every table and figure from the saved results (no training, no solving)
+make test                 # U1-U13 -> results/rev2/tests.json
 ```
 
-`make ... PROTOCOL=configs/journal_v3.yaml` runs an earlier protocol. Per-job files are skipped when present, so an interrupted run resumes. Each result file and its command: [results/COMMANDS.md](results/COMMANDS.md).
-
----
+Protocol rev2 is `configs/journal.yaml` (copy: `configs/journal_rev2.yaml`). `make ... PROTOCOL=configs/journal_rev1.yaml` reproduces rev1 (`results/rev1/`). Per-job files are skipped when present, so an interrupted run resumes. Each result file and its command: [results/COMMANDS.md](results/COMMANDS.md). Leaderboard: `results/rev2/LEADERBOARD.md` (`make leaderboard`).
 
 ## Market structure and action interface
 
@@ -196,22 +223,26 @@ pv_bess_gym/
   rl/             RL wrappers, OmniSafe adapter, checkpoints
   data/           signal schema, loader, time alignment, dataset builders
   evaluation/     evaluate_agent() and output writer
-configs/          journal.yaml (rev1), journal_v3.yaml, journal_v4.yaml, conf_v1.yaml, tasks/
+configs/          journal.yaml (rev2), journal_rev1.yaml, journal_rev2_c2.yaml, journal_v3/v4.yaml, tasks/
 scripts/
   run_journal.py              oracle, baselines, aggregate stages
   summarise_journal.py        scores, CIs, summaries
-  rl/                         RL tuning, training, evaluation
+  rl/                         RL tuning, training, evaluation (run_all.py r0 ... r4)
+  stats_rev2.py               clustered-bootstrap statistics
+  part_c/, release/           sensitivity studies; leaderboard, data release
   validation/, data/, auxiliary/, diagnostics/
 figures/src/      paper figures (make figures)
 tests/            unit tests (make test)
 docs/             INSTALL, API, BENCHMARK, DATA
-results/rev1/     results of protocol rev1
-example_data/     v0.4 legacy sample and the example plant configuration
+results/rev2/     results of protocol rev2 (results/rev1/: rev1)
+examples/         quickstart.py
+DATA_ATTRIBUTION.md  data sources, terms, what is redistributed
+example_data/     example plant configuration (the v0.4 legacy sample files are not released)
 ```
 
 ## Adding a controller
 
-Implement `reset()` and `act(obs) -> action`, register it in `pv_bess_gym/agents/registry.py`, and evaluate it with `run_episode` on the test split as in the quick start. See `scripts/gym_interface.py` for a template.
+Implement `reset()` and `act(obs) -> action`, register it, and run the protocol: [docs/ADD_CONTROLLER.md](docs/ADD_CONTROLLER.md).
 
 ---
 

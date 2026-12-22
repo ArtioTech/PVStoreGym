@@ -37,6 +37,7 @@ def run_episode(env: Any, agent: Any, day: int, activation_seed: int, soc_init: 
     n = sx = sy = sxx = syy = sxy = sign_sum = imb_kwh = 0.0
     violation_steps = shortfall_steps = 0
     scheduled_kwh = metered_kwh = 0.0
+    terminal_value = curtail_cmd_kwh = 0.0
     short_imb_steps = long_imb_steps = 0
     decision_seconds = 0.0
     done = False
@@ -69,6 +70,8 @@ def run_episode(env: Any, agent: Any, day: int, activation_seed: int, soc_init: 
         # scheduled energy as settled (v2): (DAM + ID + a+ r+ - a- r-) dt
         scheduled_kwh += (info["scheduled_position_kw"] + info["act_up_kw"] - info["act_down_kw"]) * dt
         metered_kwh += info["metered_kw"] * dt
+        terminal_value += float(info.get("terminal_value_eur", 0.0))      # rev2 A4 (in profit_eur)
+        curtail_cmd_kwh += float(info.get("curtail_cmd_kw", 0.0)) * dt    # rev2 A1
         short_imb_steps += x < -1e-6
         long_imb_steps += x > 1e-6
     steps = int(n)
@@ -78,11 +81,15 @@ def run_episode(env: Any, agent: Any, day: int, activation_seed: int, soc_init: 
         "shortfall_mwh": shortfall_mwh, "shortfall_steps": int(shortfall_steps),
         "activation_requested_kwh": act_req, "activation_delivered_kwh": act_req - act_short,
         "throughput_kwh": throughput, "equivalent_full_cycles": throughput / (2.0 * usable_kwh),
-        "curtailed_kwh": curtailed, "final_soc": float(env.battery.soc),
+        "curtailed_kwh": curtailed, "curtail_cmd_kwh": curtail_cmd_kwh, "final_soc": float(env.battery.soc),
+        "terminal_value_eur": terminal_value,
         "imbalance_kwh": imb_kwh, "imbalance_sign_mean": sign_sum / steps,
         "scheduled_kwh": scheduled_kwh, "metered_kwh": metered_kwh,
         "short_imbalance_steps": int(short_imb_steps), "long_imbalance_steps": int(long_imb_steps),
         "xy_n": n, "xy_sx": sx, "xy_sy": sy, "xy_sxx": sxx, "xy_syy": syy, "xy_sxy": sxy,
         "decision_seconds_per_step": decision_seconds / steps,
     })
+    # Controller diagnostics (rev2 B1/D2: DA-OPT-DAID-MPC solve counts and soft-constraint use).
+    for key, value in (getattr(agent, "stats", None) or {}).items():
+        row[f"agent_{key}"] = value
     return row

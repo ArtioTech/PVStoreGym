@@ -1,6 +1,6 @@
 """PV-BESS-Gym: Gymnasium simulator for PV+BESS Greek market operation."""
 
-__version__ = "2.1.0"
+__version__ = "2.2.0"
 
 from pv_bess_gym.config_io import load_plant_config, save_plant_config
 from pv_bess_gym.data.signals import SignalSchema, load_signals

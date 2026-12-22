@@ -96,14 +96,19 @@ def job_oracle(task_name: str, c_thr: float, split: str, chunk_id: int, days: li
            seed=list(proto["episode"]["activation_seeds"]))
 
 
-def job_oracle_deliver(task_name: str, c_thr: float, split: str, chunk_id: int, days: list[int], force: bool) -> None:
-    """ORACLE-DELIVER (R6): the oracle constrained to meter its own schedule."""
+def job_oracle_deliver(task_name: str, c_thr: float, split: str, chunk_id: int, days: list[int], force: bool,
+                       seeds: list[int] | None = None, prefix: str | None = None) -> None:
+    """ORACLE-DELIVER (R6): the oracle constrained to meter its own schedule.
+
+    ``seeds``/``prefix`` (brief 2): a subset of activation seeds, written as ``<prefix>_<chunk>.csv``
+    (used for the validation bounds behind the S_D checkpoint selection).
+    """
     warnings.filterwarnings("ignore")
     from pv_bess_gym.oracle import solve_oracle
 
     task, proto = Task.load(task_name), load_protocol()
     eps = float(proto["oracle"]["deliver_epsilon_kwh"])
-    path = PARTS / "oracle_deliver" / oracle_key(task, c_thr) / f"{split}_{chunk_id:03d}.csv"
+    path = PARTS / "oracle_deliver" / oracle_key(task, c_thr) / f"{prefix or split}_{chunk_id:03d}.csv"
     if path.exists() and not force:
         return
     started = time.time()
@@ -111,7 +116,7 @@ def job_oracle_deliver(task_name: str, c_thr: float, split: str, chunk_id: int, 
     soc = float(proto["episode"]["soc_init"])
     rows = []
     for day in days:
-        for seed in proto["episode"]["activation_seeds"]:
+        for seed in (seeds if seeds is not None else proto["episode"]["activation_seeds"]):
             res = solve_oracle(env, day, soc_init=soc, activation_seed=seed, allow_imbalance=False,
                                deliver_epsilon_kwh=eps,
                                time_limit_s=float(proto["oracle"]["time_limit_s"]),
@@ -123,7 +128,7 @@ def job_oracle_deliver(task_name: str, c_thr: float, split: str, chunk_id: int, 
                 **{f"oracle_D_{k}": v for k, v in res.breakdown.items()},
             })
     _write(rows, path, started, stage="oracle_deliver", oracle_key=oracle_key(task, c_thr), split=split,
-           deliver_epsilon_kwh=eps, seed=list(proto["episode"]["activation_seeds"]))
+           deliver_epsilon_kwh=eps, seed=list(seeds if seeds is not None else proto["episode"]["activation_seeds"]))
 
 
 def job_baseline(task_name: str, c_thr: float, controller: str, split: str, chunk_id: int, days: list[int], force: bool) -> None:
@@ -214,7 +219,7 @@ def aggregate(task_name: str, c_thr: float) -> Path:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("stage", choices=["oracle", "oracle_deliver", "baselines", "aggregate"])
+    parser.add_argument("stage", choices=["oracle", "oracle_deliver", "oracle_deliver_selection", "baselines", "aggregate"])
     parser.add_argument("--tasks", nargs="+", default=["T1-Nominal", "T2-Forecast", "T3-Gate"])
     parser.add_argument("--splits", nargs="+", default=EVAL_SPLITS, choices=EVAL_SPLITS)
     parser.add_argument("--controllers", nargs="+", default=None)
@@ -231,7 +236,20 @@ def main() -> None:
     run = Parallel(n_jobs=args.jobs, verbose=5)
     started = time.time()
 
-    if args.stage in ("oracle", "oracle_deliver"):
+    if args.stage == "oracle_deliver_selection":     # brief 2: U_D behind the S_D checkpoint selection
+        sel = proto["oracle"]["selection_deliver"]
+        split, seeds = str(sel["split"]), [int(x) for x in sel["activation_seeds"]]
+        sel_chunks = chunks(split_days(probe, split, proto))
+        seen, jobs = set(), []
+        for task in tasks:
+            key = oracle_key(task, c_thr[task.name])
+            if key not in seen:
+                seen.add(key)
+                jobs += [delayed(job_oracle_deliver)(task.name, c_thr[task.name], split, i, d, args.force, seeds,
+                                                     f"{split}_sel{'-'.join(map(str, seeds))}")
+                         for i, d in enumerate(sel_chunks)]
+        run(jobs)
+    elif args.stage in ("oracle", "oracle_deliver"):
         job = job_oracle if args.stage == "oracle" else job_oracle_deliver
         seen, jobs = set(), []
         for task in tasks:

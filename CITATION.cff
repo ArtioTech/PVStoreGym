@@ -2,14 +2,15 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata below."
 title: "PV-BESS-Gym: a market-sequenced Gymnasium benchmark for solar-plus-storage in the Greek electricity market"
 type: software
-version: 2.1.0
-date-released: "2026-11-12"
+version: 2.2.0
+date-released: "2026-12-22"
 license: MIT
 repository-code: "https://github.com/ArtioTech/PVStoreGym"
 authors:
   - family-names: Korkas
     given-names: "Christos D."
     affiliation: "Power & Energy Systems Laboratory, University of Western Macedonia"
+    orcid: "https://orcid.org/0000-0002-2491-2659"
 keywords:
   - Gymnasium
   - reinforcement learning
@@ -23,5 +24,6 @@ preferred-citation:
   authors:
     - family-names: Korkas
       given-names: "Christos D."
+      orcid: "https://orcid.org/0000-0002-2491-2659"
   collection-title: "Proceedings of the SyNERGY MED Conference"
   year: 2026

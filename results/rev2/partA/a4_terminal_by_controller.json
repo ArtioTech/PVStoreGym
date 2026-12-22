@@ -1,0 +1,58 @@
+{
+  "da-only": {
+    "episodes": 910,
+    "profit_without_eur_day": 373.7286659868176,
+    "terminal_term_eur_day": -45.79666900225959,
+    "profit_with_eur_day": 327.931996984558,
+    "final_soc_mean": 0.11569873328761388
+  },
+  "da-opt-id-mpc": {
+    "episodes": 910,
+    "profit_without_eur_day": 369.99297316349737,
+    "terminal_term_eur_day": -48.81706239526885,
+    "profit_with_eur_day": 321.1759107682286,
+    "final_soc_mean": 0.09223467391886073
+  },
+  "da-opt-mpc": {
+    "episodes": 910,
+    "profit_without_eur_day": 370.1742070051811,
+    "terminal_term_eur_day": -43.327468006175174,
+    "profit_with_eur_day": 326.8467389990059,
+    "final_soc_mean": 0.1403072427660769
+  },
+  "da-opt-ppo": {
+    "episodes": 4550,
+    "profit_without_eur_day": 270.89606206849464,
+    "terminal_term_eur_day": -22.32560325685833,
+    "profit_with_eur_day": 248.57045881163626,
+    "final_soc_mean": 0.30827158879152033
+  },
+  "da-opt-ppol": {
+    "episodes": 4550,
+    "profit_without_eur_day": 267.76524809056195,
+    "terminal_term_eur_day": 3.2565397913744474,
+    "profit_with_eur_day": 271.02178788193646,
+    "final_soc_mean": 0.5314068615339018
+  },
+  "da-opt-rbc": {
+    "episodes": 910,
+    "profit_without_eur_day": 374.464702802288,
+    "terminal_term_eur_day": -46.25454872370713,
+    "profit_with_eur_day": 328.21015407858084,
+    "final_soc_mean": 0.11351198218532406
+  },
+  "da-opt-rt-mpc": {
+    "episodes": 910,
+    "profit_without_eur_day": 365.35581813170137,
+    "terminal_term_eur_day": -36.398377784348256,
+    "profit_with_eur_day": 328.9574403473531,
+    "final_soc_mean": 0.19388444678341596
+  },
+  "da-opt-sac": {
+    "episodes": 4550,
+    "profit_without_eur_day": 229.4641809328927,
+    "terminal_term_eur_day": -17.198319814944952,
+    "profit_with_eur_day": 212.26586111794774,
+    "final_soc_mean": 0.35659793591439204
+  }
+}

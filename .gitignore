@@ -17,7 +17,11 @@ htmlcov/
 outputs/*
 !outputs/.gitkeep
 data/raw/
-data/processed/
+data/processed/*
+# D4 (release 2.2.0): released processed files, see data/RELEASE.md
+!data/processed/SHA256SUMS
+!data/processed/weather_previous_runs_2025.csv
+!data/processed/greek_2025_*_metadata.json
 # benchmark intermediates (per-job files, checkpoints); aggregated results are kept
 results/parts/
 results/rl_training/checkpoints/
@@ -34,7 +38,21 @@ results/rev1/part0/steplogs_rev1/
 
 # upload bundle for sharing (not part of the repository)
 PV-BESS-Gym-*.zip
-results/rev1/logs/
-results/rev1/*.log
-results/rev1/part0/*.log
-results/rev1/run_full.out
+results/rev2/part0/steplogs/
+results/rev2/partA/regression_steplogs/
+
+# 2.2.0 public release: no IPTO market data either (DATA_ATTRIBUTION.md). The v0.4 legacy monthly
+# files hold IPTO imbalance prices; the two-day sample file has no recorded source.
+example_data/greek_2025_*.csv
+example_data/example_weather_market_signals.csv
+# rev2 intermediates (per-job files, RL runs and checkpoints, step logs, run logs with local paths)
+results/rev2/parts/
+results/rev2/rl_training/runs/
+results/rev2/sac_diag/runs/
+results/rev2_c2/parts/
+results/*/logs/
+results/**/*.log
+# working notes for the manuscript (not part of the software release)
+results/paper_inputs*.md
+results/status_*.md
+results/for_writing_agent_*.zip

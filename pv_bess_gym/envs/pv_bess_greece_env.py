@@ -116,6 +116,20 @@ class SimOptions:
         ``q = x + Y`` can reach twice the limit. ``"clip"`` (rev1 A2): the
         intraday correction of a block is clipped so that
         ``-P_imp <= x_k + Y_k <= P_exp`` on every step of the block.
+    ``pv_curtailment`` (rev2 A1)
+        True: the optional action key ``curtail`` [kW] curtails PV before the
+        grid connection (clipped to ``[0, PV]``). False (up to rev1): the key
+        is ignored; PV is curtailed only above the export limit.
+    ``id_settlement`` (rev2 A2)
+        ``"delivery"`` (up to rev1): an intraday correction is settled at the
+        newest auction price of its delivery step. ``"decision_time"``: at the
+        price of the newest auction covering the delivery step that was
+        published at the decision step, i.e. the price the agent could see.
+    ``terminal_value`` (rev2 A4)
+        ``"day_mean_dam"``: the last step of a day adds
+        ``1e-3 * mean_DAM_d * (e_N - e_0)`` EUR to the reward (change of the
+        stored energy [kWh] valued at the day's mean realised DAM price
+        [EUR/MWh]). ``"none"`` (up to rev1): no terminal term.
     """
 
     settlement: str = "v2"
@@ -128,12 +142,19 @@ class SimOptions:
     truncate_at_day_end: bool = True
     random_start: bool = True
     id_position_limit: str = "off"
+    pv_curtailment: bool = False
+    id_settlement: str = "delivery"
+    terminal_value: str = "none"
 
     def __post_init__(self) -> None:
         if self.settlement not in {"v1", "v2"}:
             raise ValueError("settlement must be 'v1' or 'v2'.")
         if self.id_position_limit not in {"off", "clip"}:
             raise ValueError("id_position_limit must be 'off' or 'clip'.")
+        if self.id_settlement not in {"delivery", "decision_time"}:
+            raise ValueError("id_settlement must be 'delivery' or 'decision_time'.")
+        if self.terminal_value not in {"none", "day_mean_dam"}:
+            raise ValueError("terminal_value must be 'none' or 'day_mean_dam'.")
 
     @classmethod
     def legacy(cls) -> "SimOptions":
@@ -200,8 +221,19 @@ class InformationConfig:
     da_weather: str = "short_lead"
     id_weather: str = "same_as_da"
     short_lead_visible_h: float = 3.0
+    # rev2 A3. "residual_scale" (up to rev1): f' = a + kappa (f - a), which uses
+    #   the realised value a at the forecast's valid time (anticipative for
+    #   kappa != 1). "past_residual": f'_k = f_k + c * e_k, with e_k the residual
+    #   (forecast - actual) of the same series and lead at the same local time
+    #   7 days earlier, and c per series from forecast_degradation_coef
+    #   (calibrated on the training split so that RMSE(f') = kappa RMSE(f);
+    #   scripts/data/calibrate_forecast_degradation.py). kappa = 1 gives c = 0.
+    forecast_degradation: str = "residual_scale"
+    forecast_degradation_coef: Optional[Dict[str, float]] = None
 
     def __post_init__(self) -> None:
+        if self.forecast_degradation not in {"residual_scale", "past_residual"}:
+            raise ValueError("forecast_degradation must be 'residual_scale' or 'past_residual'.")
         if self.da_price_info not in {"realised", "forecast"}:
             raise ValueError("da_price_info must be 'realised' or 'forecast'.")
         if self.da_weather not in {"short_lead", "day_ahead"}:
@@ -324,11 +356,11 @@ class _BasePVBESSGreeceEnv(gym.Env):
         # actual) *before* the PV model: kappa = 1 is the archived forecast,
         # 0 a perfect forecast, 2 doubles every weather error.
         kappa = float(self.information.pv_forecast_error_scale)
-        if kappa != 1.0:
-            self._ghi_f = np.clip(self._ghi + kappa * (self._ghi_f - self._ghi), 0.0, None)
-            self._temp_f = self._temp + kappa * (self._temp_f - self._temp)
-            if self._wind is not None and self._wind_f is not None:
-                self._wind_f = np.clip(self._wind + kappa * (self._wind_f - self._wind), 0.0, None)
+        degrade = self._forecast_degrader(kappa)
+        self._ghi_f = degrade(self._ghi_f, self._ghi, "short_lead", "ghi", clip0=True)
+        self._temp_f = degrade(self._temp_f, self._temp, "short_lead", "temp", clip0=False)
+        if self._wind is not None and self._wind_f is not None:
+            self._wind_f = degrade(self._wind_f, self._wind, "short_lead", "wind", clip0=True)
         self._pv_fc = self.pv_model.ac_power_series(self._ts, self._ghi_f, self._temp_f, self._wind_f)
         # Weather forecast series per lead: (pv_kw, ghi, temp), kappa on each residual.
         self._wx = {"short_lead": (self._pv_fc, self._ghi_f, self._temp_f)}
@@ -340,9 +372,10 @@ class _BasePVBESSGreeceEnv(gym.Env):
                              "(scripts/data/fetch_open_meteo_previous_runs.py).")
         if lead is not None:
             for d in (1, 2):
-                ghi = np.clip(self._ghi + kappa * (lead[f"ghi_d{d}"] - self._ghi), 0.0, None)
-                temp = self._temp + kappa * (lead[f"temp_air_d{d}"] - self._temp)
-                wind = None if self._wind is None else np.clip(self._wind + kappa * (lead[f"wind_d{d}"] - self._wind), 0.0, None)
+                ghi = degrade(np.asarray(lead[f"ghi_d{d}"], dtype=float), self._ghi, f"d{d}", "ghi", clip0=True)
+                temp = degrade(np.asarray(lead[f"temp_air_d{d}"], dtype=float), self._temp, f"d{d}", "temp", clip0=False)
+                wind = None if self._wind is None else degrade(np.asarray(lead[f"wind_d{d}"], dtype=float), self._wind,
+                                                                f"d{d}", "wind", clip0=True)
                 self._wx[f"d{d}"] = (self.pv_model.ac_power_series(self._ts, ghi, temp, wind), ghi, temp)
         self._wx_da = "d2" if info.da_weather == "day_ahead" else "short_lead"
         self._wx_fallback = "d1" if info.da_weather == "day_ahead" else "short_lead"
@@ -359,6 +392,47 @@ class _BasePVBESSGreeceEnv(gym.Env):
             "id": float(np.nanstd(self._idp)),
             "imb": float(np.nanstd(self._imb)),
         }
+
+    def lag_index(self, days: int = 7) -> np.ndarray:
+        """Row of the same local wall-clock time ``days`` earlier (-1 if absent)."""
+        local = (self._ts.tz_localize(None) if self._ts.tz is not None else self._ts).as_unit("ns")
+        first: Dict[Any, int] = {}
+        for j, v in enumerate(local.asi8):
+            first.setdefault(int(v), j)
+        shift = int(pd.Timedelta(days=days).value)
+        return np.array([first.get(int(v) - shift, -1) for v in local.asi8], dtype=int)
+
+    def _forecast_degrader(self, kappa: float):
+        """Forecast degradation of one weather series (see InformationConfig, rev2 A3)."""
+        info = self.information
+
+        def scale(f, a, lead, var, clip0):
+            # exactly the rev1 arithmetic: the short-lead series is left
+            # untouched at kappa = 1, the lead series always pass the formula
+            if kappa == 1.0 and lead == "short_lead":
+                return f
+            out = a + kappa * (f - a)
+            return np.clip(out, 0.0, None) if clip0 else out
+
+        # kappa = 1: c = 0, identical to rev1. kappa = 0 is the perfect forecast
+        # (f' = a), a full-information setting by definition, which no past
+        # residual can produce; it is kept for tests and sensitivity runs.
+        if info.forecast_degradation == "residual_scale" or kappa in (0.0, 1.0):
+            return scale
+        coef = dict(info.forecast_degradation_coef or {})
+        lag = self.lag_index(7)
+        have = lag >= 0
+
+        def past(f, a, lead, var, clip0):
+            key = f"{lead}/{var}"
+            if key not in coef:
+                raise ValueError(f"forecast_degradation='past_residual' needs a coefficient for {key} (kappa={kappa}).")
+            e_past = np.zeros(len(f))
+            res = np.asarray(f, dtype=float) - np.asarray(a, dtype=float)
+            e_past[have] = res[lag[have]]
+            out = np.asarray(f, dtype=float) + float(coef[key]) * np.nan_to_num(e_past)
+            return np.clip(out, 0.0, None) if clip0 else out
+        return past
 
     def _build_day_table(self) -> None:
         """Start rows of the episodes that ``reset(options={'day': k})`` addresses."""
@@ -493,6 +567,53 @@ class _BasePVBESSGreeceEnv(gym.Env):
         }
         self._obs_cache[key] = out
         return out
+
+    def set_price_resolution(self, minutes: int) -> None:
+        """Brief 2, C2 (MTU isolation): DAM and intraday prices (the delivery-step intraday series
+        and the IDA1-3 auctions) replaced by their hourly means, the same value for the four
+        quarters of an hour; the naive D-1 DAM forecast is rebuilt from the hourly DAM prices.
+
+        The data carry no traded volumes, so the mean is unweighted (energy-weighted for a
+        constant-power hour). Imbalance, aFRR and weather series are unchanged. ``minutes=15``
+        (one step) leaves everything as it is.
+        """
+        minutes = int(minutes)
+        step_min = int(round(self.market.dt_h * 60))
+        if minutes == step_min:
+            return
+        if minutes != 60 or step_min != 15:
+            raise ValueError("Only 60-min aggregation of 15-min prices is supported.")
+        ts = self._ts.tz_convert("UTC") if self._ts.tz is not None else self._ts   # whole-hour offsets: UTC hour = local hour
+        hour = np.asarray(ts.floor("60min").asi8)
+
+        def hourly(x):
+            if x is None:
+                return None
+            x = np.asarray(x, dtype=float)
+            frame = pd.DataFrame({"h": hour, "x": x})
+            return frame.groupby("h").x.transform("mean").to_numpy(dtype=float)     # NaN where all are NaN
+
+        self._dam = hourly(self._dam)
+        self._idp = hourly(self._idp)
+        if self.info_data is not None:
+            import dataclasses
+            self.info_data = dataclasses.replace(self.info_data, ida1=hourly(self.info_data.ida1),
+                                                 ida2=hourly(self.info_data.ida2), ida3=hourly(self.info_data.ida3))
+        self._dam_fc = naive_dam_forecast(self._ts, self._dam, self.information.da_forecaster)
+        self.price_resolution_minutes = minutes
+
+    def id_decision_prices_at(self, t: int) -> tuple[np.ndarray, np.ndarray]:
+        """rev2 A2: intraday price per delivery step as observable at decision step ``t``.
+
+        The newest auction covering the step that was published at ``t`` (the
+        observation's intraday price, DAM where no auction covers the step).
+        Without the information filter the delivery-step price is returned.
+        """
+        if not getattr(self, "_filter_on", False):
+            sl = slice(self._i0, self._i0 + self.episode_len)
+            return np.asarray(self._idp[sl], dtype=float), np.full(self.episode_len, "delivery", dtype=object)
+        seen = self._observed_prices(int(t), True)
+        return np.asarray(seen["id"], dtype=float), np.asarray(seen["id_label"], dtype=object)
 
     _WX_LABEL = {"short_lead": "weather_short_lead", "d1": "weather_d1", "d2": "weather_d2"}
 
@@ -653,6 +774,7 @@ class _BasePVBESSGreeceEnv(gym.Env):
         p_batt_base_kw: float,
         cap_up_req_kw: float,
         cap_down_req_kw: float,
+        curtail_req_kw: float = 0.0,
     ) -> tuple[float, Dict[str, Any]]:
         assert self.battery is not None
         dt = self.market.dt_h
@@ -682,13 +804,20 @@ class _BasePVBESSGreeceEnv(gym.Env):
         shortfall_kw = max(0.0, abs(p_batt_req_kw) - abs(p_batt_real_kw))
         shortfall_mwh = (shortfall_kw * dt) / 1000.0
 
-        net_injection_kw = pv_kw + p_batt_real_kw
+        # rev2 A1: commanded PV curtailment ahead of the grid connection
+        curtail_cmd_kw = float(np.clip(curtail_req_kw, 0.0, max(pv_kw, 0.0))) if self.options.pv_curtailment else 0.0
+        net_injection_kw = pv_kw - curtail_cmd_kw + p_batt_real_kw
         grid_res = self.grid.apply(net_injection_kw)
         export_kw = float(grid_res["export_kw"])
         import_kw = float(grid_res["import_kw"])
 
         price_dam = float(self._dam[i])
         price_id = float(self._idp[i])
+        id_price_source = "delivery"
+        dec = getattr(self, "_id_decision_price", None)
+        if self.options.id_settlement == "decision_time" and dec is not None and np.isfinite(dec[self.t]):
+            price_id = float(dec[self.t])
+            id_price_source = str(self._id_decision_label[self.t])
         price_imb = float(self._imb[i])
         en_up = price_imb if self._en_up is None else float(self._en_up[i])
         en_down = price_imb if self._en_dn is None else float(self._en_dn[i])
@@ -757,6 +886,13 @@ class _BasePVBESSGreeceEnv(gym.Env):
         )
 
         reward = breakdown.total_eur
+        # rev2 A4: value of the stored-energy change at the day's mean realised DAM price
+        terminal_value_eur = 0.0
+        if self.options.terminal_value == "day_mean_dam" and self.t == self.episode_len - 1:
+            day_dam = self._dam[self._i0:self._i0 + self.episode_len]
+            e_n = float(self.battery.soc) * self.plant.battery.e_max_kwh
+            terminal_value_eur = 1e-3 * float(np.mean(day_dam)) * (e_n - float(self._e0_kwh))
+            reward += terminal_value_eur
         self.cum_profit += reward
 
         info = {
@@ -777,7 +913,10 @@ class _BasePVBESSGreeceEnv(gym.Env):
             "import_kw": import_kw,
             "metered_kw": float(metered_kw),
             "imbalance_kwh": float(energy_layers["imbalance_kwh"]),
-            "curtailed_kw": float(grid_res["curtailed_kw"]),
+            "curtailed_kw": float(grid_res["curtailed_kw"]) + curtail_cmd_kw,
+            "curtail_cmd_kw": curtail_cmd_kw,
+            "id_price_source": id_price_source,
+            "terminal_value_eur": float(terminal_value_eur),
             "throughput_kwh": float(batt_res["throughput_kwh"]),
             "cap_up_commit_kw": float(cap_up_kw),
             "cap_down_commit_kw": float(cap_down_kw),
@@ -1181,6 +1320,11 @@ class DayAheadPVBESSGreeceEnv(_BasePVBESSGreeceEnv):
         self.d1_cap_down_kw = 0.0
         self.last_intraday_target_start = 0
         self.last_intraday_target_stop = 0
+        # rev2 A2: price (and its source) at which each delivery step's intraday trade settles
+        self._id_decision_price = np.full(self.episode_len, np.nan)
+        self._id_decision_label = np.full(self.episode_len, "", dtype=object)
+        # rev2 A4: stored energy at the start of the day
+        self._e0_kwh = float(self.battery.soc) * self.plant.battery.e_max_kwh
         self._build_context_cache()
 
         if "day_ahead_schedule_kw" in options:
@@ -1294,6 +1438,10 @@ class DayAheadPVBESSGreeceEnv(_BasePVBESSGreeceEnv):
         self.last_intraday_target_stop = int(target.stop)
         if target.start < target.stop:
             self.id_adjustment_profile_kw[target] = id_adjustment_kw
+            if self.options.id_settlement == "decision_time":
+                price, label = self.id_decision_prices_at(self.t)
+                self._id_decision_price[target] = price[target]
+                self._id_decision_label[target] = label[target]
 
         self.current_id_offer_kw = id_adjustment_kw
         self.id_steps_left = self.intraday_block_steps
@@ -1411,6 +1559,7 @@ class DayAheadPVBESSGreeceEnv(_BasePVBESSGreeceEnv):
             p_batt_base_kw=float(real_time[0]),
             cap_up_req_kw=self.d1_cap_up_kw,
             cap_down_req_kw=self.d1_cap_down_kw,
+            curtail_req_kw=float(np.asarray(action.get("curtail", 0.0), dtype=float).reshape(-1)[0]),
         )
         info.update(
             {

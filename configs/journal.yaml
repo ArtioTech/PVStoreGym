@@ -1,8 +1,9 @@
-# Journal benchmark protocol rev1 (final technical revision): protocol v3 plus the
-# corrections of rev1 Part A. Frozen earlier protocols: configs/journal_v3.yaml,
-# configs/journal_v4.yaml.
-name: pvbess-greece-2025-journal-rev1
-results_subdir: rev1               # results/rev1/, figures/rev1/
+# configs/journal.yaml = protocol rev2 from release 2.2.0 (identical to configs/journal_rev2.yaml).
+# rev1: configs/journal_rev1.yaml (results/rev1/).
+# Journal benchmark protocol rev2 (major revision): rev1 (configs/journal_rev1.yaml)
+# plus the corrections A1-A5 of the rev2 brief, each behind its own flag below.
+name: pvbess-greece-2025-journal-rev2
+results_subdir: rev2               # results/rev2/, figures/rev2/
 
 data:
   signals: data/processed          # scripts/auxiliary/build_greek_2025_dataset.py
@@ -25,6 +26,14 @@ simulator:                         # one flag per behaviour, see pv_bess_gym.env
   radiation_stamp: interval_centre # rev1 A3: Open-Meteo irradiance is a preceding-hour mean -> moved 30 min earlier
   id_reference: d1_plan            # rev1 A1: intraday baselines expect the D-1 planned metered injection (+ PV forecast change)
   id_position_limit: clip          # rev1 A2: intraday corrections keep -P_imp <= x + Y <= P_exp
+  # rev2 Part A (author approval 14 Dec 2026); every flag off reproduces rev1
+  d1_curtailment: true             # A1: PV curtailment + 0.01 EUR/MWh on export+import and DC charge+discharge in the D-1 QP; plant applies the planned curtailment
+  id_settlement: decision_time     # A2: intraday trades settle at the newest auction price published at the decision step
+  forecast_degradation: past_residual   # A3: f' = f + c * (residual 7 days earlier); c from the file below
+  forecast_degradation_coef_file: configs/forecast_degradation_rev2.yaml
+  terminal_value: day_mean_dam     # A4: reward adds 1e-3 * mean DAM_d * (e_N - e_0) at the last step (oracles too)
+  baselines_price_degradation: true    # A5: baselines use max(rho_thr, c_thr) as throughput penalty
+  d1_terminal: value               # D1 (author 15 Dec 2026): D-1 QP terminal term = + 1e-3 * mean D-1 DAM forecast * (e_N - e_0)
 
 split:                             # inclusive delivery dates
   train: ["2025-01-01", "2025-07-31"]
@@ -49,24 +58,37 @@ tasks:
   - configs/tasks/T4-Ageing.yaml
   - configs/tasks/T5-Combined.yaml
 
-baselines: [da-only, da-opt-rbc, da-opt-rt-mpc, da-opt-id-mpc, da-opt-mpc]
-rl_baselines: [da-opt-ppo, da-opt-sac, da-opt-ppol]
+baselines: [da-only, da-opt-rbc, da-opt-rt-mpc, da-opt-id-mpc, da-opt-mpc, da-opt-daid-mpc, da-opt-daid-mpc-rt-mpc]   # rev2 B1 adds the last two
+rl_baselines: [da-opt-ppo, da-opt-sac, da-opt-ppol, da-opt-daid-resppo]   # brief 2 R4 adds the residual PPO
 rl_seeds: [0, 1, 2, 3, 4]
 
-rl:
-  total_timesteps: 300000          # the same environment-step budget for every algorithm
-  checkpoint_every: 30000          # checkpoints scored on the validation split
+rl:                                # brief 2 (author decisions 15 Dec 2026, D3): the RL programme R0-R4
+  total_timesteps: 1000000         # R0, R1, R3, R4: the same environment-step budget for every algorithm
+  checkpoint_every: 50000          # checkpoints scored on the validation split
+  selection_score: S_D             # checkpoint and configuration selection on validation S_D
   selection_activation_seeds: [0, 1, 2]
   train_activation_seeds: [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009]   # never used in evaluation
-  tuning:                          # one seed, task T1-Nominal; best validation score wins
-    learning_rate: [0.0001, 0.0003, 0.001]
-    seed: 0
+  final_eval_tags: [r1, r2, r3, r4]          # tags whose selected checkpoint is evaluated on test/validation/held-out
+  benchmark_tags: [r1, r4]                   # tags whose evaluation is the benchmark (results/rev2/parts)
+  tuning:                          # R0: T1, validation split, 2 seeds per cell; highest mean validation S_D wins
     task: T1-Nominal
+    seeds: [0, 1]
+    learning_rate: [0.0001, 0.0003, 0.001]
+    penalty_weight: [1.0, 0.1, 0.01]
+  residual_tuning:                 # R4: learning rate only; penalty weight as selected for PPO
+    learning_rate: [0.0001, 0.0003, 0.001]
+  convergence:                     # R2 (C1): T1, selected configuration, 5 seeds
+    task: T1-Nominal
+    total_timesteps: 3000000
+    checkpoint_every: 100000
 
 oracle:
   deliver_epsilon_kwh: 0.0         # R6: ORACLE-DELIVER must meter its schedule exactly (author decision D2)
   deliver_splits: [test]           # R6: ORACLE-DELIVER (and S_D) on the test split only (author decision D7, compute)
-  deliver_tasks: [T1-Nominal, T2-Forecast]   # rev1: ORACLE-DELIVER (and S_D) for T1/T2 only (shared oracle; author decision 2026-11-18, compute)
+  selection_deliver:               # brief 2: U_D on the validation split, selection activation seeds only (S_D selection)
+    split: validation
+    activation_seeds: [0, 1, 2]
+  deliver_tasks: [T1-Nominal, T2-Forecast, T3-Gate, T4-Ageing, T5-Combined]   # rev2 B2: ORACLE-DELIVER (and S_D) on all five tasks, test split
   time_limit_s: 120
   mip_rel_gap: 0.0001
 

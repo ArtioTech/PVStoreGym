@@ -1,0 +1,139 @@
+{
+  "stage": "r4tune",
+  "task": "T1-Nominal",
+  "seeds": [
+    0,
+    1
+  ],
+  "budget_steps": 1000000,
+  "grid": {
+    "learning_rate": [
+      0.0001,
+      0.0003,
+      0.001
+    ]
+  },
+  "selection_rule": "highest mean (over seeds) validation S_D of the best checkpoint; library defaults otherwise",
+  "runs": [
+    {
+      "controller": "da-opt-daid-resppo",
+      "learning_rate": 0.0001,
+      "penalty_weight": 1.0,
+      "seed": 0,
+      "validation_score_D": 0.029406998083752255,
+      "validation_score": 0.006301048988291419,
+      "selected_steps": 250000,
+      "validation_cost_kw": 55.99304498316521
+    },
+    {
+      "controller": "da-opt-daid-resppo",
+      "learning_rate": 0.0001,
+      "penalty_weight": 1.0,
+      "seed": 1,
+      "validation_score_D": -0.03763627617468835,
+      "validation_score": -0.003938128952525377,
+      "selected_steps": 1000000,
+      "validation_cost_kw": 56.56411370227263
+    },
+    {
+      "controller": "da-opt-daid-resppo",
+      "learning_rate": 0.0003,
+      "penalty_weight": 1.0,
+      "seed": 0,
+      "validation_score_D": -0.09147078051104578,
+      "validation_score": -0.012527825809828608,
+      "selected_steps": 100000,
+      "validation_cost_kw": 36.47259393952198
+    },
+    {
+      "controller": "da-opt-daid-resppo",
+      "learning_rate": 0.0003,
+      "penalty_weight": 1.0,
+      "seed": 1,
+      "validation_score_D": -0.07449115251101825,
+      "validation_score": -0.009047339264953111,
+      "selected_steps": 750000,
+      "validation_cost_kw": 38.98321175957592
+    },
+    {
+      "controller": "da-opt-daid-resppo",
+      "learning_rate": 0.001,
+      "penalty_weight": 1.0,
+      "seed": 0,
+      "validation_score_D": -0.06023676284792518,
+      "validation_score": -0.006726704156483762,
+      "selected_steps": 550000,
+      "validation_cost_kw": 87.6028185855091
+    },
+    {
+      "controller": "da-opt-daid-resppo",
+      "learning_rate": 0.001,
+      "penalty_weight": 1.0,
+      "seed": 1,
+      "validation_score_D": -0.0776685922581988,
+      "validation_score": -0.009365498895601553,
+      "selected_steps": 1000000,
+      "validation_cost_kw": 53.954148358380316
+    }
+  ],
+  "cells": [
+    {
+      "controller": "da-opt-daid-resppo",
+      "learning_rate": 0.0001,
+      "validation_score_D_mean": -0.0041146390454680475,
+      "validation_score_mean": 0.001181460017883021,
+      "n_seeds": 2
+    },
+    {
+      "controller": "da-opt-daid-resppo",
+      "learning_rate": 0.0003,
+      "validation_score_D_mean": -0.08298096651103201,
+      "validation_score_mean": -0.01078758253739086,
+      "n_seeds": 2
+    },
+    {
+      "controller": "da-opt-daid-resppo",
+      "learning_rate": 0.001,
+      "validation_score_D_mean": -0.06895267755306199,
+      "validation_score_mean": -0.008046101526042657,
+      "n_seeds": 2
+    }
+  ],
+  "selected": {
+    "da-opt-daid-resppo": {
+      "learning_rate": 0.0001
+    }
+  },
+  "cost_budget_kw_per_episode": 153.44551106843358,
+  "meta": {
+    "commit": "e854535b3290aa67c1bf4847bf50b8072afec795",
+    "dirty": true,
+    "versions": {
+      "python": "3.14.10",
+      "pv_bess_gym": "2.2.0",
+      "numpy": "2.4.2",
+      "scipy": "1.17.1",
+      "pandas": "3.0.1",
+      "gymnasium": "1.2.3",
+      "cvxpy": "1.8.1",
+      "clarabel": "0.11.1",
+      "highspy": "unknown",
+      "pvlib": "0.15.0",
+      "stable_baselines3": "2.9.2",
+      "torch": "2.15.0",
+      "omnisafe": null,
+      "rliable": null
+    },
+    "solvers": {
+      "qp": "CLARABEL (via cvxpy)",
+      "milp": "HiGHS (via scipy.optimize.milp)"
+    },
+    "seed": null,
+    "created_utc": "2026-12-15T20:14:34Z",
+    "machine": {
+      "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+      "processor": "arm"
+    },
+    "wall_clock_seconds": 10030.939394712448
+  }
+}

@@ -1,11 +1,11 @@
 [project]
 name = "pv_bess_gym"
-version = "2.1.0"
+version = "2.2.0"
 description = "Gymnasium benchmark for market-sequenced control of solar-plus-storage in the Greek electricity market."
 readme = "README.md"
 license = { text = "MIT" }
-requires-python = ">=3.10"
-authors = [{ name = "Christos D. Korkas" }]
+requires-python = ">=3.10"   # tested: Python 3.14.10 (requirements.lock); OmniSafe: Python 3.9 (requirements-omnisafe.lock)
+authors = [{ name = "Christos D. Korkas" }]   # ORCID 0000-0002-2491-2659
 keywords = ["gymnasium", "reinforcement-learning", "battery-storage", "photovoltaics", "electricity-markets", "benchmark"]
 classifiers = [
   "License :: OSI Approved :: MIT License",
